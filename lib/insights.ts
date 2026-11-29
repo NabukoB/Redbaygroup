@@ -4,6 +4,8 @@ export type Insight = {
   title: string;
   description: string;
   date: string;
+  // One or two plain sentences that answer the search question straight away
+  quick?: string;
   sections: { heading: string; body: string[]; list?: string[] }[];
   // Our own work or guides that show this in practice; project pages link back
   related?: { label: string; href: string }[];
@@ -270,6 +272,8 @@ const baseInsights: Insight[] = [
     description:
       "Gypsum ceilings look clean and modern, but they hate water. Where to use them, where to choose something else, and how to make them last.",
     date: "2026-11-02",
+    quick:
+      "A gypsum ceiling is a ceiling made from gypsum board fixed to a light frame, then jointed and painted for a smooth finish. It suits dry rooms like living rooms and bedrooms, and should be avoided where water can reach it.",
     sections: [
       {
         heading: "Why gypsum is popular",
@@ -425,6 +429,8 @@ const baseInsights: Insight[] = [
     description:
       "What a perimeter wall is, why most plots have one, and what makes it last: boundary, foundation, columns, height and drainage.",
     date: "2026-11-02",
+    quick:
+      "A perimeter wall (also called a boundary wall, compound wall or perimeter fence wall) is the wall around the edge of a plot. It marks your boundary, adds security and privacy, and is usually built before the house.",
     sections: [
       {
         heading: "What is a perimeter wall?",
@@ -443,6 +449,16 @@ const baseInsights: Insight[] = [
         heading: "The foundation matters most",
         body: [
           "Most failed boundary walls fail at the bottom. A proper wall sits on a trench footing, with a stone or concrete base and a damp-proof layer before the walling starts. Skipping these to save money is the most common mistake.",
+        ],
+      },
+      {
+        heading: "Common types of perimeter wall",
+        body: ["The wall type depends on budget, look and how much privacy you need:"],
+        list: [
+          "Natural stone walling: strong and long-lasting, common in many parts of Kenya",
+          "Machine-cut stone or concrete blocks: neat, even faces that plaster or paint well",
+          "Reinforced concrete or precast panels: quick to put up",
+          "Part wall with a fence or grill on top: lets light and air through",
         ],
       },
       {

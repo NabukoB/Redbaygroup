@@ -60,6 +60,12 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
               <Badge>Guide</Badge>
               <h1 className="heading mt-5 text-[clamp(2.3rem,5vw,3.8rem)]">{p.title}</h1>
               <p className="mt-6 text-xl leading-relaxed text-slate">{p.description}</p>
+              {p.quick && (
+                <p className="mt-6 rounded-2xl border border-line bg-mist p-5 text-[17px] leading-relaxed text-charcoal">
+                  <strong className="font-semibold text-charcoal-deep">In short: </strong>
+                  {p.quick}
+                </p>
+              )}
               <p className="mt-6 text-sm text-slate">
                 By {site.name} · <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" })}</time>
               </p>

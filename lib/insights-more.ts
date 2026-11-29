@@ -11,6 +11,8 @@ export const moreInsights: Insight[] = [
     description:
       `Perimeter wall cost in Kenya: from ${ksh(WALL_RATE)} per running metre for a 2.4 m wall on a 0.8 m deep foundation, and what changes the price.`,
     date: "2026-11-04",
+    quick:
+      "Perimeter walls are priced per running metre, not per square metre. The price depends on wall height, foundation depth, the type of walling, the gate and the ground on your plot.",
     sections: [
       {
         heading: "Walls are priced per running metre",
@@ -217,6 +219,8 @@ export const moreInsights: Insight[] = [
     description:
       "Iron sheet types in Kenya explained: corrugated, box and tile profiles, what gauge means, coatings, and how to check sheets before you buy.",
     date: "2026-11-25",
+    quick:
+      "Iron sheets in Kenya come in a few profiles (corrugated, box and tile-look) and different gauges, which describe how thick the metal is. Check the gauge, the coating and the maker's marking before you buy.",
     sections: [
       {
         heading: "Three things set one iron sheet apart from another",

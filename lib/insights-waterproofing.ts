@@ -62,6 +62,8 @@ export const waterproofingInsights: Insight[] = [
     description:
       "Tiles and grout are not waterproof. How bathrooms and showers should be waterproofed before tiling, and the signs that water is already leaking through.",
     date: "2026-11-22",
+    quick:
+      "Tiles and grout are not waterproof. A bathroom or shower floor needs a waterproofing layer under the tiles, allowed to cure fully before tiling starts.",
     sections: [
       {
         heading: "Tiles are not waterproof",

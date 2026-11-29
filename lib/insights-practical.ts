@@ -9,6 +9,8 @@ export const practicalInsights: Insight[] = [
     description:
       "Why black cotton soil cracks houses and walls, how to spot it on your plot, and the foundations that keep a building sound in Kajiado, Machakos and Nairobi.",
     date: "2026-11-09",
+    quick:
+      "Black cotton soil is clay that swells when wet and shrinks when dry, which can crack foundations, floors and walls. It needs a foundation designed for it, not a standard one.",
     sections: [
       {
         heading: "What black cotton soil is",
