@@ -137,7 +137,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <ul className="mt-5 grid gap-3 md:grid-cols-2">
                 {(p.division === "Interiors"
                   ? [["/book-a-site-visit/", "Book a site visit"], ["/get-a-quote/", "Get a quote"], ["/services/", "All our services"], ["/projects/", "More projects"]] as string[][]
-                  : [["/get-a-quote/", "Get a quote"], ["/book-a-site-visit/", "Book a site visit"], ["/site-supervision/", "Site supervision for your build"], ["/building-inspection/", "Building inspection before you pay"], ["/designs/", "Browse home designs"], ["/insights/", "Read our building guides"]] as string[][]
+                  : [...(p.slug.includes("perimeter-wall") ? [["/insights/perimeter-walls-what-to-know/", "What is a perimeter wall? Read the guide"], ["/perimeter-wall-calculator/", "Perimeter wall cost calculator"]] : []), ["/get-a-quote/", "Get a quote"], ["/book-a-site-visit/", "Book a site visit"], ["/site-supervision/", "Site supervision for your build"], ["/building-inspection/", "Building inspection before you pay"], ["/designs/", "Browse home designs"], ["/insights/", "Read our building guides"]] as string[][]
                 ).map(([href, label]) => (
                   <li key={href}>
                     <Link href={href as string} className="inline-flex items-center gap-1.5 font-medium text-charcoal-deep underline-offset-4 hover:underline">

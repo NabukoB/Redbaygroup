@@ -364,7 +364,7 @@ export const moreInsights: Insight[] = [
     slug: "machine-cut-stone-vs-blocks",
     title: "Machine-cut stone or blocks: which walling?",
     description:
-      "Machine-cut stone, hand-dressed stone and concrete blocks compared for strength, finish, speed and cost drivers when building in Kenya.",
+      "Machine-cut stone vs concrete blocks in Kenya: strength, finish, speed and what drives the cost. A plain comparison to help you choose before you build.",
     date: "2026-11-03",
     sections: [
       {
@@ -466,7 +466,7 @@ export const moreInsights: Insight[] = [
     slug: "planning-a-school-building",
     title: "Planning a school building in Kenya",
     description:
-      "Classroom sizes, safety rules, exits, building around the school calendar and finishes that last: a guide for school owners and boards.",
+      "Planning a school in Kenya? Classroom sizes, safety and exits, building around term dates and finishes that last. A plain guide for owners and boards.",
     date: "2026-11-03",
     sections: [
       {

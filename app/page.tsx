@@ -15,7 +15,7 @@ import { approach, companies, projects, site, type Division } from "@/lib/site";
 
 const featuredProjects = ["karen-perimeter-wall", "nanyuki-perimeter-wall", "kericho-roofing", "kamulu-roofing-shell", "kikuyu-house", "diani-maisonette", "lukenya-four-bedroom", "nakuru-interiors"];
 const featuredDesigns = ["colour-block-bungalow", "round-house", "stone-solar-cottage"];
-const featuredGuides = ["perimeter-wall-cost-kenya", "septic-tank-or-biodigester", "how-to-read-a-bill-of-quantities", "rainwater-harvesting-for-homes", "net-metering-kenya", "types-of-iron-sheets-kenya"];
+const featuredGuides = ["perimeter-wall-cost-kenya", "septic-tank-or-biodigester", "how-to-read-a-bill-of-quantities", "perimeter-walls-what-to-know", "net-metering-kenya", "types-of-iron-sheets-kenya"];
 
 export const metadata = pageMeta({
   title: "Redbay Group | Building Contractors for Homes and Schools in Kenya",

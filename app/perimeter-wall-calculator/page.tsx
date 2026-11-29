@@ -12,9 +12,9 @@ import { projects, site } from "@/lib/site";
 const path = "/perimeter-wall-calculator/";
 
 export const metadata = pageMeta({
-  title: "Perimeter Wall Cost Calculator Kenya",
+  title: "Perimeter Wall Cost Calculator Kenya: Free Estimate",
   description:
-    `Work out what a perimeter wall costs in Kenya. Enter your boundary length for an instant estimate at ${ksh(WALL_RATE)} per metre for a 2.4 m wall.`,
+    `Free perimeter wall cost calculator for Kenya. Enter your boundary length and get a price in seconds, from ${ksh(WALL_RATE)} per metre for a 2.4 m wall.`,
   path,
   image: "perimeter-wall-calculator",
 });
@@ -89,8 +89,14 @@ export default function WallCalculatorPage() {
                 ))}
               </ul>
               <Link
+                href="/insights/perimeter-walls-what-to-know/"
+                className="mt-8 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+              >
+                What is a perimeter wall? Read the guide <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
                 href="/insights/perimeter-wall-cost-kenya/"
-                className="mt-8 inline-flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+                className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
               >
                 What changes the price <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
