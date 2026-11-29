@@ -73,7 +73,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
                     </a>
                   </Button>
                   <Button asChild variant="outline">
-                    <a href={whatsappLink(`Hello Redbay Group, I like the ${d.name} design and would like to talk about building it.`)} target="_blank" rel="noopener noreferrer">
+                    <a href={whatsappLink(`Hello Redbay Group, I like the ${d.name.replace(/^The /, "")} design and would like to talk about building it.`)} target="_blank" rel="noopener noreferrer">
                       Build this home
                     </a>
                   </Button>
@@ -165,7 +165,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
         <CtaPanel
           title="Want a home like this?"
           text="We adapt the design to your plot and budget, then give you an itemised bill of quantities and a fixed quote."
-          message={`Hello Redbay Group, I like the ${d.name} design and would like to talk about building it.`}
+          message={`Hello Redbay Group, I like the ${d.name.replace(/^The /, "")} design and would like to talk about building it.`}
         />
       </main>
       <Footer />
