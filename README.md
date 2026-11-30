@@ -17,7 +17,7 @@ npm run check       # everything: types, lint, build, tests. Run before every pu
 
 - `lib/` holds the content: projects (`site.ts`), guides (`insights*.ts`), designs, areas, services.
 - `public/<projects|designs>/<slug>/` holds photos as `N-800.webp` and `N-1600.webp`.
-- `public/hit.php` and `public/stats-*.php` are the cookie-free visit counter and its private stats page.
+- `public/hit.php` and `public/stats-*.php` are the cookie-free visit counter and its password-protected stats page.
 - `public/.htaccess` holds the security and caching rules.
 
 ## Tests (`tests/`)

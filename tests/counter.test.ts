@@ -1,5 +1,5 @@
 // The cookie-free visit counter (public/hit.php) and the private stats page, run on real PHP.
-import { spawn, type ChildProcess } from "node:child_process";
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,7 +9,9 @@ import { ownVisitsIgnored } from "@/lib/own-visits";
 const PORT = 3191;
 const url = `http://127.0.0.1:${PORT}`;
 const phone = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36";
-const stats = "stats-29384cae6090.php";
+const stats = "stats-66d650a205fe.php";
+const testPassword = "test-only";
+const auth = { authorization: "Basic " + btoa(`redbay:${testPassword}`) };
 let dir = "";
 let php: ChildProcess;
 
@@ -25,7 +27,8 @@ const todaySources = () => Object.values(read("sources.json") ?? {})[0] as Recor
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "counter-"));
   for (const f of ["hit.php", stats]) copyFileSync(join(process.cwd(), "public", f), join(dir, f));
-  php = spawn("php", ["-S", `127.0.0.1:${PORT}`, "-t", dir], { stdio: "ignore" });
+  const hash = execFileSync("php", ["-r", `echo password_hash("${testPassword}", PASSWORD_BCRYPT);`]).toString();
+  php = spawn("php", ["-S", `127.0.0.1:${PORT}`, "-t", dir], { stdio: "ignore", env: { ...process.env, RB_STATS_HASH: hash } });
   for (let i = 0; i < 50; i++) {
     try {
       await fetch(url + "/hit.php");
@@ -85,10 +88,19 @@ describe("counter records visits", () => {
 });
 
 describe("private stats page", () => {
+  it.each([
+    ["no password", {}],
+    ["a wrong password", { authorization: "Basic " + btoa("redbay:wrong") }],
+  ] as [string, Record<string, string>][])("refuses %s and shows nothing", async (_n, headers) => {
+    const res = await fetch(`${url}/${stats}`, { headers });
+    expect(res.status).toBe(401);
+    expect(await res.text()).toBe("Password needed.");
+  });
+
   it("shows totals and sources without PHP errors", async () => {
     await hit({ e: "view", p: "/about/", s: "google", l: "1" });
     await hit({ e: "whatsapp", p: "/about/", s: "google" });
-    const html = await (await fetch(`${url}/${stats}`)).text();
+    const html = await (await fetch(`${url}/${stats}`, { headers: auth })).text();
     expect(html).not.toMatch(/Warning|Notice|Fatal|Deprecated/);
     expect(html).toContain("Where visitors came from");
     expect(html).toContain("<b>Google</b>");
@@ -96,13 +108,13 @@ describe("private stats page", () => {
   });
 
   it("works with no data yet", async () => {
-    const html = await (await fetch(`${url}/${stats}?days=7`)).text();
+    const html = await (await fetch(`${url}/${stats}?days=7`, { headers: auth })).text();
     expect(html).not.toMatch(/Warning|Notice|Fatal|Deprecated/);
     expect(html).toContain("No source data yet");
   });
 
   it("is hidden from search engines", async () => {
-    const res = await fetch(`${url}/${stats}`);
+    const res = await fetch(`${url}/${stats}`, { headers: auth });
     expect(res.headers.get("x-robots-tag")).toContain("noindex");
   });
 });
@@ -124,7 +136,7 @@ describe("counter records where visitors are and their device", () => {
   it("shows visitors abroad on the stats page", async () => {
     await hit({ e: "view", p: "/", s: "direct", l: "1", z: "Europe/London" });
     await hit({ e: "view", p: "/", s: "direct", l: "1", z: "Africa/Nairobi" });
-    const html = await (await fetch(`${url}/${stats}`)).text();
+    const html = await (await fetch(`${url}/${stats}`, { headers: auth })).text();
     expect(html).toContain("United Kingdom");
     expect(html).toMatch(/Visitors outside Kenya: <b>1<\/b> of 2/);
   });

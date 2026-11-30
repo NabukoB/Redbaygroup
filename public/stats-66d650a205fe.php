@@ -1,7 +1,16 @@
 <?php
-// Private tally page: views, WhatsApp taps and calls per page. Not linked anywhere; not indexed.
+// Private tally page: views, WhatsApp taps and calls per page. Password protected; not indexed.
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
+// Password gate. Only a one-way hash is kept here. User name can be anything.
+$given = $_SERVER['PHP_AUTH_PW'] ?? '';
+$auth = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
+if ($given === '' && stripos($auth, 'Basic ') === 0) { $given = explode(':', (string)base64_decode(substr($auth, 6)), 2)[1] ?? ''; }
+if (!password_verify($given, getenv('RB_STATS_HASH') ?: '$2y$10$YEcGgkrNZxtvFjwTAnKT7.kkcL.L2lwZ8ZWgRs6UXVlTO0eFjwCR6')) {
+  header('WWW-Authenticate: Basic realm="Redbay site counts", charset="UTF-8"');
+  http_response_code(401);
+  exit('Password needed.');
+}
 $days = max(1, min(365, (int)($_GET['days'] ?? 30)));
 $data = json_decode(@file_get_contents(__DIR__ . '/_stats/counts.json') ?: '[]', true) ?: [];
 $from = gmdate('Y-m-d', time() + 3 * 3600 - ($days - 1) * 86400);
