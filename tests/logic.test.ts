@@ -135,11 +135,12 @@ describe("roofing sheets calculator", () => {
 
 describe("house cost calculator", () => {
   it("multiplies area by the published rate", () => {
-    expect(houseEstimate("120", "standard").total).toBe(5_850_000);
-    expect(houseEstimate("120", "luxury").total).toBe(10_080_000);
+    expect(houseEstimate("120", "standard")).toMatchObject({ totalLow: 5_400_000, totalHigh: 6_000_000 });
+    expect(houseEstimate("120", "luxury")).toMatchObject({ totalLow: 7_200_000, totalHigh: 11_400_000 });
+    expect(houseEstimate("100", "basic")).toMatchObject({ totalLow: 4_200_000, totalHigh: 4_200_000 });
   });
   it("handles blanks and caps large areas", () => {
-    expect(houseEstimate("", "standard").total).toBe(0);
+    expect(houseEstimate("", "standard").totalLow).toBe(0);
     expect(houseEstimate("9000", "luxury")).toMatchObject({ area: 2000, tooBig: true });
   });
 });

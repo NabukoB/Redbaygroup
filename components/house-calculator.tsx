@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/lib/site";
-import { MAX_AREA, houseEstimate, sizes, tiers, type TierId } from "@/lib/house-cost";
+import { MAX_AREA, houseEstimate, iqsk, sizes, tiers, type TierId } from "@/lib/house-cost";
 import { ksh } from "@/lib/wall";
 
 export function HouseCalculator() {
@@ -10,7 +10,10 @@ export function HouseCalculator() {
   const [tier, setTier] = useState<TierId>("standard");
   const e = houseEstimate(area, tier);
   const name = tiers.find((t) => t.id === tier)!.label.toLowerCase();
-  const message = `Hello Redbay Group, I used your house cost guide: about ${e.area} m² (${name}), published guide ${ksh(e.total)}. I would like a BoQ and a real quote for my house. My site is in: `;
+  const range = (a: number, b: number) => (a === b ? ksh(a) : `${ksh(a)} to ${ksh(b)}`);
+  const million = (n: number) => `${(Math.round(n / 10_000) / 100).toLocaleString("en-KE", { maximumFractionDigits: 2 })}`;
+  const headline = e.totalLow === e.totalHigh ? `KSh ${million(e.totalLow)} million` : `KSh ${million(e.totalLow)} to ${million(e.totalHigh)} million`;
+  const message = `Hello Redbay Group, I used your house cost guide: about ${e.area} m² (${name}), guide ${range(e.totalLow, e.totalHigh)}. I would like a BoQ and a real quote for my house. My site is in: `;
 
   return (
     <div className="rounded-3xl bg-charcoal-deep p-6 text-white md:p-10">
@@ -30,20 +33,20 @@ export function HouseCalculator() {
         ))}
       </div>
 
-      <p className="mt-6 text-sm text-white/60">Type of house</p>
+      <p className="mt-6 text-sm text-white/60">Finish level</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {tiers.map((t) => (
           <button key={t.id} type="button" onClick={() => setTier(t.id)} className={`rounded-full px-4 py-2 text-sm transition-colors ${tier === t.id ? "bg-white text-charcoal-deep" : "bg-white/10 hover:bg-white/20"}`}>
-            {t.label} · {ksh(t.perM2)} per m²
+            {t.label} · {t.low === t.high ? ksh(t.low) : `${ksh(t.low)} to ${ksh(t.high)}`} per m²
           </button>
         ))}
       </div>
 
       <div className="mt-8 border-t border-white/10 pt-8" aria-live="polite">
-        <p className="text-sm text-white/60">Published guide cost for the building</p>
-        <p className="mt-1 text-[clamp(2.4rem,7vw,3.6rem)] font-semibold leading-none tracking-tight">{ksh(e.total)}</p>
+        <p className="text-sm text-white/60">Redbay guide cost for the building</p>
+        <p className="mt-1 text-[clamp(1.9rem,6vw,3rem)] font-semibold leading-tight tracking-tight">{headline}</p>
         <p className="mt-3 text-[15px] leading-relaxed text-white/65">
-          {e.area} m² × {ksh(e.perM2)} per m². This uses the published Nairobi and Central figure for a {name}, from the Institute of Quantity Surveyors of Kenya (IQSK) as reported in October 2025. It is not a Redbay rate. Land, approvals, fittings, furniture and the perimeter wall are not included.
+          {e.area} m² × {range(e.low, e.high)} per m², the Redbay guide rate for the building. For comparison, the published Nairobi and Central figures from the Institute of Quantity Surveyors of Kenya (October 2025) are {ksh(iqsk.standardBungalow)} per m² for a standard bungalow and {ksh(iqsk.luxuryMaisonette)} for a luxury maisonette. Land, approvals and the perimeter wall are not included. This is a guide, not a quote.
         </p>
       </div>
 
@@ -51,7 +54,7 @@ export function HouseCalculator() {
         Get a real quote on WhatsApp
       </a>
       <p className="mt-4 text-sm leading-relaxed text-white/50">
-        Real cost depends on your drawings, finishes, soil, site access and the year. A bill of quantities from your drawings gives the true figure.
+        Your real cost depends on your drawings, finishes, soil, site access and the year. A bill of quantities from your drawings gives the firm figure.
       </p>
     </div>
   );

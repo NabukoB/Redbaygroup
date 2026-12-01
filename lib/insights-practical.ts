@@ -411,6 +411,17 @@ export const practicalInsights: Insight[] = [
     date: "2026-11-25",
     sections: [
       {
+        heading: "Redbay guide rates",
+        body: [
+          "As a contractor, we use these guide rates per square metre for the building. They are a starting point for a budget, not a quote.",
+        ],
+        list: [
+          "Basic finish: about KSh 42,000 per m²",
+          "Standard finish: KSh 45,000 to 50,000 per m²",
+          "Luxury, high-end finish: KSh 60,000 to 95,000 per m²",
+        ],
+      },
+      {
         heading: "The published figures",
         body: [
           "The Institute of Quantity Surveyors of Kenya (IQSK) publishes building cost figures from recently completed projects. Construction Kenya reported them in October 2025. They are the best public starting point for a budget, and they are not a quote.",

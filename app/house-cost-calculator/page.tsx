@@ -12,15 +12,14 @@ const path = "/house-cost-calculator/";
 export const metadata = pageMeta({
   title: "House Construction Cost Calculator Kenya",
   description:
-    "Estimate what a house costs to build in Kenya per square metre, using published Nairobi figures for a standard bungalow and a luxury maisonette.",
+    "Estimate what a house costs to build in Kenya per square metre. Redbay guide rates for basic, standard and luxury finishes, and the published IQSK figures.",
   path,
   image: "house-cost-calculator",
 });
 
 const included = [
-  "Institute of Quantity Surveyors of Kenya (IQSK) building cost figures, as reported in October 2025",
-  "Nairobi and Central: KSh 48,750 per m² for a standard bungalow",
-  "Nairobi and Central: KSh 84,000 per m² for a luxury maisonette",
+  "Redbay guide rates per m² for the building: basic KSh 42,000, standard KSh 45,000 to 50,000, luxury KSh 60,000 to 95,000",
+  "For comparison, the Institute of Quantity Surveyors of Kenya (IQSK) figures reported in October 2025: KSh 48,750 per m² for a standard bungalow and KSh 84,000 for a luxury maisonette in Nairobi and Central",
   "Costs are for the building only, not land, approvals or the perimeter wall",
   "Your own cost depends on drawings, finishes, soil and access",
 ];
@@ -28,11 +27,11 @@ const included = [
 const faqs = [
   {
     q: "How much does it cost to build a house in Kenya per square metre?",
-    a: "Published figures for Nairobi and Central put a standard bungalow at about KSh 48,750 per m² and a luxury maisonette at about KSh 84,000 per m². The real figure for your house depends on your drawings and finishes.",
+    a: "Our guide rates are about KSh 42,000 per m² for a basic finish, KSh 45,000 to 50,000 for standard and KSh 60,000 to 95,000 for luxury, high-end work. Published IQSK figures for Nairobi and Central are about KSh 48,750 for a standard bungalow and KSh 84,000 for a luxury maisonette. The real figure for your house depends on your drawings and finishes.",
   },
   {
     q: "Is this a Redbay price?",
-    a: "No. It is a published industry guide, so you can plan a budget. We give our own price after pricing your drawings in a bill of quantities.",
+    a: "It is our guide rate, so you can plan a budget. It is not a quote. We give a firm price after pricing your drawings in a bill of quantities.",
   },
   {
     q: "How do I get an exact cost?",
@@ -67,7 +66,7 @@ export default function HouseCalculatorPage() {
           crumbs={[{ name: "House cost calculator", path }]}
           label="Calculator"
           title="What does it cost to build your house?"
-          intro="Enter the floor area for a published-guide estimate, then send it to us for a bill of quantities and a real quote."
+          intro="Enter the floor area and pick a finish level for a guide estimate, then send it to us for a bill of quantities and a real quote."
         >
           <HouseCalculator />
         </PageHero>
