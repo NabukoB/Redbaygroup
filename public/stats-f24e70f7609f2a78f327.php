@@ -1,7 +1,39 @@
 <?php
-// Private tally page: views, WhatsApp taps and calls per page. Not linked anywhere; not indexed.
+// Private tally page. Needs a password. Not linked anywhere; not indexed.
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
+header('Referrer-Policy: no-referrer');
+$PASS_HASH = '$2y$12$voPW6sJ6B9m9Ch2z5yW38Opjqrc1jBkRgCe06j/ncxGyZJ1VzApz.';
+$dir = __DIR__ . '/_stats';
+@mkdir($dir, 0755, true);
+// Secret key for the sign-in cookie. Created once on the server; it is never in the code.
+$keyFile = $dir . '/.key';
+if (!is_file($keyFile)) { @file_put_contents($keyFile, bin2hex(random_bytes(32)), LOCK_EX); @chmod($keyFile, 0600); }
+$key = trim((string)@file_get_contents($keyFile));
+$sign = fn($exp) => $exp . '.' . hash_hmac('sha256', 'stats' . $exp, $key);
+$ok = false;
+if (isset($_COOKIE['rb_stats']) && $key !== '') {
+  [$exp] = explode('.', $_COOKIE['rb_stats'] . '.', 2);
+  $ok = ctype_digit($exp) && (int)$exp > time() && hash_equals($sign($exp), $_COOKIE['rb_stats']);
+}
+if (!$ok) {
+  // Lock out guessing: 5 wrong tries in 15 minutes blocks sign-in for 15 minutes
+  $failFile = $dir . '/.fails';
+  $fails = array_filter((array)json_decode((string)@file_get_contents($failFile), true), fn($t) => $t > time() - 900);
+  $msg = '';
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (count($fails) >= 5) { $msg = 'Too many wrong tries. Wait 15 minutes.'; }
+    elseif (password_verify((string)($_POST['pw'] ?? ''), $PASS_HASH)) {
+      $exp = time() + 7 * 86400;
+      setcookie('rb_stats', $sign($exp), ['expires' => $exp, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
+      header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'));
+      exit;
+    } else { $fails[] = time(); @file_put_contents($failFile, json_encode(array_values($fails)), LOCK_EX); sleep(2); $msg = 'Wrong password.'; }
+  }
+  http_response_code(401);
+  echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sign in</title><style>body{font-family:system-ui,sans-serif;max-width:340px;margin:20vh auto;padding:0 16px}input,button{font:inherit;padding:12px;width:100%;box-sizing:border-box;margin-top:10px}button{background:#1d1f21;color:#fff;border:0;border-radius:8px}</style></head><body><h1 style="font-size:22px">Redbay counts</h1><form method="post"><input type="password" name="pw" placeholder="Password" autofocus autocomplete="current-password"><button>Sign in</button></form><p style="color:#b00">' . htmlspecialchars($msg) . '</p></body></html>';
+  exit;
+}
 $days = max(1, min(365, (int)($_GET['days'] ?? 30)));
 $data = json_decode(@file_get_contents(__DIR__ . '/_stats/counts.json') ?: '[]', true) ?: [];
 $from = gmdate('Y-m-d', time() + 3 * 3600 - ($days - 1) * 86400);

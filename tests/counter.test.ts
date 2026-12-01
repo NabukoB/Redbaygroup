@@ -1,6 +1,6 @@
 // The cookie-free visit counter (public/hit.php) and the private stats page, run on real PHP.
-import { spawn, type ChildProcess } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -9,7 +9,7 @@ import { ownVisitsIgnored } from "@/lib/own-visits";
 const PORT = 3191;
 const url = `http://127.0.0.1:${PORT}`;
 const phone = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36";
-const stats = "stats-29384cae6090.php";
+const stats = "stats-f24e70f7609f2a78f327.php";
 let dir = "";
 let php: ChildProcess;
 
@@ -19,12 +19,25 @@ const read = (file: string) => {
   const p = join(dir, "_stats", file);
   return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null;
 };
+// Sign in to the stats page and fetch it with the cookie
+const signIn = async (password = "test-pass") => {
+  const res = await fetch(`${url}/${stats}`, { method: "POST", body: new URLSearchParams({ pw: password }), redirect: "manual" });
+  return (res.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+};
+const statsPage = async (query = "") => {
+  const cookie: string = (await signIn()) ?? "";
+  return fetch(`${url}/${stats}${query}`, { headers: { cookie } });
+};
 const today = () => Object.values(read("counts.json") ?? {})[0] as Record<string, Record<string, number>>;
 const todaySources = () => Object.values(read("sources.json") ?? {})[0] as Record<string, { visit?: number; whatsapp?: number; pages?: Record<string, number> }>;
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "counter-"));
-  for (const f of ["hit.php", stats]) copyFileSync(join(process.cwd(), "public", f), join(dir, f));
+  copyFileSync(join(process.cwd(), "public", "hit.php"), join(dir, "hit.php"));
+  // The real password hash stays out of the tests: swap in a hash of a test password
+  const testHash = execFileSync("php", ["-r", 'echo password_hash("test-pass", PASSWORD_BCRYPT);']).toString();
+  const page = readFileSync(join(process.cwd(), "public", stats), "utf8").replace(/\$PASS_HASH = '[^']*';/, `$PASS_HASH = '${testHash}';`);
+  writeFileSync(join(dir, stats), page);
   php = spawn("php", ["-S", `127.0.0.1:${PORT}`, "-t", dir], { stdio: "ignore" });
   for (let i = 0; i < 50; i++) {
     try {
@@ -88,7 +101,7 @@ describe("private stats page", () => {
   it("shows totals and sources without PHP errors", async () => {
     await hit({ e: "view", p: "/about/", s: "google", l: "1" });
     await hit({ e: "whatsapp", p: "/about/", s: "google" });
-    const html = await (await fetch(`${url}/${stats}`)).text();
+    const html = await (await statsPage()).text();
     expect(html).not.toMatch(/Warning|Notice|Fatal|Deprecated/);
     expect(html).toContain("Where visitors came from");
     expect(html).toContain("<b>Google</b>");
@@ -96,7 +109,7 @@ describe("private stats page", () => {
   });
 
   it("works with no data yet", async () => {
-    const html = await (await fetch(`${url}/${stats}?days=7`)).text();
+    const html = await (await statsPage("?days=7")).text();
     expect(html).not.toMatch(/Warning|Notice|Fatal|Deprecated/);
     expect(html).toContain("No source data yet");
   });
@@ -105,6 +118,27 @@ describe("private stats page", () => {
     const res = await fetch(`${url}/${stats}`);
     expect(res.headers.get("x-robots-tag")).toContain("noindex");
   });
+
+  it("shows nothing without the password", async () => {
+    await hit({ e: "view", p: "/about/", s: "google", l: "1" });
+    const res = await fetch(`${url}/${stats}`);
+    expect(res.status).toBe(401);
+    const html = await res.text();
+    expect(html).toContain("Sign in");
+    expect(html).not.toContain("/about/");
+    expect(html).not.toContain("Page views");
+  });
+
+  it("rejects a wrong password and a forged cookie", async () => {
+    expect(await signIn("wrong")).toBe("");
+    const res = await fetch(`${url}/${stats}`, { headers: { cookie: "rb_stats=9999999999.abc" } });
+    expect(res.status).toBe(401);
+  });
+
+  it("locks out after five wrong tries, even for the right password", async () => {
+    for (let i = 0; i < 5; i++) await signIn("wrong");
+    expect(await signIn("test-pass")).toBe("");
+  }, 30000);
 });
 
 describe("counter records where visitors are and their device", () => {
@@ -124,7 +158,7 @@ describe("counter records where visitors are and their device", () => {
   it("shows visitors abroad on the stats page", async () => {
     await hit({ e: "view", p: "/", s: "direct", l: "1", z: "Europe/London" });
     await hit({ e: "view", p: "/", s: "direct", l: "1", z: "Africa/Nairobi" });
-    const html = await (await fetch(`${url}/${stats}`)).text();
+    const html = await (await statsPage()).text();
     expect(html).toContain("United Kingdom");
     expect(html).toMatch(/Visitors outside Kenya: <b>1<\/b> of 2/);
   });
