@@ -481,6 +481,8 @@ export const practicalInsights: Insight[] = [
     description:
       "Typical gypsum ceiling prices in Kenya per square metre, supplied and fixed, by design, what is left out, and how to price your own rooms.",
     date: "2026-11-25",
+    quick:
+      "A gypsum ceiling is priced per square metre, supplied and fixed. In November 2026 a plain flat ceiling is about KSh 900 to 1,500 per m², a simple drop or coffer about KSh 1,500 to 2,200, and bulkheads with LED coves KSh 2,200 to 3,500 and above.",
     sections: [
       {
         heading: "How gypsum ceilings are priced",

@@ -161,6 +161,8 @@ export const moreInsights: Insight[] = [
     description:
       "Iron sheets, stone-coated tiles, clay and concrete tiles, and flat concrete roofs compared on weight, noise, upkeep and how long they last.",
     date: "2026-11-03",
+    quick:
+      "Iron sheets are the lightest and cheapest roof, but noisier and hotter. Stone-coated tiles are quieter and still light. Clay and concrete tiles and flat concrete roofs are heavy and need a stronger structure. Choose before the structure is designed.",
     sections: [
       {
         heading: "Choose the roof with the structure",
@@ -211,6 +213,7 @@ export const moreInsights: Insight[] = [
       { label: "Bungalow with a grey stone-coated tile roof, Tala", href: "/projects/tala-bungalow-shell/" },
       { label: "Flat roofs: are they practical?", href: "/insights/flat-roofs-practical-questions/" },
       { label: "Types of iron sheets in Kenya", href: "/insights/types-of-iron-sheets-kenya/" },
+      { label: "Roofing sheets calculator", href: "/roofing-sheets-calculator/" },
     ],
   },
   {
@@ -366,6 +369,8 @@ export const moreInsights: Insight[] = [
     description:
       "Machine-cut stone vs concrete blocks in Kenya: strength, finish, speed and what drives the cost. A plain comparison to help you choose before you build.",
     date: "2026-11-03",
+    quick:
+      "Machine-cut stone goes up fast with square faces and can be left exposed. Blocks are the common plastered choice. Which is cheaper depends on how far the quarry is, so compare delivered prices for your site.",
     sections: [
       {
         heading: "The walls set the budget",
