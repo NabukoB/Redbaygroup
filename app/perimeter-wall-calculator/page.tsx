@@ -106,6 +106,12 @@ export default function WallCalculatorPage() {
               >
                 Setting up a site before you build? Site setup <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <Link
+                href="/book-a-site-visit/"
+                className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+              >
+                Book a site visit to measure your boundary <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
             <div className="space-y-3">
               {faqs.map((f, i) => (

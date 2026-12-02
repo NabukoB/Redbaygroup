@@ -77,6 +77,18 @@ export default function MaterialsCalculatorPage() {
               <Link href="/insights/how-many-blocks-and-bags-of-cement-for-a-house/" className="mt-8 inline-flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline">
                 Read the guide: how many blocks and bags of cement <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <Link
+                href="/bill-of-quantities-service/"
+                className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+              >
+                Need a full bill of quantities? <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/site-supervision/"
+                className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+              >
+                Site supervision while you build <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
             <div className="space-y-3">
               {faqs.map((f, i) => (
