@@ -89,6 +89,12 @@ export default function HouseCalculatorPage() {
               >
                 How building costs are worked out <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <Link
+                href="/insights/how-many-blocks-and-bags-of-cement-for-a-house/"
+                className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+              >
+                How many blocks and bags of cement a house needs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
             <div className="space-y-3">
               {faqs.map((f, i) => (

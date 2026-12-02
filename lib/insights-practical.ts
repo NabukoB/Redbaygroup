@@ -742,6 +742,8 @@ export const practicalInsights: Insight[] = [
     description:
       "How to work out how many blocks, bags of cement, sand and ballast a house needs, with the simple formulas builders use and what to add for waste.",
     date: "2026-11-26",
+    quick:
+      "A 400 × 200 mm block covers 0.08 m² of wall, so you need about 12.5 blocks per square metre, plus about 5% for breakage. Concrete is worked out by volume, then split into cement, sand and ballast by the mix.",
     sections: [
       {
         heading: "Start with the wall area",

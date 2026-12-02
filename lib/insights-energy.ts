@@ -64,7 +64,7 @@ export const energyInsights: Insight[] = [
       "When a small wind turbine makes sense in Kenya, how vertical-axis turbines differ, why your site matters, and how Redbay Energy supplies and installs them.",
     date: "2026-11-04",
     quick:
-      "Yes. Redbay Energy supplies and installs small wind turbines in Kenya, including Elege vertical-axis turbines. Whether one makes sense depends on how windy your exact site is, so check the wind first.",
+      "Yes. Redbay Energy supplies and installs small wind turbines in Kenya, including Elege and FS series turbines. Whether one makes sense depends on how windy your exact site is, so check the wind first.",
     sections: [
       {
         heading: "Are small wind turbines available in Kenya?",
@@ -97,6 +97,23 @@ export const energyInsights: Insight[] = [
         body: [
           "Most turbines you see have a propeller facing the wind. Vertical-axis turbines spin around an upright shaft instead. They accept wind from any direction without turning to face it, cope better with gusty, changing wind, and are usually quieter. They are generally less efficient than propeller types in steady, strong wind, so the choice depends on your site.",
           "Redbay Energy installs Elege vertical-axis turbines, chosen for sites where the wind changes direction often.",
+        ],
+      },
+      {
+        heading: "Brands and sizes we supply",
+        body: [
+          "Redbay Energy supports two turbine brands. Prices are on request, because the right size and mast depend on your site.",
+        ],
+        list: [
+          "Elege vertical-axis turbines, EL-1000 to EL-5000, rated from 1 kW to 5 kW. The maker lists them starting to turn at 1.5 to 2 m/s, reaching rated power at about 12 m/s and a cut-in speed of about 4 m/s, below which they make no useful power.",
+          "FS series horizontal-axis (propeller) turbines with two blades, models FS-400, FS-600, FS-1000 and FS-2000, rated at about 11 m/s, with masts of 7 to 12 metres.",
+        ],
+      },
+      {
+        heading: "Rated power is not what you will get",
+        body: [
+          "A turbine's rated power is what it makes at its rated wind speed, which is 11 to 12 m/s for these models. That is a strong wind, and most Kenyan sites average far less. Because power rises with the cube of wind speed, a turbine in a 6 m/s wind makes only about one eighth of its rated power, and in a 4 m/s wind about one thirtieth. These are rough figures from the physics, not a promise for any turbine.",
+          "So size a turbine from the wind you measure at your site, not from the number on the box. All speeds and ratings above are the manufacturers' own figures. Send us your location and what you want to power, and we will quote the right size, mast and installation.",
         ],
       },
       {

@@ -215,9 +215,9 @@ export const moreInsights: Insight[] = [
   },
   {
     slug: "types-of-iron-sheets-kenya",
-    title: "Types of iron sheets in Kenya: gauges and profiles",
+    title: "Iron Sheet Types in Kenya: Gauges and Profiles",
     description:
-      "Iron sheet types in Kenya explained: corrugated, box and tile profiles, what gauge means, coatings, and how to check sheets before you buy.",
+      "Iron sheets in Kenya: corrugated, box profile and tile-look sheets, what gauge 28, 30 and 32 means, coatings, and how to check sheets before you buy.",
     date: "2026-11-25",
     quick:
       "Iron sheets in Kenya come in a few profiles (corrugated, box and tile-look) and different gauges, which describe how thick the metal is. Check the gauge, the coating and the maker's marking before you buy.",
