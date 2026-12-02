@@ -61,9 +61,18 @@ export const energyInsights: Insight[] = [
     slug: "small-wind-turbines-kenya",
     title: "Small wind turbines for homes and schools in Kenya",
     description:
-      "When a small wind turbine makes sense in Kenya, how vertical-axis turbines differ, why site and height matter, and how wind pairs with solar.",
+      "When a small wind turbine makes sense in Kenya, how vertical-axis turbines differ, why your site matters, and how Redbay Energy supplies and installs them.",
     date: "2026-11-04",
+    quick:
+      "Yes. Redbay Energy supplies and installs small wind turbines in Kenya, including Elege vertical-axis turbines. Whether one makes sense depends on how windy your exact site is, so check the wind first.",
     sections: [
+      {
+        heading: "Are small wind turbines available in Kenya?",
+        body: [
+          "Yes. Redbay Energy offers supply and installation of small wind turbines for homes and schools in Kenya. Wind pairs best with solar panels and a battery, so we look at the whole system, not the turbine alone.",
+          "A turbine only pays off where the wind is good enough, so the first step is to check your site. The sections below explain how.",
+        ],
+      },
       {
         heading: "Wind depends on your site",
         body: [
@@ -109,6 +118,7 @@ export const energyInsights: Insight[] = [
       },
     ],
     related: [
+      { label: "Hybrid solar and wind systems", href: "/hybrid-solar-wind-systems/" },
       { label: "Redbay Energy: solar and wind", href: "/companies/energy/" },
       { label: "Solar and wind hybrid systems", href: "/insights/solar-wind-hybrid-systems/" },
     ],
