@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/1wh89_ig8dz09.css","style"]
+:HL["/_next/static/chunks/0aguscw5o8yx1.css","style"]
 :HC["/",""]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"topic","t":"d","k":"solar-water-and-energy","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"topics","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"yeC52yNqBEKWo2JyMvjFs","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"9hbzVdSDwh7U2pvuDooLQ","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
