@@ -101,6 +101,12 @@ export default function WallCalculatorPage() {
                 What changes the price <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
+                href="/insights/blocks-for-perimeter-wall-50-by-100-plot/"
+                className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+              >
+                How many blocks for a 50 × 100 plot? <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
                 href="/services/site-setup/"
                 className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
               >

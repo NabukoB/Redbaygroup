@@ -16,6 +16,7 @@ export const guideImages: Record<string, GuideImage> = {
   "how-to-read-a-bill-of-quantities": panel("file", "Bill of quantities"),
   "does-your-quotation-include-everything": panel("clipboard", "Quotation checklist"),
   "perimeter-wall-cost-kenya": p("karen-perimeter-wall", "finished-panels", "Finished stone perimeter wall panels in Karen"),
+  "blocks-for-perimeter-wall-50-by-100-plot": p("kikuyu-perimeter-wall", "wall-corner", "Corner of a perimeter wall going up in Kikuyu"),
   "gypsum-ceiling-cost-kenya": p("cyber1-office-interiors", "reception-ceiling", "Gypsum ceiling with recessed lighting in an office reception"),
   "septic-tank-cost-kenya": panel("tank", "Septic tanks"),
   "building-your-house-in-phases": p("kikuyu-house", "front", "Two-storey house in Kikuyu at shell stage with balconies and steel balustrades"),

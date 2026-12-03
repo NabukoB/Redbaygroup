@@ -93,6 +93,77 @@ export const moreInsights: Insight[] = [
       { label: "Perimeter wall in Karen", href: "/projects/karen-perimeter-wall/" },
       { label: "Perimeter wall in Kikuyu", href: "/projects/kikuyu-perimeter-wall/" },
       { label: "Perimeter walls: what to know before you build", href: "/insights/perimeter-walls-what-to-know/" },
+      { label: "How many blocks for a 50 × 100 plot wall?", href: "/insights/blocks-for-perimeter-wall-50-by-100-plot/" },
+    ],
+  },
+  {
+    slug: "blocks-for-perimeter-wall-50-by-100-plot",
+    title: "How many blocks for a 50 × 100 plot perimeter wall?",
+    description:
+      "How many blocks a 50 × 100 ft (1/8 acre) plot perimeter wall needs at different heights, how to work it out for your own plot, and what the count leaves out.",
+    date: "2026-12-03",
+    quick:
+      "A 50 × 100 ft plot has a boundary of about 91 metres. A 2.4 m high wall in standard 400 × 200 mm blocks needs roughly 2,900 blocks, including 5% for breakage, before you deduct the gates.",
+    sections: [
+      {
+        heading: "The boundary of a 50 × 100 ft plot",
+        body: [
+          "A 50 × 100 ft plot, usually called an eighth of an acre, measures about 15.24 by 30.48 metres. Walk all four sides and the boundary comes to about 91 metres: 2 × (15.24 + 30.48) = 91.44.",
+          "Your own plot may not be a perfect rectangle, so measure the real boundary on site. If a neighbour already has a wall on one side, you may only need to build the other sides.",
+        ],
+      },
+      {
+        heading: "How the block count is worked out",
+        body: [
+          "Multiply the length of the wall by its height above ground to get the face area in square metres. A standard 400 × 200 mm block covers 0.08 square metres of wall, so you need about 12.5 blocks for every square metre. Add about 5% for breakage and cutting. The thickness of the block does not change the count, because it is the face that matters.",
+          "For a 2.4 m wall around 91.44 metres: 91.44 × 2.4 = 219.5 square metres. Multiply by 12.5 to get about 2,743 blocks, and add 5% for about 2,880.",
+        ],
+      },
+      {
+        heading: "Blocks for the whole boundary at common heights",
+        body: ["These figures cover all 91.44 metres, including 5% for waste, and round to the nearest ten:"],
+        list: [
+          "1.8 m high: about 2,160 blocks",
+          "2.1 m high: about 2,520 blocks",
+          "2.4 m high: about 2,880 blocks",
+          "3.0 m high: about 3,600 blocks",
+        ],
+      },
+      {
+        heading: "Take off the gates",
+        body: [
+          "Gates and pedestrian doors are openings, not wall. For example, 4 metres of gate openings in a 2.4 m wall is 9.6 square metres, which is about 125 blocks you do not need. Take it off once you know your gate sizes.",
+        ],
+      },
+      {
+        heading: "What the block count leaves out",
+        body: ["The number above is blocks for the wall face only. A full wall also needs:"],
+        list: [
+          "Foundation: the trench, footing and the stone or concrete below ground, as the design requires",
+          "Reinforced concrete columns and a ring beam, with the sizes and spacing set by the drawings or your engineer",
+          "Cement and sand for mortar, plus plaster and paint if the wall is finished",
+          "The gate itself, and any steel or railings on top",
+        ],
+      },
+      {
+        heading: "What the wall costs",
+        body: [
+          `Blocks are only part of the price. Redbay builds standard perimeter walls from ${ksh(WALL_RATE)} per running metre, for a wall 2.4 metres high on a foundation 0.8 metres deep. For a 91 metre boundary that comes to about ${ksh(91 * WALL_RATE)} before the gate. We confirm the rate after seeing the site.`,
+        ],
+      },
+      {
+        heading: "Work it out for your own plot",
+        body: [
+          "Our perimeter wall calculator gives a price from your boundary length, and the building materials calculator gives block and cement quantities. If you want a quotation with labour and materials listed separately, send us your plot size on WhatsApp.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Perimeter wall calculator: get an instant estimate", href: "/perimeter-wall-calculator/" },
+      { label: "Perimeter wall cost in Kenya: what you pay per metre", href: "/insights/perimeter-wall-cost-kenya/" },
+      { label: "Perimeter walls: what to know before you build", href: "/insights/perimeter-walls-what-to-know/" },
+      { label: "How many blocks and bags of cement for a house?", href: "/insights/how-many-blocks-and-bags-of-cement-for-a-house/" },
+      { label: "Building materials calculator", href: "/building-materials-calculator/" },
     ],
   },
   {

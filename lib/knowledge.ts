@@ -27,6 +27,7 @@ export const topics: Topic[] = [
       "how-to-read-a-bill-of-quantities",
       "does-your-quotation-include-everything",
       "perimeter-wall-cost-kenya",
+      "blocks-for-perimeter-wall-50-by-100-plot",
       "gypsum-ceiling-cost-kenya",
       "septic-tank-cost-kenya",
       "building-your-house-in-phases",
@@ -222,6 +223,7 @@ const houseCalc: Help = { label: "House cost calculator", text: "A quick publish
 export const guideHelp: Record<string, Help[]> = {
   "perimeter-wall-cost-kenya": [wallCalc, siteSetup, boq],
   "perimeter-walls-what-to-know": [wallCalc, siteSetup, quote],
+  "blocks-for-perimeter-wall-50-by-100-plot": [wallCalc, materialsCalc, quote],
   "septic-tank-cost-kenya": [boq, quote],
   "septic-tank-or-biodigester": [boq, quote],
   "gypsum-ceiling-cost-kenya": [interiors, quote],
