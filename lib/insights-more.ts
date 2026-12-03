@@ -167,6 +167,138 @@ export const moreInsights: Insight[] = [
     ],
   },
   {
+    slug: "perimeter-wall-mistakes-kenya",
+    title: "Perimeter wall mistakes in Kenya to avoid",
+    description:
+      "The perimeter wall mistakes that lead to cracks, leaning and collapse in Kenya: boundary, foundation, columns, drainage and gates, and how to avoid each.",
+    date: "2026-12-03",
+    quick:
+      "Most perimeter walls fail from a few causes: a weak foundation, too few columns, no drainage and a wall built on the wrong line. Each is cheap to prevent before building and costly to fix afterwards.",
+    sections: [
+      {
+        heading: "Building before the boundary is confirmed",
+        body: [
+          "A wall built a little over the line can mean a dispute with a neighbour and a wall to demolish. Before digging, have the beacons found or re-established by a licensed surveyor, and agree the line with the neighbours.",
+        ],
+      },
+      {
+        heading: "A weak or missing foundation",
+        body: [
+          "Most failed boundary walls fail at the bottom. A wall that stands on the topsoil, or on a thin footing, cracks and leans as the ground moves. A proper wall sits in a trench on a concrete footing, with the foundation courses and a damp-proof layer before the walling starts. Ask the builder how deep the trench is and what goes in it.",
+        ],
+      },
+      {
+        heading: "Ignoring the soil",
+        body: [
+          "Black cotton soil swells in the rains and shrinks when dry, and it will crack a wall built as if the ground were firm. If your plot has dark, sticky soil that cracks open in the dry season, the foundation needs to be designed for it. Our guide on building on black cotton soil explains the options.",
+        ],
+      },
+      {
+        heading: "Too few columns, or columns that are too light",
+        body: [
+          "Long walls need reinforced concrete columns at regular intervals, and the wall needs a beam along the top, to stay straight. A wall built with only a few columns can lean or crack between them. The taller the wall, the stronger the foundation and columns must be, so a very tall wall should be checked by an engineer. Ask for the column size, the spacing and the steel in writing.",
+        ],
+      },
+      {
+        heading: "No plan for water",
+        body: [
+          "A wall can act like a dam on a sloping plot, and standing water pushes on it and undermines the base. Leave weep holes or gaps so water can pass, finish the top with a coping to shed rain, and plan where the water along the wall will go.",
+        ],
+      },
+      {
+        heading: "Deciding the gate last",
+        body: [
+          "A heavy gate pulls on its columns every time it opens. If the gate is chosen after the wall is built, the columns may be too light to carry it. Decide the gate type and size first, so the gate columns can be built stronger, and check that the gate swings into the plot and not onto the road.",
+        ],
+      },
+      {
+        heading: "Choosing on the lowest price per metre",
+        body: [
+          "Two quotes per metre can describe very different walls. One may have a deeper foundation, closer columns and plaster, and the other may leave them out. Compare the same list for every builder: foundation depth, column size and spacing, the type of block or stone, plaster and paint, and the gate. Our guide on what a quotation should include shows what to ask.",
+        ],
+      },
+      {
+        heading: "Paying everything before the work is seen",
+        body: [
+          "Agree stages, such as the foundation, the walling, the plaster and the gate, and pay each after you have seen it. The foundation is covered once the walling starts, so inspect the trench before it is closed.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Perimeter walls: what to know before you build", href: "/insights/perimeter-walls-what-to-know/" },
+      { label: "Perimeter wall cost in Kenya: what you pay per metre", href: "/insights/perimeter-wall-cost-kenya/" },
+      { label: "Building on black cotton soil", href: "/insights/building-on-black-cotton-soil/" },
+      { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
+      { label: "Perimeter wall calculator: get an instant estimate", href: "/perimeter-wall-calculator/" },
+    ],
+  },
+  {
+    slug: "roofing-mistakes-kenya",
+    title: "Roofing mistakes in Kenya that cause leaks",
+    description:
+      "Roofing mistakes in Kenya that cause leaks and early repairs: thin sheets, weak fixing, low pitch, poor joints and untreated timber, and how to avoid them.",
+    date: "2026-12-03",
+    quick:
+      "Most roof leaks come from a few avoidable mistakes: thin sheets, too few fixings, a pitch that is too low for the profile, poor joints and untreated timber. Ask about each one before the roof goes on.",
+    sections: [
+      {
+        heading: "Choosing the roof after the walls are up",
+        body: [
+          "The roof covering decides how heavy the roof is, and the weight decides how strong the trusses and walls must be. Choose the covering before the structure is designed. Our guide on roofing options compares the common choices.",
+        ],
+      },
+      {
+        heading: "Buying thin sheets to save money",
+        body: [
+          "Thin sheets dent, flap in the wind and wear out sooner. The gauge number runs backwards, so a higher number means a thinner sheet. Ask for the gauge and the thickness in millimetres in writing, check the maker's marking on the sheets when they arrive, and be careful with a price far below the rest of the market.",
+        ],
+      },
+      {
+        heading: "Too few fixings, or the wrong ones",
+        body: [
+          "A roof that is lightly fixed can lift in strong wind and leak around the holes. Ask what fasteners are used, how many per sheet, and whether each has a sealing washer. A good roofer fixes through the right part of the profile, as the sheet maker advises.",
+        ],
+      },
+      {
+        heading: "A pitch that is too low for the profile",
+        body: [
+          "Each sheet profile has a minimum slope below which water can back up under the laps in heavy rain. A very low pitch also leaves leaves and dust on the sheets. Ask the maker or your engineer for the minimum pitch of the profile you choose, and design the roof to it.",
+        ],
+      },
+      {
+        heading: "Poor laps and no flashing",
+        body: [
+          "Most roof leaks are not through the middle of a sheet. They come from the joints: the overlap between sheets, the ridge, the valleys, and where the roof meets a wall. These need proper overlaps and flashings. Check them after the first heavy rain, while the roofer is still on the job.",
+        ],
+      },
+      {
+        heading: "Untreated timber and weak trusses",
+        body: [
+          "If the roof uses timber, it should be treated against termites and rot, and the trusses should be made to the structural drawing, not guessed on site. A sagging truss pulls the sheets out of line and opens the joints. Steel trusses should be painted against rust, including at the cuts and welds.",
+        ],
+      },
+      {
+        heading: "No ceiling or insulation",
+        body: [
+          "Iron sheets are noisy in heavy rain and hot in the sun. A ceiling and insulation under the sheets deal with both. It is far cheaper to plan them with the roof than to add them to an occupied house.",
+        ],
+      },
+      {
+        heading: "Forgetting gutters and rainwater",
+        body: [
+          "Water running off the roof should be led away from the walls and foundation. Plan the gutters, downpipes and fascia boards at the start, and consider a tank to store the rainwater.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Roofing in Kenya: iron sheets, tiles or flat roof?", href: "/insights/roofing-options-kenya/" },
+      { label: "Types of iron sheets in Kenya", href: "/insights/types-of-iron-sheets-kenya/" },
+      { label: "Roofing sheets calculator", href: "/roofing-sheets-calculator/" },
+      { label: "Flat roof leaking: causes and fixes", href: "/insights/flat-roof-leaking-causes-and-fixes/" },
+      { label: "Rainwater harvesting for homes", href: "/insights/rainwater-harvesting-for-homes/" },
+    ],
+  },
+  {
     slug: "building-approvals-kenya",
     title: "Building approvals in Kenya: what you need",
     description:

@@ -28,6 +28,7 @@ export const topics: Topic[] = [
       "does-your-quotation-include-everything",
       "perimeter-wall-cost-kenya",
       "blocks-for-perimeter-wall-50-by-100-plot",
+      "perimeter-wall-mistakes-kenya",
       "gypsum-ceiling-cost-kenya",
       "septic-tank-cost-kenya",
       "building-your-house-in-phases",
@@ -52,6 +53,7 @@ export const topics: Topic[] = [
       "Choosing a roof, working out what a leak really is, and picking the waterproofing that suits the surface. Most leaks come from a few repeat mistakes, and most are cheaper to prevent than to repair.",
     guides: [
       "roofing-options-kenya",
+      "roofing-mistakes-kenya",
       "flat-roofs-practical-questions",
       "flat-roof-leaking-causes-and-fixes",
       "damp-and-waterproofing",
@@ -224,6 +226,7 @@ export const guideHelp: Record<string, Help[]> = {
   "perimeter-wall-cost-kenya": [wallCalc, siteSetup, boq],
   "perimeter-walls-what-to-know": [wallCalc, siteSetup, quote],
   "blocks-for-perimeter-wall-50-by-100-plot": [wallCalc, materialsCalc, quote],
+  "perimeter-wall-mistakes-kenya": [wallCalc, siteSetup, quote],
   "septic-tank-cost-kenya": [boq, quote],
   "septic-tank-or-biodigester": [boq, quote],
   "gypsum-ceiling-cost-kenya": [interiors, quote],
