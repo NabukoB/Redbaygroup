@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/1-2o-7amgh23_.css","style"]
+:HL["/_next/static/chunks/14tzs1fnwt365.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"bill-of-quantities-service","h":64,"c":"$Q2"}]]
-0:{"b":"u1W1yH1iLdG8xAFbEWGiA","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"p5NmC1gAeRoSuv60yt2rn","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

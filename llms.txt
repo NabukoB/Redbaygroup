@@ -13,7 +13,7 @@
 ## Pricing
 
 - Quotes are itemised bills of quantities with one fixed price, quoted with no VAT added (Redbay is not VAT-registered).
-- Perimeter walls: from KSh 14,000 per running metre for a wall 2.4 m high on a foundation 0.8 m deep; no VAT added; gate priced separately.
+- Perimeter walls: KSh 12,500 to KSh 14,500 per running metre, depending on the specification, for a wall 2.4 m high on a foundation 0.8 m deep; no VAT added; gate priced separately.
 - [Perimeter wall cost calculator](https://redbaygroup.co.ke/perimeter-wall-calculator/): instant estimate from the boundary length.
 - [Construction Knowledge Hub](https://redbaygroup.co.ke/insights/): guides by topic, from building costs to roofing, materials and finishes.
 - [Capability statement](https://redbaygroup.co.ke/capability-statement/): registration, insurance, process and selected work for institutions, with a one-page PDF.
@@ -105,7 +105,7 @@
 - [Solar and wind hybrid systems explained](https://redbaygroup.co.ke/insights/solar-wind-hybrid-systems/): How a solar and wind hybrid system works, why it gives steadier power than solar alone, and what a home or school needs: panels, turbine, batteries, inverter.
 - [Solar water heaters in Kenya: are they worth it?](https://redbaygroup.co.ke/insights/solar-water-heaters-kenya/): How solar water heaters work, flat-plate or evacuated-tube, sizing the tank, hard water and roof placement, and why they are no longer compulsory in Kenya.
 - [Solar power for schools in Kenya: a planning guide](https://redbaygroup.co.ke/insights/solar-for-schools-kenya/): How to plan solar for a school in Kenya: day and boarding loads, batteries, water pumping, security against theft, maintenance and phasing the investment.
-- [Perimeter wall cost in Kenya: what you pay per metre](https://redbaygroup.co.ke/insights/perimeter-wall-cost-kenya/): Perimeter wall cost in Kenya: from KSh 14,000 per running metre for a 2.4 m wall on a 0.8 m deep foundation, and what changes the price.
+- [Perimeter wall cost in Kenya: what you pay per metre](https://redbaygroup.co.ke/insights/perimeter-wall-cost-kenya/): Perimeter wall cost in Kenya: KSh 12,500 to KSh 14,500 per running metre for a 2.4 m wall on a 0.8 m deep foundation, and what changes the price.
 - [How many blocks for a 50 × 100 plot perimeter wall?](https://redbaygroup.co.ke/insights/blocks-for-perimeter-wall-50-by-100-plot/): How many blocks a 50 × 100 ft (1/8 acre) plot perimeter wall needs at different heights, how to work it out for your own plot, and what the count leaves out.
 - [Perimeter wall mistakes in Kenya to avoid](https://redbaygroup.co.ke/insights/perimeter-wall-mistakes-kenya/): The perimeter wall mistakes that lead to cracks, leaning and collapse in Kenya: boundary, foundation, columns, drainage and gates, and how to avoid each.
 - [Roofing mistakes in Kenya that cause leaks](https://redbaygroup.co.ke/insights/roofing-mistakes-kenya/): Roofing mistakes in Kenya that cause leaks and early repairs: thin sheets, weak fixing, low pitch, poor joints and untreated timber, and how to avoid them.
@@ -150,7 +150,7 @@ We measure the work into an itemised bill of quantities, then give you one fixed
 
 ### How much does a perimeter wall cost?
 
-From KSh 14,000 per running metre for a wall 2.4 metres high on a foundation 0.8 metres deep. No VAT is added. The gate is priced separately. Our perimeter wall calculator gives an instant estimate, and we confirm the exact rate after seeing the site.
+KSh 12,500 to KSh 14,500 per running metre, depending on the specification, for a wall 2.4 metres high on a foundation 0.8 metres deep. No VAT is added. The gate is priced separately. Our perimeter wall calculator gives an instant estimate, and we confirm the exact rate after seeing the site.
 
 ### What should I send to get a quote?
 
