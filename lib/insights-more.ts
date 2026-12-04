@@ -46,6 +46,17 @@ export const moreInsights: Insight[] = [
         ],
       },
       {
+        heading: "What the extras cost",
+        body: ["Redbay's guide prices for December 2026. No VAT is added."],
+        list: [
+          "Electric fence on top of the wall: KSh 1,050 to 1,150 per metre, or KSh 1,250 to 1,450 with razor wire",
+          "Galvanised razor wire: KSh 525 to 720 per metre",
+          "Mild steel grill or railing, 0.9 to 1.2 m high: KSh 4,800 to 8,000 per metre",
+          "Single pedestrian steel gate, manual: KSh 20,000 to 35,000",
+          "Double vehicle gate: KSh 45,000 to 80,000 swing, or KSh 70,000 to 120,000 manual sliding",
+        ],
+      },
+      {
         heading: "Where people cut corners",
         body: [
           "Cheap walls usually save money underground: shallow trenches, no footing, too few columns or thin steel. These walls lean, crack or fall within a few years, often after heavy rain. Ask every builder exactly what sits below ground before you compare prices.",
@@ -400,6 +411,21 @@ export const moreInsights: Insight[] = [
         ],
       },
       {
+        heading: "What each roof costs per square metre",
+        body: [
+          "These are Redbay's guide rates for December 2026, per square metre of roof, fixed. No VAT is added. They do not include trusses unless stated.",
+        ],
+        list: [
+          "Iron sheets, gauge 30: about KSh 1,240 unpainted, and KSh 1,440 to 1,550 pre-painted or box profile",
+          "Iron sheets, gauge 28: about KSh 1,480 unpainted, and KSh 1,550 to 2,090 pre-painted or box profile",
+          "Stone-coated steel tiles: KSh 2,550 to 3,040",
+          "Concrete tiles, with battens: KSh 2,660 to 2,860",
+          "Clay tiles, with battens: KSh 2,470 to 2,700",
+          "Flat concrete roof: a 150 mm reinforced slab at KSh 7,000 to 12,000, plus 4 mm torch-on waterproofing at KSh 1,200 to 2,635. Together about KSh 8,200 to 14,600.",
+          "Trusses: treated timber KSh 1,800 to 2,500, and steel KSh 2,800 to 3,500",
+        ],
+      },
+      {
         heading: "Questions to ask before you choose",
         body: [],
         list: [
@@ -598,6 +624,24 @@ export const moreInsights: Insight[] = [
         heading: "Concrete blocks",
         body: [
           "Concrete blocks are made from cement, sand and ballast. Well-made blocks are strong and uniform, and they are common on upper floors because they are consistent. Poorly made blocks with too little cement are weak, so buy from a reliable supplier or make them on site under supervision.",
+        ],
+      },
+      {
+        heading: "What walling costs per square metre",
+        body: [
+          "These are Redbay's guide rates for December 2026, per square metre of finished wall. No VAT is added. The all-in figure varies with where the site is, because transport from the quarry or yard is a large part of it.",
+        ],
+        list: [
+          "Machine-cut stone, 200 mm: materials KSh 1,600 to 1,800 and labour KSh 600 to 800. All-in about KSh 2,380 near Juja and Ndarugu, KSh 2,605 in Ruiru and KSh 2,980 in Njiru.",
+          "Concrete block, 150 mm (6 inch): materials KSh 1,600 to 1,800 and labour KSh 550 to 700. All-in about KSh 2,260 for hollow blocks and KSh 2,420 for solid blocks.",
+          "Concrete block, 200 mm: all-in about KSh 2,515 to 2,530. 250 mm block: KSh 2,690 to 3,245.",
+        ],
+      },
+      {
+        heading: "Plaster changes the comparison",
+        body: [
+          "Concrete blocks need plaster on both faces. Machine-cut stone can be pointed and left exposed on the outside, and plastered only inside. Two-coat plaster of 12 to 15 mm costs about KSh 350 to 450 for materials and KSh 150 to 250 for labour per square metre, or roughly KSh 640 to 690 all-in. Add it to the block price when you compare, and add it only once for stone.",
+          "Machine-cut stone pieces cost about KSh 25 each (6 × 9 inch) or KSh 30 (9 × 9 inch) at the quarry in the Ndarugo and Juja area. Delivered within Nairobi they cost about KSh 42 to 46 and KSh 60 to 70.",
         ],
       },
       {

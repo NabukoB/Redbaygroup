@@ -94,6 +94,17 @@ export const waterproofingInsights: Insight[] = [
         ],
       },
       {
+        heading: "How Redbay waterproofs a bathroom",
+        body: ["Our method, which we follow with the product maker's instructions:"],
+        list: [
+          "A polymer-fortified cementitious slurry, or a liquid-applied polyurethane or elastomeric membrane",
+          "Fibreglass mesh and angle fillets at the wall-floor joints, corners and pipe penetrations",
+          "Two coats, the second applied at right angles to the first, 4 to 6 hours apart, to a total of at least 1.5 to 2 mm",
+          "Curing for 3 to 7 days before any tiling",
+          "A flood test: the floor is ponded with water for 24 to 48 hours after curing and before tiling",
+        ],
+      },
+      {
         heading: "Fixing an existing leak",
         body: [
           "Resealing the grout helps for a while, but if water is already reaching the slab, the lasting fix is to lift the tiles in the wet area, waterproof properly and retile. It is disruptive, which is why doing it right the first time pays.",
