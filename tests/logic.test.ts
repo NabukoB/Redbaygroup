@@ -4,7 +4,7 @@ import { buildQuote, type QuoteAnswers } from "@/lib/quote";
 import { buildVisit } from "@/lib/site-visit";
 import { neighbours } from "@/lib/utils";
 import { detectSource, isSource } from "@/lib/visit-source";
-import { MAX_METRES, WALL_RATE, ksh, plots, wallEstimate } from "@/lib/wall";
+import { MAX_METRES, WALL_RATE_HIGH, WALL_RATE_LOW, ksh, plots, wallEstimate } from "@/lib/wall";
 import { sheetEstimate } from "@/lib/roofing-calc";
 import { houseEstimate } from "@/lib/house-cost";
 
@@ -54,21 +54,21 @@ describe("where a visit came from", () => {
 
 describe("perimeter wall calculator", () => {
   it("charges the published rate per metre", () => {
-    expect(WALL_RATE).toBe(14000);
-    expect(wallEstimate("250").total).toBe(3_500_000);
-    expect(wallEstimate("100").total).toBe(1_400_000);
+    expect([WALL_RATE_LOW, WALL_RATE_HIGH]).toEqual([12500, 14500]);
+    expect(wallEstimate("250")).toMatchObject({ low: 3_125_000, high: 3_625_000 });
+    expect(wallEstimate("100")).toMatchObject({ low: 1_250_000, high: 1_450_000 });
   });
 
   it("handles blanks, nonsense and negatives as zero", () => {
-    for (const typed of ["", "abc", "-50"]) expect(wallEstimate(typed)).toMatchObject({ metres: 0, total: 0 });
+    for (const typed of ["", "abc", "-50"]) expect(wallEstimate(typed)).toMatchObject({ metres: 0, low: 0, high: 0 });
   });
 
   it("accepts decimals", () => {
-    expect(wallEstimate("12.5").total).toBe(175_000);
+    expect(wallEstimate("12.5")).toMatchObject({ low: 156_250, high: 181_250 });
   });
 
   it("caps very long walls and says so", () => {
-    expect(wallEstimate("20000")).toEqual({ metres: MAX_METRES, total: MAX_METRES * WALL_RATE, tooLong: true });
+    expect(wallEstimate("20000")).toEqual({ metres: MAX_METRES, low: MAX_METRES * WALL_RATE_LOW, high: MAX_METRES * WALL_RATE_HIGH, tooLong: true });
     expect(wallEstimate("10000").tooLong).toBe(false);
   });
 
@@ -186,7 +186,7 @@ describe("one source for the wall rate", () => {
       for (const f of readdirSync(dir)) {
         const p = join(dir, f);
         if (statSync(p).isDirectory()) walk(p);
-        else if (/\.(ts|tsx)$/.test(f) && !p.endsWith("lib/wall.ts") && readFileSync(p, "utf8").includes("14,000")) hits.push(p);
+        else if (/\.(ts|tsx)$/.test(f) && !p.endsWith("lib/wall.ts") && readFileSync(p, "utf8").includes("14,500")) hits.push(p);
       }
     };
     for (const d of ["app", "lib", "components"]) walk(d);

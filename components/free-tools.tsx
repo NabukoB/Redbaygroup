@@ -2,12 +2,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHead, wrap } from "@/components/chrome";
 import { tiers } from "@/lib/house-cost";
-import { WALL_RATE, ksh } from "@/lib/wall";
+import { WALL_RATE_RANGE, ksh } from "@/lib/wall";
 
 type Tool = { href: string; name: string; text: string; figure?: string };
 const tools: readonly Tool[] = [
   { href: "/house-cost-calculator/", name: "House cost calculator", text: "A quick published-guide estimate from your floor area.", figure: `From ${ksh(tiers[0].low)} per m²` },
-  { href: "/perimeter-wall-calculator/", name: "Perimeter wall calculator", text: "Wall cost from your boundary length.", figure: `From ${ksh(WALL_RATE)} per metre` },
+  { href: "/perimeter-wall-calculator/", name: "Perimeter wall calculator", text: "Wall cost from your boundary length.", figure: `${WALL_RATE_RANGE} per metre` },
   { href: "/roofing-sheets-calculator/", name: "Roofing sheets calculator", text: "How many sheets your roof needs." },
   { href: "/building-materials-calculator/", name: "Building materials calculator", text: "Blocks, cement, sand and ballast." },
   { href: "/contractor-checklist/", name: "Contractor checklist", text: "One page to check before you sign." },

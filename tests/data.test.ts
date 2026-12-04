@@ -155,7 +155,7 @@ describe("things we promised never to publish", () => {
 
   it("the wall rate quoted in words matches the calculator", () => {
     const quoted = [...source.matchAll(/KSh ?([\d,]+) per (running )?met/gi)].map((m) => Number(m[1]!.replace(/,/g, "")));
-    for (const n of quoted) expect(n).toBe(14000);
+    for (const n of quoted) expect([12500, 14500]).toContain(n);
   });
 });
 

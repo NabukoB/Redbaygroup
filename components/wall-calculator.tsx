@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { site } from "@/lib/site";
-import { MAX_METRES, WALL_RATE, ksh, plots, wallEstimate } from "@/lib/wall";
+import { MAX_METRES, WALL_RATE_RANGE, ksh, plots, wallEstimate } from "@/lib/wall";
 
 
 
 export function WallCalculator() {
   const [length, setLength] = useState("100");
-  const { metres: m, total, tooLong } = wallEstimate(length);
-  const message = `Hello Redbay Group, I used your perimeter wall calculator: about ${m} m of boundary, estimate ${ksh(total)}. I would like an exact quote. My site is in: `;
+  const { metres: m, low, high, tooLong } = wallEstimate(length);
+  const message = `Hello Redbay Group, I used your perimeter wall calculator: about ${m} m of boundary, estimate ${ksh(low)} to ${ksh(high)}. I would like an exact quote. My site is in: `;
 
   return (
     <div className="rounded-3xl bg-charcoal-deep p-6 text-white md:p-10">
@@ -49,9 +49,9 @@ export function WallCalculator() {
 
       <div className="mt-8 border-t border-white/10 pt-8" aria-live="polite">
         <p className="text-sm text-white/60">Estimated perimeter wall cost</p>
-        <p className="mt-1 text-[clamp(2.4rem,7vw,3.6rem)] font-semibold leading-none tracking-tight">{ksh(total)}</p>
+        <p className="mt-1 text-[clamp(1.7rem,5.6vw,2.7rem)] font-semibold leading-tight tracking-tight"><span className="whitespace-nowrap">{ksh(low)}</span> to <span className="whitespace-nowrap">{ksh(high)}</span></p>
         <p className="mt-3 text-[15px] leading-relaxed text-white/65">
-          {m} m × {ksh(WALL_RATE)} per metre, for a perimeter wall 2.4 m high on a 0.8 m deep foundation. No VAT is added. The gate is priced separately.
+          {m} m × {WALL_RATE_RANGE} per metre, depending on the specification, for a perimeter wall 2.4 m high on a 0.8 m deep foundation. No VAT is added. The gate is priced separately.
         </p>
       </div>
 

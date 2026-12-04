@@ -1,4 +1,4 @@
-import { WALL_RATE, ksh } from "@/lib/wall";
+import { WALL_RATE_RANGE } from "@/lib/wall";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CtaPanel, Footer, Nav, PageHero, SectionHead, wrap } from "@/components/chrome";
@@ -14,7 +14,7 @@ const path = "/perimeter-wall-calculator/";
 export const metadata = pageMeta({
   title: "Perimeter Wall Cost Calculator Kenya: Free Estimate",
   description:
-    `Free perimeter wall cost calculator for Kenya. Enter your boundary length and get a price in seconds, from ${ksh(WALL_RATE)} per metre for a 2.4 m wall.`,
+    `Free perimeter wall cost calculator for Kenya. Enter your boundary length and get a price range in seconds, ${WALL_RATE_RANGE} per metre for a 2.4 m wall.`,
   path,
   image: "perimeter-wall-calculator",
 });
@@ -31,7 +31,7 @@ const included = [
 const faqs = [
   {
     q: "How much does a perimeter wall cost per metre in Kenya?",
-    a: `Redbay builds standard perimeter walls from ${ksh(WALL_RATE)} per running metre, for a wall 2.4 metres high on a foundation 0.8 metres deep. No VAT is added. We confirm the exact rate after seeing the site.`,
+    a: `Redbay builds perimeter walls at ${WALL_RATE_RANGE} per running metre, depending on the specification, for a wall 2.4 metres high on a foundation 0.8 metres deep. No VAT is added. We confirm the exact rate after seeing the site.`,
   },
   {
     q: "How long is the boundary of a 50 by 100 plot?",
@@ -79,7 +79,7 @@ export default function WallCalculatorPage() {
         <section className="border-t border-line py-24 md:py-28">
           <div className={`${wrap} grid gap-12 lg:grid-cols-2`}>
             <div>
-              <SectionHead label="The rate" title={`What ${ksh(WALL_RATE)} per metre includes`} center={false} />
+              <SectionHead label="The rate" title="What the rate includes" center={false} />
               <ul className="mt-10 space-y-3">
                 {included.map((x) => (
                   <li key={x} className="flex gap-3 text-lg leading-relaxed text-charcoal">

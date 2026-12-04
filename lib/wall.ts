@@ -1,5 +1,7 @@
 // Perimeter wall estimate. Kept separate from the page so it can be tested.
-export const WALL_RATE = 14000; // KSh per running metre: 2.4 m high wall on a 0.8 m deep foundation
+// KSh per running metre for a 2.4 m high wall on a 0.8 m deep foundation; the exact figure depends on the specification
+export const WALL_RATE_LOW = 12500;
+export const WALL_RATE_HIGH = 14500;
 export const MAX_METRES = 10000;
 
 // Common Kenyan plot sizes, perimeter in metres (1 ft = 0.3048 m)
@@ -11,9 +13,11 @@ export const plots = [
 ] as const;
 
 export const ksh = (n: number) => `KSh ${Math.round(n).toLocaleString("en-KE")}`;
+// Reads "KSh 12,500 to KSh 14,500"
+export const WALL_RATE_RANGE = `${ksh(WALL_RATE_LOW)} to ${ksh(WALL_RATE_HIGH)}`;
 
 // What someone typed in the box -> metres used and the estimate. Blanks and nonsense count as 0.
 export function wallEstimate(typed: string) {
   const metres = Math.min(Math.max(Number(typed) || 0, 0), MAX_METRES);
-  return { metres, total: metres * WALL_RATE, tooLong: Number(typed) > MAX_METRES };
+  return { metres, low: metres * WALL_RATE_LOW, high: metres * WALL_RATE_HIGH, tooLong: Number(typed) > MAX_METRES };
 }

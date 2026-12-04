@@ -1,4 +1,4 @@
-import { WALL_RATE, ksh } from "./wall";
+import { WALL_RATE_HIGH, WALL_RATE_LOW, WALL_RATE_RANGE, ksh } from "./wall";
 
 // More homeowner guides (November 2026). Facts on rules are kept general and were checked against
 // NCA, EBK and Ministry of Education sources; no prices or local statistics without a source.
@@ -9,7 +9,7 @@ export const moreInsights: Insight[] = [
     slug: "perimeter-wall-cost-kenya",
     title: "Perimeter wall cost in Kenya: what you pay per metre",
     description:
-      `Perimeter wall cost in Kenya: from ${ksh(WALL_RATE)} per running metre for a 2.4 m wall on a 0.8 m deep foundation, and what changes the price.`,
+      `Perimeter wall cost in Kenya: ${WALL_RATE_RANGE} per running metre for a 2.4 m wall on a 0.8 m deep foundation, and what changes the price.`,
     date: "2026-11-04",
     quick:
       "Perimeter walls are priced per running metre, not per square metre. The price depends on wall height, foundation depth, the type of walling, the gate and the ground on your plot.",
@@ -18,7 +18,7 @@ export const moreInsights: Insight[] = [
         heading: "Walls are priced per running metre",
         body: [
           "A perimeter wall is usually priced by its length along the boundary, called the running metre. Measure your boundary, multiply by the rate, and add the gate and any extras.",
-          `Redbay builds standard perimeter walls from ${ksh(WALL_RATE)} per running metre. That rate is for a wall 2.4 metres high on a foundation 0.8 metres deep. For example, a 100-metre boundary would come to about KSh 1.4 million before the gate. We confirm the exact rate after seeing the site.`,
+          `Redbay builds perimeter walls at ${WALL_RATE_RANGE} per running metre, depending on the specification. That rate is for a wall 2.4 metres high on a foundation 0.8 metres deep. For example, a 100-metre boundary would come to about KSh 1.25 to 1.45 million before the gate. We confirm the exact rate after seeing the site.`,
         ],
       },
       {
@@ -159,7 +159,7 @@ export const moreInsights: Insight[] = [
       {
         heading: "What the wall costs",
         body: [
-          `Blocks are only part of the price. Redbay builds standard perimeter walls from ${ksh(WALL_RATE)} per running metre, for a wall 2.4 metres high on a foundation 0.8 metres deep. For a 91 metre boundary that comes to about ${ksh(91 * WALL_RATE)} before the gate. We confirm the rate after seeing the site.`,
+          `Blocks are only part of the price. Redbay builds perimeter walls at ${WALL_RATE_RANGE} per running metre, depending on the specification, for a wall 2.4 metres high on a foundation 0.8 metres deep. For a 91 metre boundary that comes to about ${ksh(91 * WALL_RATE_LOW)} to ${ksh(91 * WALL_RATE_HIGH)} before the gate. We confirm the rate after seeing the site.`,
         ],
       },
       {
