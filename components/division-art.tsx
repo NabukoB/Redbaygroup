@@ -143,6 +143,32 @@ function InteriorArt() {
   );
 }
 
+function TankArt() {
+  return (
+    <>
+      <Ground />
+      <motion.g style={rise} {...grow(0.3)}>
+        <rect x="70" y="140" width="10" height="110" fill={C.ink} />
+        <rect x="150" y="140" width="10" height="110" fill={C.ink} />
+        <rect x="60" y="132" width="110" height="10" rx="3" fill={C.ink} />
+      </motion.g>
+      <motion.g {...drop(0.7)}>
+        <rect x="64" y="52" width="102" height="82" rx="14" fill={C.wall} stroke={C.ink} strokeWidth="3" />
+        <rect x="64" y="86" width="102" height="48" rx="14" fill={C.glass} />
+        <rect x="96" y="38" width="38" height="16" rx="5" fill={C.red} />
+      </motion.g>
+      <motion.g {...pop(1.1)}>
+        <path d="M160 100 H238 V240" fill="none" stroke={C.red} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      </motion.g>
+      <motion.g style={rise} {...grow(0.6)}>
+        <rect x="250" y="165" width="110" height="85" fill={C.wall} stroke={C.ink} strokeWidth="3" />
+        <path d="M242 165 L305 118 L368 165 Z" fill={C.ink} />
+        <rect x="288" y="200" width="30" height="50" fill={C.shade} stroke={C.ink} strokeWidth="2" />
+      </motion.g>
+    </>
+  );
+}
+
 function EnergyArt() {
   const still = useReducedMotion();
   const spin = still ? {} : { animate: { scaleX: [1, -1] }, transition: { duration: 1.1, repeat: Infinity, repeatType: "mirror" as const, ease: "easeInOut" as const } };
@@ -203,12 +229,13 @@ function EnergyArt() {
   );
 }
 
-const arts: Record<Division, () => React.JSX.Element> = { Homes: HomeArt, Schools: SchoolArt, Interiors: InteriorArt, Energy: EnergyArt };
+const arts: Record<Division, () => React.JSX.Element> = { Homes: HomeArt, Schools: SchoolArt, Interiors: InteriorArt, Energy: EnergyArt, Essentials: TankArt };
 const labels: Record<Division, string> = {
   Homes: "Illustration of a family home being built",
   Schools: "Illustration of a school building with a flag",
   Interiors: "Illustration of a finished living room with a sofa, lamp and artwork",
   Energy: "Illustration of a vertical-axis wind turbine and a solar panel in the sun",
+  Essentials: "Illustration of a water storage tank on a stand beside a house",
 };
 
 export function DivisionArt({ division }: { division: Division }) {

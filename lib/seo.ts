@@ -72,7 +72,7 @@ export function organizationLd() {
       { "@type": "Country", name: "Kenya" },
       ...locations.flatMap((l) => l.counties).map((c) => ({ "@type": "AdministrativeArea", name: `${c} County, Kenya` })),
     ],
-    knowsAbout: ["Residential construction", "School construction", "Interior finishes", "Solar and wind energy"],
+    knowsAbout: ["Residential construction", "School construction", "Interior finishes", "Solar and wind energy", "Water storage tanks"],
     department: companies.map((c) => ({
       "@type": "Organization",
       name: c.name,

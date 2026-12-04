@@ -1,6 +1,6 @@
 import { FreeTools } from "@/components/free-tools";
 import Link from "next/link";
-import { ArrowUpRight, House, School, Sofa, Sun, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Droplets, House, School, Sofa, Sun, type LucideIcon } from "lucide-react";
 import { BuildSteps } from "@/components/build-steps";
 import { DesignCard } from "@/components/design-card";
 import { Badge, CtaPanel, Footer, Nav, SectionHead, wrap } from "@/components/chrome";
@@ -24,7 +24,7 @@ export const metadata = pageMeta({
   absoluteTitle: true,
 });
 
-const icons: Record<Division, LucideIcon> = { Homes: House, Schools: School, Interiors: Sofa, Energy: Sun };
+const icons: Record<Division, LucideIcon> = { Homes: House, Schools: School, Interiors: Sofa, Energy: Sun, Essentials: Droplets };
 
 const heroWhatsApp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Redbay, I would like a price for a project.")}`;
 
@@ -124,7 +124,7 @@ function Companies() {
           {companies.map((c, i) => {
             const Icon = icons[c.division];
             return (
-              <Reveal as="li" key={c.name} delay={(i % 2) * 0.08} className="h-full">
+              <Reveal as="li" key={c.name} delay={(i % 2) * 0.08} className={`h-full ${i === companies.length - 1 && companies.length % 2 === 1 ? "md:col-span-2" : ""}`}>
                   <Link
                     href={`/companies/${c.slug}/`}
                     className="group flex h-full flex-col rounded-3xl bg-mist p-8 transition-colors hover:bg-[#ebebe9] md:p-10"

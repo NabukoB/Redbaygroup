@@ -10,8 +10,11 @@ import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { designs } from "@/lib/designs";
 import { insights } from "@/lib/insights";
+import { products, productsUpdated } from "@/lib/products";
 import { pageMeta } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
 import { companies, site } from "@/lib/site";
+import { ksh } from "@/lib/wall";
 
 export const dynamicParams = false;
 
@@ -75,10 +78,55 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
           </div>
         </section>
 
-        <ProjectsFor
-          division={c.division}
-          title={{ Homes: "Homes we have built", Schools: "Schools we have built", Interiors: "Interior projects", Energy: "Energy projects" }[c.division]}
-        />
+        {c.division === "Essentials" ? (
+          <section id="tanks" className="bg-mist py-24 md:py-28">
+            <div className={wrap}>
+              <SectionHead
+                label="Water storage tanks"
+                title="Kentank and Top Tank"
+                text={`Redbay prices, ${productsUpdated}. No VAT is added. Delivery to your site is free.`}
+              />
+              <ul className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
+                {products.map((pr) => (
+                  <li key={pr.slug} className="flex flex-col rounded-3xl border border-line bg-white p-7">
+                    <span className="text-sm font-medium text-red">{pr.brand}</span>
+                    <h3 className="mt-2 text-xl font-semibold tracking-tight">{pr.litres.toLocaleString("en-KE")} litre water tank</h3>
+                    <p className="mt-4 text-3xl font-semibold tracking-tight">{ksh(pr.price)}</p>
+                    <p className="mt-1 text-sm text-slate">Tank price. Free delivery to site.</p>
+                    <div className="mt-6">
+                      <Button asChild>
+                        <a
+                          href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello Redbay Essentials, I would like to order the ${pr.name} at ${ksh(pr.price)}. My site is in: `)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Order on WhatsApp
+                        </a>
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mx-auto mt-8 max-w-3xl text-center text-[15px] text-slate">
+                Need a different size? Message us and we will quote it.
+              </p>
+              <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-line bg-white p-7">
+                <h3 className="text-lg font-semibold tracking-tight">Additional services, quoted for your site</h3>
+                <ul className="mt-4 space-y-2 text-[15px] text-slate">
+                  <li>Base for the tank</li>
+                  <li>Tank and tap installation</li>
+                  <li>Plumbing</li>
+                </ul>
+                <p className="mt-4 text-[15px] text-slate">Tell us your site and what you need on WhatsApp and we will send a quote.</p>
+              </div>
+            </div>
+          </section>
+        ) : (
+          <ProjectsFor
+            division={c.division}
+            title={{ Homes: "Homes we have built", Schools: "Schools we have built", Interiors: "Interior projects", Energy: "Energy projects" }[c.division]}
+          />
+        )}
         {ideas.length > 0 && (
           <section className="bg-mist py-24 md:py-28">
             <div className={wrap}>

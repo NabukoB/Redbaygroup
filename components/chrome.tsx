@@ -127,7 +127,7 @@ export function Footer() {
             {site.tagline} Homes, schools, interiors and energy across Kenya.
           </p>
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Divisions">
-            {["Homes", "Schools", "Interiors", "Energy"].map((d) => (
+            {["Homes", "Schools", "Interiors", "Energy", "Essentials"].map((d) => (
               <li key={d}>
                 <Badge>{d}</Badge>
               </li>

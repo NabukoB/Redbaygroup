@@ -25,7 +25,7 @@ export const site = {
 // Towns where Redbay has built (from the project list)
 export const areas = ["Nairobi", "Karen", "Kamulu", "Kikuyu", "Isinya", "Lukenya", "Tala", "Kibwezi", "Nanyuki", "Nyahururu", "Oljororok", "Nakuru", "Kericho", "Kakamega", "Diani", "Ukunda"];
 
-export type Division = "Homes" | "Schools" | "Interiors" | "Energy";
+export type Division = "Homes" | "Schools" | "Interiors" | "Energy" | "Essentials";
 
 export type Company = {
   slug: string;
@@ -111,6 +111,24 @@ export const companies: Company[] = [
       { name: "Wind turbines", text: "Elege vertical-axis wind turbines, which work in wind from any direction." },
       { name: "Solar power", text: "Solar systems for homes, schools and institutions." },
       { name: "Power for new builds", text: "Planning renewable power into a building from the start." },
+    ],
+  },
+  {
+    slug: "essentials",
+    name: "Redbay Essentials",
+    division: "Essentials",
+    line: "Building materials, supplied and delivered.",
+    text: "Quality building materials for homes and projects, starting with water storage tanks.",
+    seoTitle: "Water Tanks and Building Materials in Kenya",
+    seoDescription:
+      "Redbay Essentials supplies Kentank and Top Tank water storage tanks in Kenya with free delivery to site. See prices and order on WhatsApp.",
+    intro:
+      "We supply the materials your build needs, and we start with water storage tanks: Kentank and Top Tank, delivered free to your site. Base, installation and plumbing are quoted separately.",
+    services: [
+      { name: "Water storage tanks", text: "Kentank and Top Tank tanks, supplied to your site." },
+      { name: "Free delivery to site", text: "We deliver the tank to your plot at no extra charge." },
+      { name: "Base, tank and tap installation", text: "We build the base, set the tank and fit the taps. Quoted for your site." },
+      { name: "Plumbing", text: "Pipework from the tank to where you need water. Quoted for your site." },
     ],
   },
 ];
