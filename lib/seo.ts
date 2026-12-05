@@ -59,8 +59,9 @@ export function organizationLd() {
     image: `${site.url}/og.png`,
     slogan: site.tagline,
     description:
-      "Redbay Group builds homes, schools and the infrastructure that supports better living and learning in Kenya, through Redbay Construction, Redbay Schools, Redbay Interiors and Redbay Energy.",
+      "Redbay Group builds homes, schools and the infrastructure that supports better living and learning in Kenya, through Redbay Construction, Redbay Schools, Redbay Interiors and Redbay Energy, and supplies building materials, starting with water tanks, through Redbay Essentials.",
     foundingDate: String(site.founded),
+    founder: { "@type": "Person", name: "Bonface Nabuko", jobTitle: "Director and Project Manager" },
     address: {
       "@type": "PostalAddress",
       streetAddress: site.streetAddress,

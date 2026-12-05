@@ -940,4 +940,56 @@ export const practicalInsights: Insight[] = [
       { label: "Site audits and inspections", href: "/services/site-audits/" },
     ],
   },
+  {
+    slug: "water-tank-size-for-a-home-kenya",
+    title: "Water tank size for a home in Kenya: how to choose",
+    description:
+      "How to pick a water tank size for a home in Kenya, what a full tank weighs, why the base matters, and the current Redbay prices for 10,000 litre tanks.",
+    date: "2026-12-05",
+    quick:
+      "Work out your daily use, then decide how many days of water to store. A full 10,000 litre tank holds about 10 tonnes of water, so plan the base first. Redbay prices, December 2026: Kentank KSh 85,000 and Top Tank KSh 82,000, both 10,000 litres, with free delivery to site.",
+    sections: [
+      {
+        heading: "Start with how much water you use",
+        body: [
+          "Size the tank from your daily use, not from the biggest tank you can afford. Multiply the number of people by the litres each one uses in a day, then multiply by the number of days you want to store.",
+          "Example, using assumed figures: 6 people using 50 litres each a day is 300 litres a day. A 10,000 litre tank would then last about 33 days with no refill. If your supply runs only a few days a week, you need much less than that. Replace the example figures with your own.",
+        ],
+      },
+      {
+        heading: "What a full tank weighs",
+        body: [
+          "One litre of water weighs about 1 kg. A full 10,000 litre tank holds about 10 tonnes of water, before the weight of the tank itself. The base under it must be level and strong enough to carry that weight for years.",
+          "A tank on soft or uneven ground can settle, crack the base or damage the pipework. Plan the base before you order the tank.",
+        ],
+      },
+      {
+        heading: "Raised or on the ground",
+        body: [
+          "A tank on a raised stand feeds taps by gravity, and the higher it sits, the stronger the pressure at the taps. A tank on the ground needs a pump to give pressure. A raised stand also needs a much stronger structure, because of the weight above.",
+        ],
+      },
+      {
+        heading: "Compare the price per litre",
+        body: [
+          "Redbay prices for 10,000 litre tanks in December 2026, with no VAT added:",
+        ],
+        list: [
+          "Kentank 10,000 litres: KSh 85,000, about KSh 8.50 per litre",
+          "Top Tank 10,000 litres: KSh 82,000, about KSh 8.20 per litre",
+        ],
+      },
+      {
+        heading: "What is extra",
+        body: [
+          "Delivery to your site is free. The base, installing the tank and taps, and the plumbing are quoted separately for your site, because they depend on the ground, the height and the pipe runs. Ask every supplier what their price covers before you compare.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Water tank shop", href: "/shop/" },
+      { label: "Rainwater harvesting for homes", href: "/insights/rainwater-harvesting-for-homes/" },
+      { label: "Get a quote", href: "/get-a-quote/" },
+    ],
+  },
 ];

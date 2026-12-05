@@ -40,7 +40,7 @@ export default function AboutPage() {
               <p>
                 As our work grew, so did what clients asked of us: the finishes inside a building, and the power that runs
                 it. Redbay Group brings that work together through four divisions of {site.legal}: Redbay Construction, Redbay
-                Schools, Redbay Interiors and Redbay Energy.
+                Schools, Redbay Interiors and Redbay Energy, and Redbay Essentials supplies building materials, starting with water tanks. Redbay is led by Bonface Nabuko, Director and Project Manager.
               </p>
               <p>
                 We keep a small permanent team that runs every site, and bring in trusted tradespeople for each project. It

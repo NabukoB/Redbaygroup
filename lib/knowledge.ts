@@ -196,6 +196,7 @@ export const topics: Topic[] = [
       "small-wind-turbines-kenya",
       "solar-wind-hybrid-systems",
       "rainwater-harvesting-for-homes",
+      "water-tank-size-for-a-home-kenya",
     ],
     help: [
       { label: "Does wind make sense at your site?", text: "A five-question check, then a site assessment by Redbay Energy.", href: "/hybrid-solar-wind-systems/" },
@@ -227,6 +228,7 @@ export const guideHelp: Record<string, Help[]> = {
   "perimeter-walls-what-to-know": [wallCalc, siteSetup, quote],
   "blocks-for-perimeter-wall-50-by-100-plot": [wallCalc, materialsCalc, quote],
   "perimeter-wall-mistakes-kenya": [wallCalc, siteSetup, quote],
+  "water-tank-size-for-a-home-kenya": [{ label: "Water tank shop", text: "Kentank and Top Tank 10,000 litre tanks with prices and free delivery.", href: "/shop/" }, quote],
   "septic-tank-cost-kenya": [boq, quote],
   "septic-tank-or-biodigester": [boq, quote],
   "gypsum-ceiling-cost-kenya": [interiors, quote],

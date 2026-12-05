@@ -65,6 +65,7 @@ export const guideImages: Record<string, GuideImage> = {
   "small-wind-turbines-kenya": panel("wind", "Small wind turbines"),
   "solar-wind-hybrid-systems": panel("windsun", "Solar and wind hybrids"),
   "rainwater-harvesting-for-homes": panel("rain", "Rainwater harvesting"),
+  "water-tank-size-for-a-home-kenya": panel("tank", "Choosing a water tank"),
 };
 
 export function guideImage(slug: string): GuideImage | undefined {
