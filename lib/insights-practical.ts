@@ -796,6 +796,7 @@ export const practicalInsights: Insight[] = [
     ],
     related: [
       { label: "Building materials calculator", href: "/building-materials-calculator/" },
+      { label: "Perimeter wall cost calculator", href: "/perimeter-wall-calculator/" },
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
       { label: "Get a bill of quantities prepared", href: "/bill-of-quantities-service/" },
     ],

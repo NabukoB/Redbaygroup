@@ -239,7 +239,7 @@ export const guideHelp: Record<string, Help[]> = {
   "types-of-iron-sheets-kenya": [{ label: "Roofing sheets calculator", text: "How many sheets your roof needs, from its width and length.", href: "/roofing-sheets-calculator/" }, { label: "Roofing service", text: "Redbay supplies and fixes roofs in sheets, tiles and flat roofs.", href: "/services/roofing/" }],
   "solar-wind-hybrid-systems": [hybrid, { label: "Redbay Energy", text: "Solar and wind systems for homes and schools.", href: "/companies/energy/" }],
   "small-wind-turbines-kenya": [hybrid, { label: "Redbay Energy", text: "Solar and wind systems for homes and schools.", href: "/companies/energy/" }],
-  "how-many-blocks-and-bags-of-cement-for-a-house": [materialsCalc, boq, quote],
+  "how-many-blocks-and-bags-of-cement-for-a-house": [materialsCalc, wallCalc, boq, quote],
   "cabro-paving-cost-kenya": [boq, quote],
   "adding-a-floor-to-an-existing-house-kenya": [audits, drawings, quote],
   "build-a-house-in-kenya-from-abroad-safely": [{ label: "Building from abroad", text: "How Redbay builds for clients who live overseas.", href: "/build-in-kenya-from-abroad/" }, pm, audits],
