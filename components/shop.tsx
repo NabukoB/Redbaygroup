@@ -1,0 +1,140 @@
+"use client";
+
+import { useState } from "react";
+import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { TankPicture } from "@/components/division-art";
+import { products, productsUpdated } from "@/lib/products";
+import { site } from "@/lib/site";
+import { ksh } from "@/lib/wall";
+
+const addOns = ["Base for the tank", "Tank and tap installation", "Plumbing"];
+
+export function Shop() {
+  const [qty, setQty] = useState<Record<string, number>>({});
+  const [extras, setExtras] = useState<string[]>([]);
+  const [place, setPlace] = useState("");
+
+  const lines = products.filter((p) => (qty[p.slug] ?? 0) > 0);
+  const count = lines.reduce((n, p) => n + (qty[p.slug] ?? 0), 0);
+  const total = lines.reduce((n, p) => n + (qty[p.slug] ?? 0) * p.price, 0);
+
+  const change = (slug: string, d: number) =>
+    setQty((q) => ({ ...q, [slug]: Math.max(0, Math.min(20, (q[slug] ?? 0) + d)) }));
+  const toggle = (a: string) => setExtras((x) => (x.includes(a) ? x.filter((i) => i !== a) : [...x, a]));
+
+  const message = [
+    "Hello Redbay Essentials, I would like to order:",
+    ...lines.map((p) => `- ${qty[p.slug]} x ${p.name} (${ksh(p.price)} each)`),
+    `Tank total: ${ksh(total)}. Delivery to site is free.`,
+    extras.length ? `Please quote me for: ${extras.join(", ")}.` : "",
+    `My site is in: ${place.trim()}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-semibold tracking-tight">Water storage tanks</h2>
+        <span className="rounded-full bg-mist px-4 py-1.5 text-sm text-slate">Free delivery to site</span>
+      </div>
+      <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p) => {
+          const n = qty[p.slug] ?? 0;
+          return (
+            <li key={p.slug} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
+              <div className="bg-mist p-5">
+                <TankPicture label={`${p.brand} ${p.litres.toLocaleString("en-KE")} litre water tank`} />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <span className="text-sm font-medium text-red">{p.brand}</span>
+                <h3 className="mt-1 text-lg font-semibold tracking-tight">{p.litres.toLocaleString("en-KE")} litre water tank</h3>
+                <p className="mt-3 text-2xl font-semibold tracking-tight">{ksh(p.price)}</p>
+                <p className="mt-1 text-sm text-slate">Free delivery to site</p>
+                <div className="mt-5">
+                  {n === 0 ? (
+                    <Button onClick={() => change(p.slug, 1)} className="w-full">Add to order</Button>
+                  ) : (
+                    <div className="flex items-center justify-between rounded-full border border-line p-1">
+                      <button type="button" onClick={() => change(p.slug, -1)} aria-label={`Remove one ${p.name}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-mist">
+                        <Minus className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <span className="font-semibold" aria-live="polite">{n}</span>
+                      <button type="button" onClick={() => change(p.slug, 1)} aria-label={`Add one more ${p.name}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-mist">
+                        <Plus className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+        <li className="flex flex-col justify-center rounded-3xl border border-dashed border-line p-6 text-slate">
+          <h3 className="text-lg font-semibold tracking-tight text-charcoal-deep">Other sizes and brands</h3>
+          <p className="mt-2 text-[15px] leading-relaxed">More tanks and other building materials are coming. Ask on WhatsApp and we will quote what you need.</p>
+        </li>
+      </ul>
+      <p className="mt-4 text-sm text-slate">Redbay prices, {productsUpdated}. No VAT is added.</p>
+
+      <section className="mt-12 rounded-3xl bg-mist p-6 md:p-8" aria-labelledby="addons">
+        <h2 id="addons" className="text-xl font-semibold tracking-tight">Need it installed? We quote these for your site</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {addOns.map((a) => (
+            <li key={a}>
+              <label className="flex cursor-pointer items-center gap-3 rounded-2xl bg-white p-4 text-[15px]">
+                <input type="checkbox" checked={extras.includes(a)} onChange={() => toggle(a)} className="h-5 w-5 accent-[#d9141a]" />
+                {a}
+              </label>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-6 rounded-3xl bg-charcoal-deep p-6 text-white md:p-8" aria-labelledby="order">
+        <h2 id="order" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+          <ShoppingBag className="h-5 w-5" aria-hidden="true" /> Your order
+        </h2>
+        {lines.length === 0 ? (
+          <p className="mt-3 text-white/70">Add a tank above to start your order.</p>
+        ) : (
+          <>
+            <ul className="mt-4 space-y-2">
+              {lines.map((p) => (
+                <li key={p.slug} className="flex justify-between gap-4 text-[15px]">
+                  <span>{qty[p.slug]} x {p.name}</span>
+                  <span className="whitespace-nowrap">{ksh((qty[p.slug] ?? 0) * p.price)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 flex justify-between border-t border-white/20 pt-4 text-lg font-semibold">
+              <span>Tank total</span>
+              <span className="whitespace-nowrap">{ksh(total)}</span>
+            </p>
+            <p className="mt-1 text-sm text-white/60">Delivery to site is free. Installation items are quoted separately.</p>
+          </>
+        )}
+        <label htmlFor="site-place" className="mt-6 block text-sm font-medium text-white/70">Where is your site?</label>
+        <input
+          id="site-place"
+          value={place}
+          onChange={(e) => setPlace(e.target.value)}
+          placeholder="Town or estate"
+          className="mt-2 h-12 w-full rounded-2xl bg-white px-4 text-charcoal-deep outline-none focus-visible:ring-2 focus-visible:ring-red"
+        />
+        {lines.length === 0 ? (
+          <p className="mt-5 text-sm text-white/60">{count} items</p>
+        ) : (
+          <div className="mt-5">
+            <Button asChild>
+              <a href={href} target="_blank" rel="noopener noreferrer">Send order on WhatsApp</a>
+            </Button>
+            <p className="mt-3 text-sm text-white/60">No payment is taken on this site. We confirm your order and how to pay on WhatsApp.</p>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

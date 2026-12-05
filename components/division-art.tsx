@@ -238,6 +238,14 @@ const labels: Record<Division, string> = {
   Essentials: "Illustration of a water storage tank on a stand beside a house",
 };
 
+export function TankPicture({ label }: { label: string }) {
+  return (
+    <svg viewBox="40 30 340 255" className="h-auto w-full" role="img" aria-label={label}>
+      <TankArt />
+    </svg>
+  );
+}
+
 export function DivisionArt({ division }: { division: Division }) {
   const Art = arts[division];
   return (

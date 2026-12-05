@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/insights/", 0.8, changed("app/insights/page.tsx", "lib/insights.ts", "lib/knowledge.ts")),
     ...topics.map((t) => page(`/insights/topics/${t.slug}/`, 0.7, changed("app/insights/topics/[topic]/page.tsx", "lib/knowledge.ts"))),
     ...insights.map((i) => page(`/insights/${i.slug}/`, 0.5, new Date(i.date), "yearly")),
+    page("/shop/", 0.9, changed("app/shop/page.tsx", "components/shop.tsx", "lib/products.ts")),
     page("/perimeter-wall-calculator/", 0.9, changed("app/perimeter-wall-calculator/page.tsx", "lib/wall.ts")),
     page("/roofing-sheets-calculator/", 0.8, changed("app/roofing-sheets-calculator/page.tsx", "lib/roofing-calc.ts")),
     page("/privacy/", 0.3, changed("app/privacy/page.tsx")),
