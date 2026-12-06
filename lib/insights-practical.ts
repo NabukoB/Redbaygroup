@@ -56,6 +56,7 @@ export const practicalInsights: Insight[] = [
       { label: "School and home construction in Kajiado", href: "/locations/kajiado/" },
       { label: "Merishaw School, Isinya", href: "/projects/merishaw-school/" },
       { label: "Cracks in walls: when to worry", href: "/insights/cracks-in-walls-when-to-worry/" },
+      { label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" },
     ],
   },
   {
@@ -353,6 +354,7 @@ export const practicalInsights: Insight[] = [
     related: [
       { label: "Fitted kitchen and interiors, Nakuru", href: "/projects/nakuru-interiors/" },
       { label: "Redbay Interiors", href: "/companies/interiors/" },
+      { label: "Choosing a floor finish for your house", href: "/insights/choosing-floor-finishes-for-a-house-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" },
     ],
   },
   {
@@ -660,6 +662,7 @@ export const practicalInsights: Insight[] = [
       { label: "Building on black cotton soil", href: "/insights/building-on-black-cotton-soil/" },
       { label: "Types of iron sheets in Kenya", href: "/insights/types-of-iron-sheets-kenya/" },
       { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
+      { label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "Site supervision mistakes homeowners make", href: "/insights/site-supervision-mistakes-homeowners-make/" },
     ],
   },
   {
@@ -736,6 +739,7 @@ export const practicalInsights: Insight[] = [
       { label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" },
       { label: "Do you need building approval in Kenya?", href: "/insights/building-approvals-kenya/" },
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
+      { label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "Site supervision mistakes homeowners make", href: "/insights/site-supervision-mistakes-homeowners-make/" },
     ],
   },
   {
@@ -799,6 +803,7 @@ export const practicalInsights: Insight[] = [
       { label: "Perimeter wall cost calculator", href: "/perimeter-wall-calculator/" },
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
       { label: "Get a bill of quantities prepared", href: "/bill-of-quantities-service/" },
+      { label: "Cement, sand and ballast: what to check", href: "/insights/cement-sand-and-ballast-what-to-check/" },
     ],
   },
   {

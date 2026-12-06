@@ -241,6 +241,7 @@ export const moreInsights: Insight[] = [
       { label: "Building on black cotton soil", href: "/insights/building-on-black-cotton-soil/" },
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Perimeter wall calculator: get an instant estimate", href: "/perimeter-wall-calculator/" },
+      { label: "Site supervision mistakes homeowners make", href: "/insights/site-supervision-mistakes-homeowners-make/" },
     ],
   },
   {
@@ -307,6 +308,7 @@ export const moreInsights: Insight[] = [
       { label: "Roofing sheets calculator", href: "/roofing-sheets-calculator/" },
       { label: "Flat roof leaking: causes and fixes", href: "/insights/flat-roof-leaking-causes-and-fixes/" },
       { label: "Rainwater harvesting for homes", href: "/insights/rainwater-harvesting-for-homes/" },
+      { label: "Timber or steel roof trusses: how to choose", href: "/insights/timber-or-steel-roof-trusses-kenya/" }, { label: "Site supervision mistakes homeowners make", href: "/insights/site-supervision-mistakes-homeowners-make/" },
     ],
   },
   {
@@ -367,7 +369,7 @@ export const moreInsights: Insight[] = [
         ],
       },
     ],
-    related: [{ label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" }],
+    related: [{ label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }],
   },
   {
     slug: "roofing-options-kenya",
@@ -443,6 +445,7 @@ export const moreInsights: Insight[] = [
       { label: "Flat roofs: are they practical?", href: "/insights/flat-roofs-practical-questions/" },
       { label: "Types of iron sheets in Kenya", href: "/insights/types-of-iron-sheets-kenya/" },
       { label: "Roofing sheets calculator", href: "/roofing-sheets-calculator/" },
+      { label: "Timber or steel roof trusses: how to choose", href: "/insights/timber-or-steel-roof-trusses-kenya/" },
     ],
   },
   {
@@ -534,6 +537,7 @@ export const moreInsights: Insight[] = [
       { label: "Roofing sheets calculator", href: "/roofing-sheets-calculator/" },
       { label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" },
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
+      { label: "Timber or steel roof trusses: how to choose", href: "/insights/timber-or-steel-roof-trusses-kenya/" },
     ],
   },
   {
@@ -660,6 +664,7 @@ export const moreInsights: Insight[] = [
       { label: "Stone and block two-storey home, Kamulu", href: "/projects/kamulu-roofing-shell/" },
       { label: "Two-storey house shell, Kikuyu", href: "/projects/kikuyu-house/" },
       { label: "Perimeter wall in Kikuyu", href: "/projects/kikuyu-perimeter-wall/" },
+      { label: "Cement, sand and ballast: what to check", href: "/insights/cement-sand-and-ballast-what-to-check/" },
     ],
   },
   {
@@ -712,6 +717,7 @@ export const moreInsights: Insight[] = [
       { label: "Five-bedroom maisonette, Diani", href: "/projects/diani-maisonette/" },
       { label: "Bungalow, Oljororok", href: "/projects/oljororok-bungalow/" },
       { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
+      { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" },
     ],
   },
   {

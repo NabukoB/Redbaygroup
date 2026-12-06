@@ -234,6 +234,7 @@ export const energyInsights: Insight[] = [
     related: [
       { label: "Family bungalow with a solar water heater, Kakamega", href: "/projects/kakamega-bungalow/" },
       { label: "Redbay Energy: solar and wind", href: "/companies/energy/" },
+      { label: "Water tank size for a home in Kenya", href: "/insights/water-tank-size-for-a-home-kenya/" },
     ],
   },
   {

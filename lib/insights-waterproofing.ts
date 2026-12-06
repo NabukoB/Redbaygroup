@@ -111,7 +111,7 @@ export const waterproofingInsights: Insight[] = [
         ],
       },
     ],
-    related: [service, { label: "Damp walls and waterproofing", href: "/insights/damp-and-waterproofing/" }],
+    related: [service, { label: "Damp walls and waterproofing", href: "/insights/damp-and-waterproofing/" }, { label: "Choosing a floor finish for your house", href: "/insights/choosing-floor-finishes-for-a-house-kenya/" }],
   },
   {
     slug: "water-tank-waterproofing",
@@ -283,6 +283,6 @@ export const waterproofingInsights: Insight[] = [
         ],
       },
     ],
-    related: [service, { label: "Building on black cotton soil", href: "/insights/building-on-black-cotton-soil/" }],
+    related: [service, { label: "Building on black cotton soil", href: "/insights/building-on-black-cotton-soil/" }, { label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" }],
   },
 ];

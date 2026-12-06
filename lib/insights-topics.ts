@@ -62,6 +62,7 @@ export const topicInsights: Insight[] = [
       { label: "Building on black cotton soil", href: "/insights/building-on-black-cotton-soil/" },
       { label: "Basement and retaining wall waterproofing", href: "/insights/basement-and-retaining-wall-waterproofing/" },
       { label: "Architectural and structural drawings", href: "/services/drawings/" },
+      { label: "Cracks in walls: when to worry", href: "/insights/cracks-in-walls-when-to-worry/" }, { label: "Perimeter walls: what to know before you build", href: "/insights/perimeter-walls-what-to-know/" },
     ],
   },
   {
@@ -118,6 +119,7 @@ export const topicInsights: Insight[] = [
       { label: "Maisonette or bungalow", href: "/insights/maisonette-or-bungalow/" },
       { label: "Building approvals in Kenya", href: "/insights/building-approvals-kenya/" },
       { label: "Home designs", href: "/designs/" },
+      { label: "Planning a kitchen", href: "/insights/planning-a-kitchen/" }, { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
     ],
   },
   {
@@ -168,6 +170,7 @@ export const topicInsights: Insight[] = [
       { label: "Epoxy floors for your home", href: "/insights/epoxy-floors-choose-for-your-home/" },
       { label: "Bathroom waterproofing before tiling", href: "/insights/bathroom-waterproofing-before-tiling/" },
       { label: "Redbay Interiors", href: "/companies/interiors/" },
+      { label: "Planning a kitchen", href: "/insights/planning-a-kitchen/" },
     ],
   },
   {
@@ -220,6 +223,7 @@ export const topicInsights: Insight[] = [
       { label: "Building materials calculator", href: "/building-materials-calculator/" },
       { label: "How many blocks and bags of cement for a house", href: "/insights/how-many-blocks-and-bags-of-cement-for-a-house/" },
       { label: "Site audits and inspections", href: "/services/site-audits/" },
+      { label: "Cracks in walls: when to worry", href: "/insights/cracks-in-walls-when-to-worry/" }, { label: "Machine-cut stone vs blocks", href: "/insights/machine-cut-stone-vs-blocks/" },
     ],
   },
   {
@@ -269,6 +273,7 @@ export const topicInsights: Insight[] = [
       { label: "Roofing options in Kenya", href: "/insights/roofing-options-kenya/" },
       { label: "Types of iron sheets in Kenya", href: "/insights/types-of-iron-sheets-kenya/" },
       { label: "Get a quote", href: "/get-a-quote/" },
+      { label: "Roofing mistakes in Kenya", href: "/insights/roofing-mistakes-kenya/" },
     ],
   },
   {
@@ -327,6 +332,7 @@ export const topicInsights: Insight[] = [
       { label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" },
       { label: "Does your quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Contractor checklist (PDF)", href: "/contractor-checklist/" },
+      { label: "Common construction mistakes in Kenya", href: "/insights/common-construction-mistakes-kenya/" }, { label: "Site supervision mistakes homeowners make", href: "/insights/site-supervision-mistakes-homeowners-make/" },
     ],
   },
   {
@@ -379,6 +385,7 @@ export const topicInsights: Insight[] = [
       { label: "Common construction mistakes in Kenya", href: "/insights/common-construction-mistakes-kenya/" },
       { label: "Build a house in Kenya from abroad safely", href: "/insights/build-a-house-in-kenya-from-abroad-safely/" },
       { label: "Site audits and inspections", href: "/services/site-audits/" },
+      { label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" },
     ],
   },
 ];
