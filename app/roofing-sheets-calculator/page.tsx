@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 const path = "/roofing-sheets-calculator/";
 
 export const metadata = pageMeta({
-  title: "Roofing Sheets Calculator Kenya",
+  title: "Roofing Sheets Calculator: How Many Iron Sheets?",
   description:
     "Work out how many iron sheets your roof needs. Enter the roof width and length, pick corrugated or box profile, and get the sheet count.",
   path,

@@ -1,4 +1,6 @@
 // Homeowner guides. General advice only: no local statistics without a source.
+import { WALL_RATE_RANGE } from "./wall";
+
 export type Insight = {
   slug: string;
   title: string;
@@ -426,11 +428,9 @@ const baseInsights: Insight[] = [
   {
     slug: "perimeter-walls-what-to-know",
     title: "What is a perimeter wall? What to know before building",
-    description:
-      "What a perimeter wall is, why most plots have one, and what makes it last: boundary, foundation, columns, height and drainage.",
+    description: `A perimeter wall is the wall around a plot's boundary. In Kenya it costs ${WALL_RATE_RANGE} per metre. What makes it last.`,
     date: "2026-11-02",
-    quick:
-      "A perimeter wall (also called a boundary wall, compound wall or perimeter fence wall) is the wall around the edge of a plot. It marks your boundary, adds security and privacy, and is usually built before the house.",
+    quick: `A perimeter wall (also called a boundary wall, compound wall or perimeter fence wall) is the wall around the edge of a plot. It marks your boundary, adds security and privacy, and is usually built before the house. At Redbay it costs ${WALL_RATE_RANGE} per running metre, depending on the specification.`,
     sections: [
       {
         heading: "What is a perimeter wall?",

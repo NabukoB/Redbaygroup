@@ -7,7 +7,7 @@ import type { Insight } from "./insights";
 export const moreInsights: Insight[] = [
   {
     slug: "perimeter-wall-cost-kenya",
-    title: "Perimeter wall cost in Kenya: what you pay per metre",
+    title: `Perimeter wall cost Kenya: ${ksh(WALL_RATE_LOW)} to ${WALL_RATE_HIGH.toLocaleString("en-US")} per m`,
     description:
       `Perimeter wall cost in Kenya: ${WALL_RATE_RANGE} per running metre for a 2.4 m wall on a 0.8 m deep foundation, and what changes the price.`,
     date: "2026-11-04",
