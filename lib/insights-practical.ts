@@ -118,6 +118,7 @@ export const practicalInsights: Insight[] = [
       { label: "Get a BoQ prepared for your drawings", href: "/bill-of-quantities-service/" },
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Perimeter wall calculator", href: "/perimeter-wall-calculator/" },
+      { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
     ],
   },
   {
@@ -204,6 +205,7 @@ export const practicalInsights: Insight[] = [
       { label: "Redbay waterproofing service", href: "/services/waterproofing/" },
       { label: "Flat roofs: are they practical?", href: "/insights/flat-roofs-practical-questions/" },
       { label: "Building at the Kenyan coast", href: "/insights/building-at-the-coast/" },
+      { label: "Choosing a waterproofing method", href: "/insights/choosing-a-waterproofing-method/" },
     ],
   },
   {
@@ -303,6 +305,8 @@ export const practicalInsights: Insight[] = [
       { label: "Family bungalow, Kakamega", href: "/projects/kakamega-bungalow/" },
       { label: "School and home construction in Kajiado", href: "/locations/kajiado/" },
       { label: "Roofing options in Kenya", href: "/insights/roofing-options-kenya/" },
+      { label: "Water tank waterproofing", href: "/insights/water-tank-waterproofing/" },
+      { label: "Solar water heaters in Kenya", href: "/insights/solar-water-heaters-kenya/" },
     ],
   },
   {
@@ -355,6 +359,7 @@ export const practicalInsights: Insight[] = [
       { label: "Fitted kitchen and interiors, Nakuru", href: "/projects/nakuru-interiors/" },
       { label: "Redbay Interiors", href: "/companies/interiors/" },
       { label: "Choosing a floor finish for your house", href: "/insights/choosing-floor-finishes-for-a-house-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" },
+      { label: "Office renovation guide", href: "/insights/office-renovation-guide/" },
     ],
   },
   {
@@ -535,6 +540,7 @@ export const practicalInsights: Insight[] = [
       { label: "Gypsum ceilings: where they work", href: "/insights/gypsum-ceilings-where-they-work/" },
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
+      { label: "Office renovation guide", href: "/insights/office-renovation-guide/" },
     ],
   },
   {
@@ -804,6 +810,7 @@ export const practicalInsights: Insight[] = [
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
       { label: "Get a bill of quantities prepared", href: "/bill-of-quantities-service/" },
       { label: "Cement, sand and ballast: what to check", href: "/insights/cement-sand-and-ballast-what-to-check/" },
+      { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
     ],
   },
   {
@@ -995,6 +1002,8 @@ export const practicalInsights: Insight[] = [
       { label: "Water tank shop", href: "/shop/" },
       { label: "Rainwater harvesting for homes", href: "/insights/rainwater-harvesting-for-homes/" },
       { label: "Get a quote", href: "/get-a-quote/" },
+      { label: "Water tank waterproofing", href: "/insights/water-tank-waterproofing/" },
+      { label: "Solar water heaters in Kenya", href: "/insights/solar-water-heaters-kenya/" },
     ],
   },
 ];

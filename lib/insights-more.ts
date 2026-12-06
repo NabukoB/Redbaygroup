@@ -105,6 +105,8 @@ export const moreInsights: Insight[] = [
       { label: "Perimeter wall in Kikuyu", href: "/projects/kikuyu-perimeter-wall/" },
       { label: "Perimeter walls: what to know before you build", href: "/insights/perimeter-walls-what-to-know/" },
       { label: "How many blocks for a 50 × 100 plot wall?", href: "/insights/blocks-for-perimeter-wall-50-by-100-plot/" },
+      { label: "Cabro paving cost in Kenya", href: "/insights/cabro-paving-cost-kenya/" },
+      { label: "Perimeter wall mistakes in Kenya", href: "/insights/perimeter-wall-mistakes-kenya/" },
     ],
   },
   {
@@ -369,7 +371,7 @@ export const moreInsights: Insight[] = [
         ],
       },
     ],
-    related: [{ label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }],
+    related: [{ label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }],
   },
   {
     slug: "roofing-options-kenya",
@@ -718,6 +720,7 @@ export const moreInsights: Insight[] = [
       { label: "Bungalow, Oljororok", href: "/projects/oljororok-bungalow/" },
       { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
       { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" },
+      { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" },
     ],
   },
   {

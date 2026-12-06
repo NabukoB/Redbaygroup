@@ -90,6 +90,7 @@ const baseInsights: Insight[] = [
       { label: "Get a BoQ prepared for your drawings", href: "/bill-of-quantities-service/" },
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
       { label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" },
+      { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
     ],
   },
   {
@@ -128,7 +129,7 @@ const baseInsights: Insight[] = [
         ],
       },
     ],
-    related: [{ label: "Redbay waterproofing service", href: "/services/waterproofing/" }],
+    related: [{ label: "Redbay waterproofing service", href: "/services/waterproofing/" }, { label: "Balcony and terrace leaks", href: "/insights/balcony-and-terrace-leaks/" }],
   },
   {
     slug: "epoxy-floors-choose-for-your-home",
@@ -169,7 +170,7 @@ const baseInsights: Insight[] = [
     description:
       "Many Kenyan families build in stages as money allows. How to plan phases so each one is safe, protected and ready for the next.",
     date: "2026-11-02",
-    related: [{ label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }],
+    related: [{ label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }, { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }],
     sections: [
       {
         heading: "Why build in phases",
@@ -240,7 +241,7 @@ const baseInsights: Insight[] = [
     description:
       "Not every crack is a problem. How to tell a harmless plaster crack from a sign that something is moving, and what to do next.",
     date: "2026-11-02",
-    related: [{ label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" }, { label: "Cement, sand and ballast: what to check", href: "/insights/cement-sand-and-ballast-what-to-check/" }],
+    related: [{ label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" }, { label: "Cement, sand and ballast: what to check", href: "/insights/cement-sand-and-ballast-what-to-check/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }],
     sections: [
       {
         heading: "Most cracks are cosmetic",
@@ -353,6 +354,7 @@ const baseInsights: Insight[] = [
       { label: "Tray ceilings and lighting in a Nakuru home", href: "/projects/nakuru-interiors/" },
       { label: "Office ceilings with LED lighting, Nairobi", href: "/projects/sacco-office-nairobi/" },
       { label: "Home interiors, Ukunda", href: "/projects/ukunda-interiors/" },
+      { label: "Office renovation guide", href: "/insights/office-renovation-guide/" },
     ],
   },
   {
@@ -496,6 +498,7 @@ const baseInsights: Insight[] = [
       { label: "Perimeter wall in Karen", href: "/projects/karen-perimeter-wall/" },
       { label: "Perimeter wall in Kikuyu", href: "/projects/kikuyu-perimeter-wall/" },
       { label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" },
+      { label: "Perimeter wall mistakes in Kenya", href: "/insights/perimeter-wall-mistakes-kenya/" },
     ],
   },
 ];

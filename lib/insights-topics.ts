@@ -63,6 +63,7 @@ export const topicInsights: Insight[] = [
       { label: "Basement and retaining wall waterproofing", href: "/insights/basement-and-retaining-wall-waterproofing/" },
       { label: "Architectural and structural drawings", href: "/services/drawings/" },
       { label: "Cracks in walls: when to worry", href: "/insights/cracks-in-walls-when-to-worry/" }, { label: "Perimeter walls: what to know before you build", href: "/insights/perimeter-walls-what-to-know/" },
+      { label: "Cabro paving cost in Kenya", href: "/insights/cabro-paving-cost-kenya/" },
     ],
   },
   {
@@ -171,6 +172,7 @@ export const topicInsights: Insight[] = [
       { label: "Bathroom waterproofing before tiling", href: "/insights/bathroom-waterproofing-before-tiling/" },
       { label: "Redbay Interiors", href: "/companies/interiors/" },
       { label: "Planning a kitchen", href: "/insights/planning-a-kitchen/" },
+      { label: "Balcony and terrace leaks", href: "/insights/balcony-and-terrace-leaks/" },
     ],
   },
   {

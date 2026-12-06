@@ -54,7 +54,7 @@ export const waterproofingInsights: Insight[] = [
         ],
       },
     ],
-    related: [service, { label: "Flat roofs: are they practical?", href: "/insights/flat-roofs-practical-questions/" }],
+    related: [service, { label: "Flat roofs: are they practical?", href: "/insights/flat-roofs-practical-questions/" }, { label: "Balcony and terrace leaks", href: "/insights/balcony-and-terrace-leaks/" }],
   },
   {
     slug: "bathroom-waterproofing-before-tiling",
@@ -111,7 +111,7 @@ export const waterproofingInsights: Insight[] = [
         ],
       },
     ],
-    related: [service, { label: "Damp walls and waterproofing", href: "/insights/damp-and-waterproofing/" }, { label: "Choosing a floor finish for your house", href: "/insights/choosing-floor-finishes-for-a-house-kenya/" }],
+    related: [service, { label: "Damp walls and waterproofing", href: "/insights/damp-and-waterproofing/" }, { label: "Choosing a floor finish for your house", href: "/insights/choosing-floor-finishes-for-a-house-kenya/" }, { label: "Choosing a waterproofing method", href: "/insights/choosing-a-waterproofing-method/" }],
   },
   {
     slug: "water-tank-waterproofing",
@@ -245,7 +245,7 @@ export const waterproofingInsights: Insight[] = [
         ],
       },
     ],
-    related: [service, { label: "Building at the Kenyan coast", href: "/insights/building-at-the-coast/" }],
+    related: [service, { label: "Building at the Kenyan coast", href: "/insights/building-at-the-coast/" }, { label: "Choosing a waterproofing method", href: "/insights/choosing-a-waterproofing-method/" }],
   },
   {
     slug: "basement-and-retaining-wall-waterproofing",
