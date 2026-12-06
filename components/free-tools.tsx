@@ -19,17 +19,20 @@ export function FreeTools({ heading = "Free tools to plan your project" }: { hea
     <section id="tools" className="scroll-mt-16 border-t border-line py-14 md:py-24">
       <div className={wrap}>
         <SectionHead label="Free tools" title={heading} text="Quick answers before you speak to anyone. Each one ends with an easy way to ask us for the real figures." />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 md:mt-12 md:gap-4 lg:grid-cols-3">
           {tools.map((t) => (
             <li key={t.href} className="h-full">
-              <Link href={t.href} className="group flex h-full flex-col justify-between rounded-3xl bg-mist p-5 transition-colors md:p-7 hover:bg-[#ebebe9]">
+              <Link href={t.href} className="group flex h-full flex-row items-center justify-between gap-4 rounded-2xl bg-mist p-4 transition-colors hover:bg-[#ebebe9] md:flex-col md:items-stretch md:rounded-3xl md:p-7">
                 <span>
-                  <span className="block text-lg font-semibold tracking-tight">{t.name}</span>
-                  {t.figure && <span className="mt-1 block text-[15px] font-semibold text-red">{t.figure}</span>}
-                  <span className="mt-2 block text-[15px] leading-relaxed text-slate">{t.text}</span>
+                  <span className="block text-base font-semibold leading-snug tracking-tight md:text-lg">{t.name}</span>
+                  {t.figure && <span className="mt-0.5 block text-sm font-semibold text-red md:mt-1 md:text-[15px]">{t.figure}</span>}
+                  <span className="mt-1 block text-sm leading-snug text-slate md:mt-2 md:text-[15px] md:leading-relaxed">{t.text}</span>
                 </span>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-deep">
+                <span className="mt-4 hidden items-center gap-1.5 text-sm font-medium text-charcoal-deep md:inline-flex">
                   Try it <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white md:hidden" aria-hidden="true">
+                  <ArrowUpRight className="h-5 w-5" />
                 </span>
               </Link>
             </li>
