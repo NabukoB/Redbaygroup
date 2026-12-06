@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { ArrowUpRight } from "lucide-react";
 import { Footer, Nav, PageHero, wrap } from "@/components/chrome";
 import { SiteVisitForm } from "@/components/site-visit-form";

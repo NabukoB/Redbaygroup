@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/link";
 import { notFound } from "next/navigation";
 import { Badge, Breadcrumbs, CtaPanel, Footer, Nav, wrap, whatsappLink } from "@/components/chrome";
 import { DesignCard } from "@/components/design-card";

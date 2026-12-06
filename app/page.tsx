@@ -1,5 +1,5 @@
 import { FreeTools } from "@/components/free-tools";
-import Link from "next/link";
+import Link from "@/components/link";
 import { ArrowUpRight, Droplets, House, School, Sofa, Sun, type LucideIcon } from "lucide-react";
 import { BuildSteps } from "@/components/build-steps";
 import { DesignCard } from "@/components/design-card";

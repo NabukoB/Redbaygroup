@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Design } from "@/lib/designs";
 import { imgSrc } from "@/lib/site";

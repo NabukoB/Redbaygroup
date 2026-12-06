@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { CtaPanel, Footer, Nav, PageHero, wrap } from "@/components/chrome";
 import { Reveal } from "@/components/reveal";

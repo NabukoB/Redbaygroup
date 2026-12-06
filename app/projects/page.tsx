@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { Badge, Breadcrumbs, Footer, Nav, wrap } from "@/components/chrome";
 import { ProjectFilter } from "@/components/project-filter";
 import { Reveal } from "@/components/reveal";

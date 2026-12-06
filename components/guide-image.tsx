@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { CloudRain, Container, Droplets, FileCheck, FileText, ClipboardList, Plug, Sun, Thermometer, Wind } from "lucide-react";
 import { guideImage, guidePhotoSource, guidePhotoSrc, type GuidePanel } from "@/lib/guide-images";
 

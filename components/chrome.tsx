@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
@@ -62,7 +62,7 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
             <li key={it.path} className="flex items-center gap-1.5">
               {i > 0 && <span aria-hidden="true">/</span>}
               {i < all.length - 1 ? (
-                <Link className="hover:text-charcoal-deep" href={it.path}>{it.name}</Link>
+                <Link className="inline-block py-2.5 hover:text-charcoal-deep" href={it.path}>{it.name}</Link>
               ) : (
                 <span aria-current="page" className="text-charcoal-deep">{it.name}</span>
               )}
@@ -137,67 +137,67 @@ export function Footer() {
         <nav className="grid grid-cols-2 gap-8 text-[15px] sm:grid-cols-3 md:col-span-5" aria-label="Footer">
           <div>
             <p className="font-semibold text-charcoal-deep">Divisions</p>
-            <ul className="mt-3 space-y-2 text-slate">
+            <ul className="mt-3 text-slate md:space-y-2">
               {companies.map((c) => (
                 <li key={c.slug}>
-                  <Link className="hover:text-charcoal-deep" href={`/companies/${c.slug}/`}>{c.name.replace("Redbay ", "")}</Link>
+                  <Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`/companies/${c.slug}/`}>{c.name.replace("Redbay ", "")}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
             <p className="font-semibold text-charcoal-deep">Group</p>
-            <ul className="mt-3 space-y-2 text-slate">
-              <li><Link className="hover:text-charcoal-deep" href="/about/">About</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/projects/">Projects</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/designs/">Home designs</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/insights/">Knowledge Hub</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/perimeter-wall-calculator/">Perimeter wall calculator</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/hybrid-solar-wind-systems/">Solar and wind hybrids</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/build-in-kenya-from-abroad/">Build from abroad</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/contractor-checklist/">Contractor checklist</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/roofing-sheets-calculator/">Roofing sheets calculator</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/capability-statement/">For institutions</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/building-materials-calculator/">Building materials calculator</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/house-cost-calculator/">House cost calculator</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/services/">Specialised services</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/bill-of-quantities-service/">BoQ service</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/get-a-quote/">Get a quote</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/book-a-site-visit/">Book a site visit</Link></li>
-              <li><Link className="hover:text-charcoal-deep" href="/contact/">Contact</Link></li>
+            <ul className="mt-3 text-slate md:space-y-2">
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/about/">About</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/projects/">Projects</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/designs/">Home designs</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/insights/">Knowledge Hub</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/perimeter-wall-calculator/">Perimeter wall calculator</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/hybrid-solar-wind-systems/">Solar and wind hybrids</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/build-in-kenya-from-abroad/">Build from abroad</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/contractor-checklist/">Contractor checklist</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/roofing-sheets-calculator/">Roofing sheets calculator</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/capability-statement/">For institutions</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/building-materials-calculator/">Building materials calculator</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/house-cost-calculator/">House cost calculator</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/services/">Specialised services</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/bill-of-quantities-service/">BoQ service</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/get-a-quote/">Get a quote</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/book-a-site-visit/">Book a site visit</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/contact/">Contact</Link></li>
             </ul>
           </div>
           <div>
             <p className="font-semibold text-charcoal-deep">Areas</p>
-            <ul className="mt-3 space-y-2 text-slate">
+            <ul className="mt-3 text-slate md:space-y-2">
               {locations.map((l) => (
                 <li key={l.slug}>
-                  <Link className="hover:text-charcoal-deep" href={`/locations/${l.slug}/`}>{l.name}</Link>
+                  <Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`/locations/${l.slug}/`}>{l.name}</Link>
                 </li>
               ))}
-              <li><Link className="hover:text-charcoal-deep" href="/locations/">All areas</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/locations/">All areas</Link></li>
             </ul>
           </div>
         </nav>
         <div className="text-[15px] md:col-span-3">
           <p className="font-semibold text-charcoal-deep">Talk to us</p>
-          <ul className="mt-3 space-y-2 text-slate">
-            <li><a className="hover:text-charcoal-deep" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
-            <li><a className="hover:text-charcoal-deep" href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li><a className="hover:text-charcoal-deep" href={`mailto:${site.email}`}>{site.email}</a></li>
+          <ul className="mt-3 text-slate md:space-y-2">
+            <li><a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
+            <li><a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`mailto:${site.email}`}>{site.email}</a></li>
             <li>{site.address}</li>
             <li>
-              <a className="hover:text-charcoal-deep" href={site.googleProfile} target="_blank" rel="noopener noreferrer">
+              <a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={site.googleProfile} target="_blank" rel="noopener noreferrer">
                 Find us on Google
               </a>
             </li>
             <li>
-              <a className="hover:text-charcoal-deep" href={site.googleProfile} target="_blank" rel="noopener noreferrer">
+              <a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={site.googleProfile} target="_blank" rel="noopener noreferrer">
                 Review us on Google
               </a>
             </li>
             <li>
-              <a className="hover:text-charcoal-deep" href={site.facebook} target="_blank" rel="noopener noreferrer">
+              <a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={site.facebook} target="_blank" rel="noopener noreferrer">
                 Facebook
               </a>
             </li>

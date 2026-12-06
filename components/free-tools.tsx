@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHead, wrap } from "@/components/chrome";
 import { tiers } from "@/lib/house-cost";

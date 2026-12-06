@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/chrome";
 import { photoSrc, type Project } from "@/lib/site";
