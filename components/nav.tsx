@@ -174,7 +174,7 @@ export function Nav() {
               <ul className="grid grid-cols-2 gap-2">
                 {companies.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/companies/${c.slug}/`} className="block rounded-xl bg-mist px-4 py-3 font-medium">
+                    <Link href={`/companies/${c.slug}/`} onClick={() => setMenuOpen(false)} className="block rounded-xl bg-mist px-4 py-3 font-medium">
                       {c.name.replace("Redbay ", "")}
                     </Link>
                   </li>
@@ -183,14 +183,14 @@ export function Nav() {
               <ul className="mt-3 divide-y divide-line">
                 {links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="block px-1 py-3.5 text-lg font-medium">
+                    <Link href={l.href} onClick={() => setMenuOpen(false)} className="block px-1 py-3.5 text-lg font-medium">
                       {l.label}
                     </Link>
                   </li>
                 ))}
               </ul>
               <Button asChild className="mt-3 w-full">
-                <Link href="/get-a-quote/">Get a quote</Link>
+                <Link href="/get-a-quote/" onClick={() => setMenuOpen(false)}>Get a quote</Link>
               </Button>
             </div>
           </motion.nav>

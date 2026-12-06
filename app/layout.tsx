@@ -1,3 +1,4 @@
+import { NavProgress } from "@/components/nav-progress";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-KE" className="h-full">
       <body className="min-h-full flex flex-col">
         <JsonLd data={organizationLd()} />
+        <NavProgress />
         <MotionProvider>{children}</MotionProvider>
         <WhatsAppFloat />
         <Tracker />

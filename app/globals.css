@@ -73,3 +73,16 @@ body {
     width: 100% !important;
   }
 }
+
+/* Page-change bar: creeps across while the next page loads */
+@keyframes nav-progress {
+  from { width: 8%; }
+  to { width: 85%; }
+}
+.nav-progress {
+  width: 8%;
+  animation: nav-progress 8s cubic-bezier(0.1, 0.6, 0.2, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress { animation: none; width: 60%; }
+}
