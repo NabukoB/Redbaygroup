@@ -75,15 +75,15 @@ function Hero() {
             className="aspect-[4/3] w-full object-cover md:aspect-[1600/720]"
           />
         </div>
-        <dl className="mt-4 grid grid-cols-3 gap-2 text-center md:mt-6 md:gap-4">
+        <dl className="mt-4 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white py-4 text-center shadow-sm md:mt-6 md:py-6">
           {[
             [`Since ${site.founded}`, "Building in Kenya"],
-            [site.nca, "Licensed by the NCA"],
-            ["All Risk insured", "On our projects"],
+            [site.nca.replace("Category ", ""), "Licensed contractor"],
+            ["Insured", "All Risk cover"],
           ].map(([a, b]) => (
-            <div key={a} className="rounded-2xl bg-mist px-2 py-4 md:px-4 md:py-5">
-              <dt className="heading text-[15px] leading-tight md:text-xl">{a}</dt>
-              <dd className="mt-1 text-xs text-slate md:text-sm">{b}</dd>
+            <div key={a} className="px-1 min-[400px]:px-2 md:px-4">
+              <dt className="heading whitespace-nowrap text-[15px] leading-tight min-[400px]:text-lg md:text-2xl">{a}</dt>
+              <dd className="mt-1 text-xs leading-snug text-slate min-[400px]:text-[13px] md:text-sm">{b}</dd>
             </div>
           ))}
         </dl>
