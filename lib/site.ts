@@ -602,6 +602,8 @@ export const projects: Project[] = [
       { file: "rear", alt: "Rear of the house with the stair tower, tall windows and a long upper balcony" },
       { file: "rear-balcony", alt: "Upper balcony with decorative steel balustrade above the ground-floor veranda" },
       { file: "stair-tower", alt: "Stair tower with tall vertical windows and a water tank on the roof" },
+      { file: "rear-render", alt: "Rear of the Kikuyu house with the rendered stair tower, tall windows and a balcony with a decorative steel balustrade" },
+      { file: "side-wall-tank", alt: "Side of the Kikuyu house with the block perimeter wall going up, a ground water tank and the upper balcony" },
     ],
   },
   {
