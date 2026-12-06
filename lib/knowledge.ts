@@ -84,6 +84,7 @@ export const topics: Topic[] = [
       "cracks-in-walls-when-to-worry",
       "perimeter-walls-what-to-know",
       "adding-a-floor-to-an-existing-house-kenya",
+      "sloping-plot-retaining-walls-and-drainage-kenya",
     ],
     help: [
       { label: "Architectural and structural drawings", text: "Foundation and structural drawings for approval and for building.", href: "/services/drawings/" },
@@ -105,6 +106,8 @@ export const topics: Topic[] = [
       "machine-cut-stone-vs-blocks",
       "types-of-iron-sheets-kenya",
       "septic-tank-or-biodigester",
+      "cement-sand-and-ballast-what-to-check",
+      "timber-or-steel-roof-trusses-kenya",
     ],
     help: [
       { label: "Bill of quantities service", text: "Materials priced with quantities, so supplier quotes compare fairly.", href: "/bill-of-quantities-service/" },
@@ -127,6 +130,7 @@ export const topics: Topic[] = [
       "building-approvals-kenya",
       "building-at-the-coast",
       "planning-a-school-building",
+      "how-to-read-a-house-floor-plan",
     ],
     help: [
       { label: "Home designs", text: "Concept designs with room-by-room layouts that we can build for you.", href: "/designs/" },
@@ -149,6 +153,7 @@ export const topics: Topic[] = [
       "epoxy-floors-choose-for-your-home",
       "planning-a-kitchen",
       "office-renovation-guide",
+      "choosing-floor-finishes-for-a-house-kenya",
     ],
     help: [
       { label: "Redbay Interiors", text: "Ceilings, floors, kitchens and fit-outs for homes and offices.", href: "/companies/interiors/" },
@@ -170,6 +175,8 @@ export const topics: Topic[] = [
       "common-construction-mistakes-kenya",
       "build-a-house-in-kenya-from-abroad-safely",
       "how-to-check-a-building-contractor",
+      "paying-your-contractor-stage-by-stage-kenya",
+      "site-supervision-mistakes-homeowners-make",
     ],
     help: [
       { label: "Project management", text: "We run the site for owners who cannot be there.", href: "/services/project-management/" },
@@ -231,6 +238,13 @@ export const guideHelp: Record<string, Help[]> = {
   "water-tank-size-for-a-home-kenya": [{ label: "Water tank shop", text: "Kentank and Top Tank 10,000 litre tanks with prices and free delivery.", href: "/shop/" }, quote],
   "septic-tank-cost-kenya": [boq, quote],
   "septic-tank-or-biodigester": [boq, quote],
+  "sloping-plot-retaining-walls-and-drainage-kenya": [drawings, audits, quote],
+  "how-to-read-a-house-floor-plan": [drawings, houseCalc, { label: "Home designs", text: "Concept designs with room-by-room layouts.", href: "/designs/" }],
+  "choosing-floor-finishes-for-a-house-kenya": [interiors, boq, quote],
+  "cement-sand-and-ballast-what-to-check": [materialsCalc, boq, audits],
+  "timber-or-steel-roof-trusses-kenya": [boq, quote, drawings],
+  "paying-your-contractor-stage-by-stage-kenya": [checklist, boq, pm],
+  "site-supervision-mistakes-homeowners-make": [pm, audits, checklist],
   "gypsum-ceiling-cost-kenya": [interiors, quote],
   "gypsum-ceilings-where-they-work": [interiors, quote],
   "how-to-read-a-bill-of-quantities": [boq, checklist],

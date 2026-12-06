@@ -35,6 +35,13 @@ export const guideImages: Record<string, GuideImage> = {
   "water-tank-waterproofing": p("kikuyu-house", "stair-tower", "Stair tower with tall windows and a water tank on the roof"),
   "basement-and-retaining-wall-waterproofing": panel("droplets", "Basements and retaining walls"),
   // Foundations and structure
+  "sloping-plot-retaining-walls-and-drainage-kenya": p("kakamega-bungalow", "foundation-excavation", "Site team digging foundation trenches"),
+  "how-to-read-a-house-floor-plan": panel("file", "Reading a floor plan"),
+  "choosing-floor-finishes-for-a-house-kenya": p("ukunda-interiors", "living-to-kitchen", "Living area with polished floors opening onto the staircase and kitchen"),
+  "cement-sand-and-ballast-what-to-check": p("oljororok-bungalow", "walling-columns", "Block walls and reinforced concrete columns rising on a bungalow"),
+  "timber-or-steel-roof-trusses-kenya": p("kakamega-bungalow", "roof-trusses", "Roof trusses fixed on a bungalow"),
+  "paying-your-contractor-stage-by-stage-kenya": panel("clipboard", "Staged payments"),
+  "site-supervision-mistakes-homeowners-make": panel("clipboard", "Site supervision"),
   "building-on-black-cotton-soil": p("kakamega-bungalow", "foundation-excavation", "Site team digging foundation trenches"),
   "cracks-in-walls-when-to-worry": p("lukenya-four-bedroom", "plastered-front", "Plastered front of a house with grey steel windows fitted"),
   "perimeter-walls-what-to-know": p("nanyuki-perimeter-wall", "finished-wall", "Finished perimeter wall in Nanyuki"),
