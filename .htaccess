@@ -37,3 +37,15 @@ AddCharset utf-8 .txt
   SetEnvIf Request_URI "^/_next/static/" versioned
   Header set Cache-Control "public, max-age=31536000, immutable" env=versioned
 </IfModule>
+
+# Smaller downloads: text files are compressed on the way to the phone
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Photos and fonts never change under the same name, so phones can keep them for a month
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|jpg|jpeg|avif|svg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
