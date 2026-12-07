@@ -479,6 +479,20 @@ export const moreInsights: Insight[] = [
         ],
       },
       {
+        heading: "Which profile for which job",
+        body: [
+          "Use this as a first filter, then confirm the details with the maker's data sheet for the sheet you pick:",
+        ],
+        list: [
+          "House roof on a budget, plain look: corrugated. The most common choice, and also used for walling.",
+          "Modern, clean roof lines: box profile. Flat-topped ribs give straight shadow lines.",
+          "A roof that should look like clay tiles, but lighter: tile profile. Usually pre-painted, and it needs a minimum roof pitch, so decide this before the roof structure is built.",
+          "Low-pitch or flat-looking roof: ask the maker for the minimum pitch of the sheet before you order, because it differs between profiles.",
+          "Long spans between supports: choose a thicker gauge, and ask your engineer or builder to specify it.",
+          "Comparing quotes: ask each supplier for profile, gauge in millimetres and coating, so you compare like with like.",
+        ],
+      },
+      {
         heading: "What gauge means",
         body: [
           "Gauge is the thickness of the steel. The gauge number runs backwards: a higher number means a thinner sheet. So 28 gauge is thicker than 30 gauge.",
