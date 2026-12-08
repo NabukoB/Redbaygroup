@@ -39,6 +39,8 @@ export function GET() {
     `- [Build in Kenya from abroad](${u("/build-in-kenya-from-abroad/")}): drawings, BoQ, managed build and inspections for Kenyans living abroad.`,
     `- [Contractor checklist](${u("/contractor-checklist/")}): 10 questions to ask before hiring a building contractor, with a PDF.`,
     `- [Roofing sheets calculator](${u("/roofing-sheets-calculator/")}): how many iron sheets a roof needs.`,
+    `- [For developers](${u("/developers/")}): Redbay prices, builds and manages rental blocks, hostels, schools and gated plots for small and medium developers; BoQ first, one fixed price, staged payments.`,
+    `- [Rental block calculator](${u("/rental-block-calculator/")}): guide build cost and rough payback from the number and size of units.`,
     `- [House cost calculator](${u("/house-cost-calculator/")}): published Nairobi cost per square metre for a house.`,
     `- [Bill of quantities service](${u("/bill-of-quantities-service/")}): itemised BoQ prepared from your drawings; fee quoted before starting.`,
     `- [Site supervision](${u("/site-supervision/")}): stage inspections, materials and payment checks, and photo reports for people building with their own fundi or contractor.`,

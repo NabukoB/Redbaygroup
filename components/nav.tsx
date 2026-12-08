@@ -25,6 +25,7 @@ const links = [
   { href: "/about/", label: "About" },
   { href: "/services/", label: "Services" },
   { href: "/projects/", label: "Projects" },
+  { href: "/developers/", label: "Developers" },
   { href: "/shop/", label: "Shop" },
   { href: "/designs/", label: "Designs" },
   { href: "/insights/", label: "Knowledge Hub" },
