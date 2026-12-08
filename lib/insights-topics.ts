@@ -121,6 +121,7 @@ export const topicInsights: Insight[] = [
       { label: "Building approvals in Kenya", href: "/insights/building-approvals-kenya/" },
       { label: "Home designs", href: "/designs/" },
       { label: "Planning a kitchen", href: "/insights/planning-a-kitchen/" }, { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
+      { label: "Planning a rental block: units and services", href: "/insights/planning-a-rental-block-units-and-services-kenya/" },
     ],
   },
   {
@@ -335,6 +336,7 @@ export const topicInsights: Insight[] = [
       { label: "Does your quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Contractor checklist (PDF)", href: "/contractor-checklist/" },
       { label: "Common construction mistakes in Kenya", href: "/insights/common-construction-mistakes-kenya/" }, { label: "Site supervision mistakes homeowners make", href: "/insights/site-supervision-mistakes-homeowners-make/" },
+      { label: "Using a BoQ to plan funding for a development", href: "/insights/using-a-boq-to-plan-funding-kenya/" },
     ],
   },
   {

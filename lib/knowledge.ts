@@ -34,6 +34,8 @@ export const topics: Topic[] = [
       "building-your-house-in-phases",
       "how-many-blocks-and-bags-of-cement-for-a-house",
       "cabro-paving-cost-kenya",
+      "rental-block-cost-and-payback-kenya",
+      "using-a-boq-to-plan-funding-kenya",
     ],
     help: [
       { label: "Bill of quantities service", text: "An itemised BoQ from your drawings, with labour and materials listed separately.", href: "/bill-of-quantities-service/" },
@@ -131,6 +133,7 @@ export const topics: Topic[] = [
       "building-at-the-coast",
       "planning-a-school-building",
       "how-to-read-a-house-floor-plan",
+      "planning-a-rental-block-units-and-services-kenya",
     ],
     help: [
       { label: "Home designs", text: "Concept designs with room-by-room layouts that we can build for you.", href: "/designs/" },
@@ -238,6 +241,9 @@ export const guideHelp: Record<string, Help[]> = {
   "water-tank-size-for-a-home-kenya": [{ label: "Water tank shop", text: "Kentank and Top Tank 10,000 litre tanks with prices and free delivery.", href: "/shop/" }, quote],
   "septic-tank-cost-kenya": [boq, quote],
   "septic-tank-or-biodigester": [boq, quote],
+  "rental-block-cost-and-payback-kenya": [{ label: "Rental block calculator", text: "Guide build cost and rough payback from your units.", href: "/rental-block-calculator/" }, boq, { label: "For developers", text: "Redbay prices, builds and manages developments for small and medium developers.", href: "/developers/" }],
+  "planning-a-rental-block-units-and-services-kenya": [drawings, { label: "For developers", text: "Redbay prices, builds and manages developments for small and medium developers.", href: "/developers/" }, { label: "Rental block calculator", text: "Guide build cost and rough payback from your units.", href: "/rental-block-calculator/" }],
+  "using-a-boq-to-plan-funding-kenya": [boq, { label: "For developers", text: "Redbay prices, builds and manages developments for small and medium developers.", href: "/developers/" }, pm],
   "sloping-plot-retaining-walls-and-drainage-kenya": [drawings, audits, quote],
   "how-to-read-a-house-floor-plan": [drawings, houseCalc, { label: "Home designs", text: "Concept designs with room-by-room layouts.", href: "/designs/" }],
   "choosing-floor-finishes-for-a-house-kenya": [interiors, boq, quote],

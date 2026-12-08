@@ -34,6 +34,9 @@ export const guideImages: Record<string, GuideImage> = {
   "balcony-and-terrace-leaks": p("nanyuki-baraka-home", "finished-balconies", "Finished house with columned balconies, black steel balustrades and a decorative parapet"),
   "water-tank-waterproofing": p("kikuyu-house", "stair-tower", "Stair tower with tall windows and a water tank on the roof"),
   "basement-and-retaining-wall-waterproofing": panel("droplets", "Basements and retaining walls"),
+  "rental-block-cost-and-payback-kenya": p("nanyuki-baraka-home", "finished-front", "Finished two-storey maisonette in Baraka Estate, Nanyuki, with balconies and a boundary wall"),
+  "planning-a-rental-block-units-and-services-kenya": panel("file", "Planning a rental block"),
+  "using-a-boq-to-plan-funding-kenya": panel("clipboard", "Planning funding with a BoQ"),
   // Foundations and structure
   "sloping-plot-retaining-walls-and-drainage-kenya": p("kakamega-bungalow", "foundation-excavation", "Site team digging foundation trenches"),
   "how-to-read-a-house-floor-plan": panel("file", "Reading a floor plan"),

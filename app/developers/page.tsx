@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CtaPanel, Footer, Nav, PageHero, SectionHead, whatsappLink, wrap } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
+import { developerTypes } from "@/lib/developer-types";
 import { pageMeta } from "@/lib/seo";
 
 const path = "/developers/";
@@ -35,13 +36,7 @@ const offers = [
   },
 ];
 
-const types = [
-  "Rental blocks and apartments",
-  "Hostels and student housing",
-  "Schools and institutional buildings",
-  "Gated plots, perimeter walls and site works",
-  "Offices and commercial fit-outs",
-];
+const types = developerTypes.map((d) => ({ name: d.name, href: `/developers/${d.slug}/` }));
 
 const steps = [
   { t: "Send the idea", d: "Drawings if you have them. If not, the number of units, the plot and your budget." },
@@ -60,12 +55,13 @@ const tools = [
 ];
 
 const guides = [
+  { href: "/insights/rental-block-cost-and-payback-kenya/", name: "Rental block cost and payback in Kenya" },
+  { href: "/insights/planning-a-rental-block-units-and-services-kenya/", name: "Planning a rental block: units and services" },
+  { href: "/insights/using-a-boq-to-plan-funding-kenya/", name: "Using a BoQ to plan funding" },
   { href: "/insights/cost-of-building-a-house-per-square-metre-kenya/", name: "Cost of building per square metre in Kenya" },
   { href: "/insights/building-your-house-in-phases/", name: "Building in phases" },
-  { href: "/insights/building-approvals-kenya/", name: "Do you need building approval in Kenya?" },
   { href: "/insights/paying-your-contractor-stage-by-stage-kenya/", name: "Paying your contractor stage by stage" },
   { href: "/insights/how-to-check-a-building-contractor/", name: "How to check a building contractor" },
-  { href: "/insights/site-supervision-mistakes-homeowners-make/", name: "Site supervision mistakes to avoid" },
 ];
 
 const faqs = [
@@ -143,9 +139,9 @@ export default function DevelopersPage() {
               <SectionHead label="What we build" title="Projects we take on" center={false} />
               <ul className="mt-10 space-y-3">
                 {types.map((x) => (
-                  <li key={x} className="flex gap-3 text-lg leading-relaxed text-charcoal">
+                  <li key={x.href} className="flex gap-3 text-lg leading-relaxed text-charcoal">
                     <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-red" aria-hidden="true" />
-                    {x}
+                    <Link href={x.href} className="font-medium text-charcoal-deep underline-offset-4 hover:underline">{x.name}</Link>
                   </li>
                 ))}
               </ul>

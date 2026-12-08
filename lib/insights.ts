@@ -16,6 +16,7 @@ export type Insight = {
 import { energyInsights } from "./insights-energy";
 import { practicalInsights } from "./insights-practical";
 import { topicInsights } from "./insights-topics";
+import { developerInsights } from "./insights-developers";
 import { waterproofingInsights } from "./insights-waterproofing";
 import { moreInsights } from "./insights-more";
 
@@ -170,7 +171,7 @@ const baseInsights: Insight[] = [
     description:
       "Many Kenyan families build in stages as money allows. How to plan phases so each one is safe, protected and ready for the next.",
     date: "2026-11-02",
-    related: [{ label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }, { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }],
+    related: [{ label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }, { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }, { label: "Planning a rental block: units and services", href: "/insights/planning-a-rental-block-units-and-services-kenya/" }, { label: "Using a BoQ to plan funding for a development", href: "/insights/using-a-boq-to-plan-funding-kenya/" }],
     sections: [
       {
         heading: "Why build in phases",
@@ -504,4 +505,4 @@ const baseInsights: Insight[] = [
 ];
 
 // Newest first, so the latest guides lead the list
-export const insights: Insight[] = [...topicInsights, ...waterproofingInsights, ...practicalInsights, ...energyInsights, ...moreInsights, ...baseInsights];
+export const insights: Insight[] = [...developerInsights, ...topicInsights, ...waterproofingInsights, ...practicalInsights, ...energyInsights, ...moreInsights, ...baseInsights];

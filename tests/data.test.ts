@@ -1,5 +1,6 @@
 // The site's content: every slug is unique, every link points somewhere real,
 // every photo file exists, and nothing is left half-written.
+import { developerTypes } from "@/lib/developer-types";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -29,6 +30,7 @@ const pages = new Set([
   ...designs.map((d) => `/designs/${d.slug}/`),
   ...locations.map((l) => `/locations/${l.slug}/`),
   ...services.map((s) => `/services/${s.slug}/`),
+  ...developerTypes.map((d) => `/developers/${d.slug}/`),
   ...companies.map((c) => `/companies/${c.slug}/`),
 ]);
 

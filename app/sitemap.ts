@@ -1,3 +1,4 @@
+import { developerTypes } from "@/lib/developer-types";
 import type { MetadataRoute } from "next";
 import { designs } from "@/lib/designs";
 import { topics } from "@/lib/knowledge";
@@ -44,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/build-in-kenya-from-abroad/", 0.8, changed("app/build-in-kenya-from-abroad/page.tsx")),
     page("/contractor-checklist/", 0.8, changed("app/contractor-checklist/page.tsx", "lib/checklist.ts")),
     page("/developers/", 0.9, changed("app/developers/page.tsx")),
+    ...developerTypes.map((d) => page(`/developers/${d.slug}/`, 0.8, changed("app/developers/[type]/page.tsx", "lib/developer-types.ts"))),
     page("/rental-block-calculator/", 0.9, changed("app/rental-block-calculator/page.tsx", "lib/rental-block.ts")),
     page("/house-cost-calculator/", 0.8, changed("app/house-cost-calculator/page.tsx", "lib/house-cost.ts")),
     page("/get-a-quote/", 0.9, changed("app/get-a-quote/page.tsx", "lib/quote.ts")),

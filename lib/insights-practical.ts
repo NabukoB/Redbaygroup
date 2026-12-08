@@ -119,6 +119,7 @@ export const practicalInsights: Insight[] = [
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Perimeter wall calculator", href: "/perimeter-wall-calculator/" },
       { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
+      { label: "Using a BoQ to plan funding for a development", href: "/insights/using-a-boq-to-plan-funding-kenya/" },
     ],
   },
   {
@@ -255,6 +256,7 @@ export const practicalInsights: Insight[] = [
       { label: "Septic tank and biodigester cost in Kenya", href: "/insights/septic-tank-cost-kenya/" },
       { label: "Building approvals in Kenya", href: "/insights/building-approvals-kenya/" },
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
+      { label: "Planning a rental block: units and services", href: "/insights/planning-a-rental-block-units-and-services-kenya/" },
     ],
   },
   {
@@ -480,6 +482,7 @@ export const practicalInsights: Insight[] = [
       { label: "How to read a bill of quantities", href: "/insights/how-to-read-a-bill-of-quantities/" },
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
+      { label: "Rental block cost and payback in Kenya", href: "/insights/rental-block-cost-and-payback-kenya/" },
     ],
   },
   {

@@ -797,6 +797,7 @@ export const moreInsights: Insight[] = [
     related: [
       { label: "Merishaw School, Isinya", href: "/projects/merishaw-school/" },
       { label: "Building approvals in Kenya", href: "/insights/building-approvals-kenya/" },
+      { label: "Using a BoQ to plan funding for a development", href: "/insights/using-a-boq-to-plan-funding-kenya/" },
     ],
   },
   {
