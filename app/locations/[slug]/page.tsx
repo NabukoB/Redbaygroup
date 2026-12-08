@@ -75,7 +75,10 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/60">
+            <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/70">
+              Developing a rental block, hostel or estate here? See <Link href="/developers/" className="font-medium text-white underline underline-offset-4">Redbay for developers</Link> or try the <Link href="/rental-block-calculator/" className="font-medium text-white underline underline-offset-4">rental block calculator</Link>.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-white/60">
               {site.legal} is an {site.nca} contractor registered with the National Construction Authority.
             </p>
           </div>

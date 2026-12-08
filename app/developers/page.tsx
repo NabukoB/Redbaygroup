@@ -168,6 +168,29 @@ export default function DevelopersPage() {
 
         <section className="border-t border-line py-20 md:py-28">
           <div className={wrap}>
+            <SectionHead label="Where we work" title="Developments across Nairobi and the counties around it" text="We are based in Ruaraka, Nairobi, and build across the areas below." />
+            <ul className="mt-12 grid gap-4 md:grid-cols-2">
+              {[
+                { href: "/locations/nairobi/", name: "Nairobi, Kiambu and Machakos", towns: "Ruaraka, Karen, Kamulu, Ruai, Kikuyu, Lukenya, Tala, Athi River, Syokimau, Juja, Ruiru" },
+                { href: "/locations/kajiado/", name: "Kajiado", towns: "Isinya, Kitengela, Kajiado town, Ongata Rongai, Kiserian" },
+              ].map((a) => (
+                <li key={a.href}>
+                  <Link href={a.href} className="group flex h-full flex-col rounded-3xl bg-mist p-7 transition-colors hover:bg-[#ebebe9]">
+                    <span className="text-lg font-semibold tracking-tight">{a.name}</span>
+                    <span className="mt-2 text-[15px] leading-relaxed text-slate">{a.towns}</span>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-deep">
+                      See the area page <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-center text-[15px] text-slate">Building elsewhere in Kenya? <Link href="/locations/" className="font-medium text-charcoal-deep underline underline-offset-4">See all the areas we serve</Link>.</p>
+          </div>
+        </section>
+
+        <section className="border-t border-line py-20 md:py-28">
+          <div className={wrap}>
             <SectionHead label="Free tools" title="Plan before you spend" text="Each tool ends with an easy way to ask us for the real figures." />
             <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {tools.map((t) => (

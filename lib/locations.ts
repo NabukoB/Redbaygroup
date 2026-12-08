@@ -47,8 +47,12 @@ export const locations: Location[] = [
       },
     ],
     projects: ["kamulu-roofing-shell", "tala-bungalow-shell", "karen-perimeter-wall", "cyber1-office-interiors", "sacco-office-nairobi", "lukenya-four-bedroom", "kibwezi-maisonette", "kikuyu-house", "kikuyu-perimeter-wall"],
-    guides: ["building-approvals-kenya", "perimeter-wall-cost-kenya", "maisonette-or-bungalow", "machine-cut-stone-vs-blocks"],
+    guides: ["building-approvals-kenya", "perimeter-wall-cost-kenya", "maisonette-or-bungalow", "rental-block-cost-and-payback-kenya"],
     faqs: [
+      {
+        q: "Do you build for developers around Athi River, Ruiru, Juja and Kamulu?",
+        a: "We work with small and medium developers across Nairobi, Kiambu and Machakos. Send us the plot location, the number of units and your drawings if you have them, and we will price it in a bill of quantities. See our page for developers for how it works.",
+      },
       {
         q: "Where in Nairobi are you based?",
         a: "Our office is in Ruaraka, Nairobi. We work across Nairobi and the neighbouring counties, including Kiambu and Machakos.",
@@ -149,8 +153,12 @@ export const locations: Location[] = [
       },
     ],
     projects: ["merishaw-school"],
-    guides: ["building-on-black-cotton-soil", "planning-a-school-building", "rainwater-harvesting-for-homes", "building-approvals-kenya"],
+    guides: ["building-on-black-cotton-soil", "planning-a-school-building", "rainwater-harvesting-for-homes", "rental-block-cost-and-payback-kenya"],
     faqs: [
+      {
+        q: "Do you build for developers around Kitengela, Isinya and Ongata Rongai?",
+        a: "We work with small and medium developers across Kajiado County. Send us the plot location, the number of units and your drawings if you have them, and we will price it in a bill of quantities. See our page for developers for how it works.",
+      },
       {
         q: "Have you built schools in Kajiado?",
         a: "Yes. We built the classroom blocks at Merishaw School in Isinya, around a central courtyard, including the concrete frame, steel roofing, balustrades, finishes and paving.",
