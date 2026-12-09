@@ -6,9 +6,9 @@ import { pageMeta } from "@/lib/seo";
 import { approach, areas, mission, site, values, vision } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "About Us: Kenyan Builders Since 2019",
+  title: "About Us: Kenyan Building Contractors Since 2019",
   description:
-    "Redbay Group is a Kenyan development group building homes, schools, interiors and energy systems. Since 2019, NCA Category 7 licensed, Ruaraka, Nairobi.",
+    "Redbay Group (Redbay Construction Ltd) is an NCA Category 7 contractor led by Bonface Nabuko, building homes, schools, interiors and energy systems in Kenya.",
   path: "/about/",
 });
 
@@ -20,7 +20,7 @@ export default function AboutPage() {
         <PageHero
           crumbs={[{ name: "About", path: "/about/" }]}
           label="About us"
-          title="Better places to live, learn and thrive."
+          title="Licensed Building Contractors in Kenya"
           intro={`Redbay Group is the brand of ${site.legal}, a development group building homes, schools, interiors and energy systems across Kenya.`}
         >
           <CredentialsPanel />

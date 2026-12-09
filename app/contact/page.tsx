@@ -6,8 +6,8 @@ import { pageMeta } from "@/lib/seo";
 import { faqs, site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Contact Us: Get a Building Quote in Kenya",
-  description: `Start a project with Redbay Group. Call or WhatsApp ${site.phone}. Send your plans for an itemised bill of quantities and a fixed quote.`,
+  title: "Contact Us: Get a Fixed Construction Quote in Kenya",
+  description: "Send your drawings, site location, and timeline for an itemised BoQ and fixed construction quote from Redbay Group in Ruaraka, Nairobi.",
   path: "/contact/",
 });
 
@@ -44,7 +44,7 @@ export default function ContactPage() {
         <PageHero
           crumbs={[{ name: "Contact", path: "/contact/" }]}
           label="Start a project"
-          title="Let’s build something that matters."
+          title="Get a Building Quote in Kenya"
           intro="Planning a home? Developing a school? Transforming a space? Tell us about it and we will come back with clear next steps."
         />
 

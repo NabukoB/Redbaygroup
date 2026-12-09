@@ -8,9 +8,9 @@ import { products } from "@/lib/products";
 const path = "/shop/";
 
 export const metadata = pageMeta({
-  title: "Water Tanks for Sale in Kenya: Kentank, Top Tank",
+  title: "Water Tanks for Sale in Kenya: Kentank & Top Tank",
   description:
-    "Buy Kentank and Top Tank 10,000 litre water tanks from Redbay Essentials. Prices listed, free delivery to site, order on WhatsApp.",
+    "Buy 10,000-litre Kentank and Top Tank water storage tanks at transparent Redbay prices with free delivery to your site in Kenya.",
   path,
 });
 
@@ -37,7 +37,7 @@ export default function ShopPage() {
         <PageHero
           crumbs={[{ name: "Shop", path }]}
           label="Redbay Essentials"
-          title="Water tanks, delivered free."
+          title="10,000L Water Storage Tanks Delivered Free in Kenya"
           intro="Pick your tank, add it to your order and send it on WhatsApp. Prices are Redbay's own. No VAT is added."
         />
         <section className="pb-20 md:pb-28">

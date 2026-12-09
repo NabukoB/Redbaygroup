@@ -5,9 +5,9 @@ import { pageMeta } from "@/lib/seo";
 import { services } from "@/lib/services";
 
 export const metadata = pageMeta({
-  title: "Specialised Building Services in Kenya",
+  title: "Specialised Building & Construction Services in Kenya",
   description:
-    "Specialised services from Redbay Group, an NCA contractor: drawings, BoQs, waterproofing, roofing, site setup, project management, audits, maintenance.",
+    "Architectural and structural drawings, itemised bills of quantities (BoQs), site supervision, waterproofing, roofing, and project management across Kenya.",
   path: "/services/",
 });
 
@@ -41,7 +41,7 @@ export default function ServicesPage() {
         <PageHero
           crumbs={[{ name: "Services", path: "/services/" }]}
           label="Services"
-          title="Specialised services."
+          title="Specialised Construction Services in Kenya"
           intro="Alongside complete builds, we take on specialised work for new and existing buildings."
         />
         <section className="pb-24">
