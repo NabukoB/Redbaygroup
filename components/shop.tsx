@@ -4,17 +4,23 @@ import { useState } from "react";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TankPicture } from "@/components/division-art";
-import { products, productsUpdated } from "@/lib/products";
+import { productTitle, products, productsUpdated } from "@/lib/products";
 import { site } from "@/lib/site";
 import { ksh } from "@/lib/wall";
 
+const categories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
 const addOns = ["Base for the tank", "Tank and tap installation", "Plumbing"];
 
 export function Shop() {
   const [qty, setQty] = useState<Record<string, number>>({});
   const [extras, setExtras] = useState<string[]>([]);
   const [place, setPlace] = useState("");
+  const [category, setCategory] = useState("All");
+  const [sort, setSort] = useState<"default" | "low" | "high">("default");
 
+  const shown = products
+    .filter((p) => category === "All" || p.category === category)
+    .sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : 0));
   const lines = products.filter((p) => (qty[p.slug] ?? 0) > 0);
   const count = lines.reduce((n, p) => n + (qty[p.slug] ?? 0), 0);
   const total = lines.reduce((n, p) => n + (qty[p.slug] ?? 0) * p.price, 0);
@@ -26,7 +32,7 @@ export function Shop() {
   const message = [
     "Hello Redbay Essentials, I would like to order:",
     ...lines.map((p) => `- ${qty[p.slug]} x ${p.name} (${ksh(p.price)} each)`),
-    `Tank total: ${ksh(total)}. Delivery to site is free.`,
+    `Order total: ${ksh(total)}. Delivery to site is free.`,
     extras.length ? `Please quote me for: ${extras.join(", ")}.` : "",
     `My site is in: ${place.trim()}`,
   ]
@@ -37,23 +43,44 @@ export function Shop() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-semibold tracking-tight">Water storage tanks</h2>
-        <span className="rounded-full bg-mist px-4 py-1.5 text-sm text-slate">Free delivery to site</span>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Product categories">
+          {categories.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCategory(c)}
+              aria-pressed={category === c}
+              className={`rounded-full px-4 py-2 text-sm font-medium ${category === c ? "bg-charcoal-deep text-white" : "bg-mist text-charcoal-deep"}`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="hidden rounded-full bg-mist px-4 py-2 text-sm text-slate sm:inline">Free delivery to site</span>
+          <label className="sr-only" htmlFor="sort">Sort products</label>
+          <select id="sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="h-10 rounded-full border border-line bg-white px-4 text-sm">
+            <option value="default">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
       </div>
-      <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((p) => {
+      <p className="mt-4 text-sm text-slate">{shown.length} products. Redbay prices, {productsUpdated}. No VAT is added.</p>
+      <ul className="mt-4 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+        {shown.map((p) => {
           const n = qty[p.slug] ?? 0;
           return (
-            <li key={p.slug} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
-              <div className="bg-mist p-5">
+            <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white md:rounded-3xl">
+              <div className="bg-mist p-3 md:p-5">
                 <TankPicture label={`${p.brand} ${p.litres.toLocaleString("en-KE")} litre water tank`} />
               </div>
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-4 md:p-6">
                 <span className="text-sm font-medium text-red">{p.brand}</span>
-                <h3 className="mt-1 text-lg font-semibold tracking-tight">{p.litres.toLocaleString("en-KE")} litre water tank</h3>
-                <p className="mt-3 text-2xl font-semibold tracking-tight">{ksh(p.price)}</p>
+                <h3 className="mt-1 text-base font-semibold tracking-tight md:text-lg">{productTitle(p)}</h3>
+                <p className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">{ksh(p.price)}</p>
                 <p className="mt-1 text-sm text-slate">Free delivery to site</p>
-                <div className="mt-5">
+                <div className="mt-auto pt-4">
                   {n === 0 ? (
                     <Button onClick={() => change(p.slug, 1)} className="w-full">Add to order</Button>
                   ) : (
@@ -72,15 +99,14 @@ export function Shop() {
             </li>
           );
         })}
-        <li className="flex flex-col justify-center rounded-3xl border border-dashed border-line p-6 text-slate">
+        <li className="col-span-2 flex flex-col justify-center rounded-2xl border border-dashed border-line p-6 text-slate md:col-span-1 md:rounded-3xl">
           <h3 className="text-lg font-semibold tracking-tight text-charcoal-deep">Other sizes and brands</h3>
           <p className="mt-2 text-[15px] leading-relaxed">More tanks and other building materials are coming. Ask on WhatsApp and we will quote what you need.</p>
         </li>
       </ul>
-      <p className="mt-4 text-sm text-slate">Redbay prices, {productsUpdated}. No VAT is added.</p>
 
       <section className="mt-12 rounded-3xl bg-mist p-6 md:p-8" aria-labelledby="addons">
-        <h2 id="addons" className="text-xl font-semibold tracking-tight">Need it installed? We quote these for your site</h2>
+        <h2 id="addons" className="text-xl font-semibold tracking-tight">Need a tank installed? We quote these for your site</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {addOns.map((a) => (
             <li key={a}>
@@ -93,12 +119,12 @@ export function Shop() {
         </ul>
       </section>
 
-      <section className="mt-6 rounded-3xl bg-charcoal-deep p-6 text-white md:p-8" aria-labelledby="order">
-        <h2 id="order" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+      <section id="order" className="mt-6 scroll-mt-24 rounded-3xl bg-charcoal-deep p-6 text-white md:p-8" aria-labelledby="order-title">
+        <h2 id="order-title" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
           <ShoppingBag className="h-5 w-5" aria-hidden="true" /> Your order
         </h2>
         {lines.length === 0 ? (
-          <p className="mt-3 text-white/70">Add a tank above to start your order.</p>
+          <p className="mt-3 text-white/70">Add a product above to start your order.</p>
         ) : (
           <>
             <ul className="mt-4 space-y-2">
@@ -110,7 +136,7 @@ export function Shop() {
               ))}
             </ul>
             <p className="mt-4 flex justify-between border-t border-white/20 pt-4 text-lg font-semibold">
-              <span>Tank total</span>
+              <span>Order total</span>
               <span className="whitespace-nowrap">{ksh(total)}</span>
             </p>
             <p className="mt-1 text-sm text-white/60">Delivery to site is free. Installation items are quoted separately.</p>
@@ -135,6 +161,14 @@ export function Shop() {
           </div>
         )}
       </section>
+      {count > 0 && (
+        <div className="fixed bottom-24 left-4 right-4 z-30 md:bottom-4 md:left-1/2 md:right-auto md:w-[28rem] md:-translate-x-1/2">
+          <a href="#order" className="flex items-center justify-between gap-3 rounded-full bg-charcoal-deep px-5 py-3 text-white shadow-lg">
+            <span className="flex items-center gap-2 text-sm font-medium"><ShoppingBag className="h-4 w-4" aria-hidden="true" /> {count} {count === 1 ? "item" : "items"}</span>
+            <span className="text-sm font-semibold">{ksh(total)} · View order</span>
+          </a>
+        </div>
+      )}
     </div>
   );
 }

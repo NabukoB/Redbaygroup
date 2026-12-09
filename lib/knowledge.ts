@@ -238,7 +238,7 @@ export const guideHelp: Record<string, Help[]> = {
   "perimeter-walls-what-to-know": [wallCalc, siteSetup, quote],
   "blocks-for-perimeter-wall-50-by-100-plot": [wallCalc, materialsCalc, quote],
   "perimeter-wall-mistakes-kenya": [wallCalc, siteSetup, quote],
-  "water-tank-size-for-a-home-kenya": [{ label: "Water tank shop", text: "Kentank and Top Tank 10,000 litre tanks with prices and free delivery.", href: "/shop/" }, quote],
+  "water-tank-size-for-a-home-kenya": [{ label: "Water tank shop", text: "Kentank and Top Tank 5,000 and 10,000 litre tanks with prices and free delivery.", href: "/shop/" }, quote],
   "septic-tank-cost-kenya": [boq, quote],
   "septic-tank-or-biodigester": [boq, quote],
   "rental-block-cost-and-payback-kenya": [{ label: "Rental block calculator", text: "Guide build cost and rough payback from your units.", href: "/rental-block-calculator/" }, boq, { label: "For developers", text: "Redbay prices, builds and manages developments for small and medium developers.", href: "/developers/" }],

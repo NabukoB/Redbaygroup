@@ -1,4 +1,4 @@
-import { CtaPanel, Footer, Nav, PageHero, wrap } from "@/components/chrome";
+import { Breadcrumbs, CtaPanel, Footer, Nav, wrap } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
 import { Shop } from "@/components/shop";
 import { pageMeta } from "@/lib/seo";
@@ -10,7 +10,7 @@ const path = "/shop/";
 export const metadata = pageMeta({
   title: "Water Tanks for Sale in Kenya: Kentank & Top Tank",
   description:
-    "Buy 10,000-litre Kentank and Top Tank water storage tanks at transparent Redbay prices with free delivery to your site in Kenya.",
+    "Buy 5,000 and 10,000-litre Kentank and Top Tank water storage tanks at transparent Redbay prices with free delivery to your site in Kenya.",
   path,
 });
 
@@ -34,13 +34,16 @@ export default function ShopPage() {
       <Nav />
       <main id="main">
         <JsonLd data={ld} />
-        <PageHero
-          crumbs={[{ name: "Shop", path }]}
-          label="Redbay Essentials"
-          title="10,000L Water Storage Tanks Delivered Free in Kenya"
-          intro="Pick your tank, add it to your order and send it on WhatsApp. Prices are Redbay's own. No VAT is added."
-        />
-        <section className="pb-20 md:pb-28">
+        <section className="pt-6 md:pt-10">
+          <div className={wrap}>
+            <Breadcrumbs items={[{ name: "Shop", path }]} />
+            <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
+              <h1 className="heading text-[clamp(1.8rem,3.6vw,2.8rem)]">Water Tanks for Sale in Kenya, Delivered Free</h1>
+              <p className="text-sm text-slate">Redbay Essentials. Order on WhatsApp.</p>
+            </div>
+          </div>
+        </section>
+        <section className="pb-20 pt-6 md:pb-28">
           <div className={wrap}>
             <Shop />
           </div>

@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { designs } from "@/lib/designs";
 import { insights } from "@/lib/insights";
-import { products, productsUpdated } from "@/lib/products";
+import { productTitle, products, productsUpdated } from "@/lib/products";
 import { pageMeta } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { companies, site } from "@/lib/site";
@@ -90,7 +90,7 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
                 {products.map((pr) => (
                   <li key={pr.slug} className="rounded-3xl border border-line bg-white p-7">
                     <span className="text-sm font-medium text-red">{pr.brand}</span>
-                    <h3 className="mt-2 text-xl font-semibold tracking-tight">{pr.litres.toLocaleString("en-KE")} litre water tank</h3>
+                    <h3 className="mt-2 text-xl font-semibold tracking-tight">{productTitle(pr)}</h3>
                     <p className="mt-4 text-3xl font-semibold tracking-tight">{ksh(pr.price)}</p>
                   </li>
                 ))}
