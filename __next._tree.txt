@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/2rxm3fu0ndx9k.css","style"]
+:HL["/_next/static/chunks/2kolyy42p2enh.css","style"]
 :HC["/",""]
 :HL["/projects/nanyuki-baraka-home/finished-front-800.webp","image",{"imageSrcSet":"/projects/nanyuki-baraka-home/finished-front-800.webp 800w, /projects/nanyuki-baraka-home/finished-front-1600.webp 1600w","imageSizes":"(min-width: 1400px) 1400px, 100vw","fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"MbmVqb754VsRogUhRsX8i","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"zNO_yIy8YRr6vPS2Idiex","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
