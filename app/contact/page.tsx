@@ -3,7 +3,7 @@ import { Footer, Nav, PageHero, SectionHead, whatsappLink, wrap } from "@/compon
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { pageMeta } from "@/lib/seo";
-import { faqs, site } from "@/lib/site";
+import { faqs, openingHours, site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Contact Us: Get a Fixed Construction Quote in Kenya",
@@ -45,6 +45,7 @@ export default function ContactPage() {
           crumbs={[{ name: "Contact", path: "/contact/" }]}
           label="Start a project"
           title="Get a Building Quote in Kenya"
+          sub="Let’s build something that matters."
           intro="Planning a home? Developing a school? Transforming a space? Tell us about it and we will come back with clear next steps."
         />
 
@@ -78,6 +79,17 @@ export default function ContactPage() {
                 );
               })}
             </ul>
+            <div className="mt-8 rounded-3xl border border-line p-6 md:p-8">
+              <h2 className="text-xl font-semibold tracking-tight">Opening hours</h2>
+              <dl className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
+                {openingHours.map((h) => (
+                  <div key={h.label}>
+                    <dt className="text-sm text-slate">{h.label}</dt>
+                    <dd className="font-medium">{h.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 

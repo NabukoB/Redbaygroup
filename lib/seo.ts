@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { locations } from "@/lib/locations";
-import { companies, site } from "@/lib/site";
+import { companies, openingHours, site } from "@/lib/site";
 
 // Builds the title, description, canonical address and share-card data for one page.
 export function pageMeta({
@@ -80,6 +80,9 @@ export function organizationLd() {
       url: `${site.url}/companies/${c.slug}/`,
       description: c.text,
     })),
+    openingHoursSpecification: openingHours
+      .filter((h) => h.days.length)
+      .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
     telephone: site.phone.replace(/\s/g, ""),
     ...(site.emailIsReal ? { email: site.email } : {}),
   };

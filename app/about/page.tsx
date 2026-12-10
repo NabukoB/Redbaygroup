@@ -21,6 +21,7 @@ export default function AboutPage() {
           crumbs={[{ name: "About", path: "/about/" }]}
           label="About us"
           title="Licensed Building Contractors in Kenya"
+          sub="Better places to live, learn and thrive."
           intro={`Redbay Group is the brand of ${site.legal}, a development group building homes, schools, interiors and energy systems across Kenya.`}
         >
           <CredentialsPanel />

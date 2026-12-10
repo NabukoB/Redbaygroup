@@ -6,8 +6,8 @@ export const site = {
   tagline: "Building places. Shaping futures.",
   url: "https://redbaygroup.co.ke",
   location: "Ruaraka, Nairobi",
-  address: "Shelter Pride, Ground Floor, Room 1, opposite Garden City Mall, Ruaraka, Nairobi",
-  streetAddress: "Shelter Pride, Ground Floor, Room 1, opposite Garden City Mall",
+  address: "Shelter Pride, Ground Floor, Room 1, Elgon Avenue, opposite Garden City Mall, Ruaraka, Nairobi",
+  streetAddress: "Shelter Pride, Ground Floor, Room 1, Elgon Avenue, opposite Garden City Mall",
   locality: "Nairobi",
   founded: 2019,
   incorporated: 2022,
@@ -21,6 +21,14 @@ export const site = {
   facebook: "https://www.facebook.com/share/1NiTdxiXXz/",
   emailIsReal: true,
 };
+
+// Office opening hours, as on the Google Business Profile
+export const openingHours = [
+  { label: "Monday, Tuesday, Thursday", days: ["Monday", "Tuesday", "Thursday"], opens: "08:30", closes: "17:00", text: "8:30 AM to 5:00 PM" },
+  { label: "Wednesday, Friday", days: ["Wednesday", "Friday"], opens: "08:00", closes: "17:00", text: "8:00 AM to 5:00 PM" },
+  { label: "Saturday", days: ["Saturday"], opens: "09:00", closes: "13:00", text: "9:00 AM to 1:00 PM" },
+  { label: "Sunday", days: [], opens: "", closes: "", text: "Closed" },
+];
 
 // Towns where Redbay has built (from the project list)
 export const areas = ["Nairobi", "Karen", "Kamulu", "Kikuyu", "Isinya", "Lukenya", "Tala", "Kibwezi", "Nanyuki", "Nyahururu", "Oljororok", "Nakuru", "Kericho", "Kakamega", "Diani", "Ukunda"];

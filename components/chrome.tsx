@@ -75,7 +75,7 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
 }
 
 // Top of every inner page: breadcrumb, label, the page's one h1, and intro
-export function PageHero({ crumbs, label, title, intro, children }: { crumbs: { name: string; path: string }[]; label: string; title: string; intro: string; children?: ReactNode }) {
+export function PageHero({ crumbs, label, title, sub, intro, children }: { crumbs: { name: string; path: string }[]; label: string; title: string; sub?: string; intro: string; children?: ReactNode }) {
   return (
     <section className="pb-16 pt-10 md:pb-20 md:pt-14">
       <div className={wrap}>
@@ -84,7 +84,8 @@ export function PageHero({ crumbs, label, title, intro, children }: { crumbs: { 
           <Reveal className={children ? "lg:col-span-6" : "lg:col-span-8"}>
             <Badge>{label}</Badge>
             <h1 className="heading mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)]">{title}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate md:text-xl">{intro}</p>
+            {sub && <p className="mt-4 text-xl font-semibold tracking-tight text-charcoal-deep md:text-2xl">{sub}</p>}
+            <p className={`${sub ? "mt-4" : "mt-6"} max-w-xl text-lg leading-relaxed text-slate md:text-xl`}>{intro}</p>
           </Reveal>
           {children && <Reveal delay={0.1} className="lg:col-span-6">{children}</Reveal>}
         </div>
