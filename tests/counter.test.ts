@@ -1,6 +1,6 @@
 // The cookie-free visit counter (public/hit.php) and the private stats page, run on real PHP.
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
@@ -31,13 +31,14 @@ const statsPage = async (query = "") => {
 const today = () => Object.values(read("counts.json") ?? {})[0] as Record<string, Record<string, number>>;
 const todaySources = () => Object.values(read("sources.json") ?? {})[0] as Record<string, { visit?: number; whatsapp?: number; pages?: Record<string, number> }>;
 
+let passHash = "";
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "counter-"));
   copyFileSync(join(process.cwd(), "public", "hit.php"), join(dir, "hit.php"));
   // The real password hash stays out of the tests: swap in a hash of a test password
   const testHash = execFileSync("php", ["-r", 'echo password_hash("test-pass", PASSWORD_BCRYPT);']).toString();
-  const page = readFileSync(join(process.cwd(), "public", stats), "utf8").replace(/\$PASS_HASH = '[^']*';/, `$PASS_HASH = '${testHash}';`);
-  writeFileSync(join(dir, stats), page);
+  passHash = testHash;
+  copyFileSync(join(process.cwd(), "public", stats), join(dir, stats));
   php = spawn("php", ["-S", `127.0.0.1:${PORT}`, "-t", dir], { stdio: "ignore" });
   for (let i = 0; i < 50; i++) {
     try {
@@ -53,7 +54,12 @@ afterAll(() => {
   php?.kill();
   rmSync(dir, { recursive: true, force: true });
 });
-beforeEach(() => rmSync(join(dir, "_stats"), { recursive: true, force: true }));
+// Fresh data for every test. The page reads its hash from _stats/.passhash on the server, so the test writes its own there.
+beforeEach(() => {
+  rmSync(join(dir, "_stats"), { recursive: true, force: true });
+  mkdirSync(join(dir, "_stats"), { recursive: true });
+  writeFileSync(join(dir, "_stats", ".passhash"), passHash);
+});
 
 describe("counter rejects bad requests", () => {
   it("only accepts POST", async () => {

@@ -50,6 +50,8 @@ if ($e === 'view' && $landing) {
 }
 
 update_json($dir . '/counts.json', function ($data) use ($day, $p, $e) {
+  // At most 400 different pages a day (the site has about 150), so junk requests cannot grow the file without limit
+  if (!isset($data[$day][$p]) && count($data[$day] ?? []) >= 400) { return $data; }
   $data[$day][$p][$e] = ($data[$day][$p][$e] ?? 0) + 1;
   return $data;
 });
