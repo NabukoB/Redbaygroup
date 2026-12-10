@@ -32,7 +32,7 @@ export function GET() {
     `- Perimeter walls: ${WALL_RATE_RANGE} per running metre, depending on the specification, for a wall 2.4 m high on a foundation 0.8 m deep; no VAT added; gate priced separately.`,
     `- [Perimeter wall cost calculator](${u("/perimeter-wall-calculator/")}): instant estimate from the boundary length.`,
     `- [Construction Knowledge Hub](${u("/insights/")}): guides by topic, from building costs to roofing, materials and finishes.`,
-    `- [Shop: water tanks](${u("/shop/")}): Kentank and Top Tank water tanks in 5,000 litres (KSh 40,000 and KSh 38,000) and 10,000 litres (KSh 85,000 and KSh 82,000) (Redbay prices, December 2026, no VAT added), free delivery to site; base, tank and tap installation and plumbing quoted separately. Orders by WhatsApp.`,
+    `- [Redbay Essentials shop: water tanks](${u("/shop/")}): Kentank and Top Tank water tanks in 5,000 litres (KSh 40,000 and KSh 38,000) and 10,000 litres (KSh 85,000 and KSh 82,000) (Redbay prices, December 2026, no VAT added), free delivery to site; base, tank and tap installation and plumbing quoted separately. Orders by WhatsApp.`,
     `- [Capability statement](${u("/capability-statement/")}): registration, insurance, process and selected work for institutions, with a one-page PDF.`,
     `- [Building materials calculator](${u("/building-materials-calculator/")}): how many blocks, bags of cement, sand and ballast a job needs.`,
     `- [Solar and wind hybrid systems](${u("/hybrid-solar-wind-systems/")}): check whether wind makes sense at your site; design and installation by Redbay Energy.`,

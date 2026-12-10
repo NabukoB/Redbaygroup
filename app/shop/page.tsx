@@ -8,9 +8,9 @@ import { products } from "@/lib/products";
 const path = "/shop/";
 
 export const metadata = pageMeta({
-  title: "Water Tanks for Sale in Kenya: Kentank & Top Tank",
+  title: "Redbay Essentials: Water Tanks and Building Materials",
   description:
-    "Buy 5,000 and 10,000-litre Kentank and Top Tank water storage tanks at transparent Redbay prices with free delivery to your site in Kenya.",
+    "Shop Redbay Essentials: Kentank and Top Tank water tanks in 5,000 and 10,000 litres at Redbay prices, with free delivery to your site in Kenya.",
   path,
 });
 
@@ -36,10 +36,10 @@ export default function ShopPage() {
         <JsonLd data={ld} />
         <section className="pt-6 md:pt-10">
           <div className={wrap}>
-            <Breadcrumbs items={[{ name: "Shop", path }]} />
+            <Breadcrumbs items={[{ name: "Redbay Essentials", path }]} />
             <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
-              <h1 className="heading text-[clamp(1.8rem,3.6vw,2.8rem)]">Water Tanks for Sale in Kenya, Delivered Free</h1>
-              <p className="text-sm text-slate">Redbay Essentials. Order on WhatsApp.</p>
+              <h1 className="heading text-[clamp(1.8rem,3.6vw,2.8rem)]">Redbay Essentials Shop</h1>
+              <p className="text-sm text-slate">Building materials, supplied and delivered free to your site. Order on WhatsApp.</p>
             </div>
           </div>
         </section>

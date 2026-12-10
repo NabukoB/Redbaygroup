@@ -67,8 +67,14 @@ export function Shop() {
         </div>
       </div>
       <p className="mt-4 text-sm text-slate">{shown.length} products. Redbay prices, {productsUpdated}. No VAT is added.</p>
+      {categories.slice(1).filter((c) => category === "All" || category === c).map((c) => {
+        const items = shown.filter((p) => p.category === c);
+        if (items.length === 0) return null;
+        return (
+      <section key={c} className="mt-8" aria-labelledby={`cat-${c}`}>
+        <h2 id={`cat-${c}`} className="text-2xl font-semibold tracking-tight">{c}</h2>
       <ul className="mt-4 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
-        {shown.map((p) => {
+        {items.map((p) => {
           const n = qty[p.slug] ?? 0;
           return (
             <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white md:rounded-3xl">
@@ -99,11 +105,11 @@ export function Shop() {
             </li>
           );
         })}
-        <li className="col-span-2 flex flex-col justify-center rounded-2xl border border-dashed border-line p-6 text-slate md:col-span-1 md:rounded-3xl">
-          <h3 className="text-lg font-semibold tracking-tight text-charcoal-deep">Other sizes and brands</h3>
-          <p className="mt-2 text-[15px] leading-relaxed">More tanks and other building materials are coming. Ask on WhatsApp and we will quote what you need.</p>
-        </li>
       </ul>
+      </section>
+        );
+      })}
+      <p className="mt-8 rounded-2xl border border-dashed border-line p-5 text-[15px] leading-relaxed text-slate"><span className="font-semibold text-charcoal-deep">More categories are coming.</span> Need another size, brand or building material? Ask on WhatsApp and we will quote it.</p>
 
       <section className="mt-12 rounded-3xl bg-mist p-6 md:p-8" aria-labelledby="addons">
         <h2 id="addons" className="text-xl font-semibold tracking-tight">Need a tank installed? We quote these for your site</h2>
