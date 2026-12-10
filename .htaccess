@@ -8,6 +8,8 @@ Options -Indexes
 # engines count every visit and link for a single address
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Hidden files and folders (.git, .key, .passhash and the like) are never served
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
   RewriteCond %{HTTP_HOST} ^www\.(.+?)(:\d+)?$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 </IfModule>
