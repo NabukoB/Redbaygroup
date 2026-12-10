@@ -19,18 +19,22 @@ if (isset($_COOKIE['rb_stats']) && $key !== '') {
   $ok = ctype_digit($exp) && (int)$exp > time() && hash_equals($sign($exp), $_COOKIE['rb_stats']);
 }
 if (!$ok) {
-  // Lock out guessing: 5 wrong tries in 15 minutes blocks sign-in for 15 minutes
+  // Lock out guessing. 5 wrong tries in 15 minutes from one connection blocks that connection only, so a
+  // stranger cannot lock the owner out. 30 wrong tries in 15 minutes from anywhere blocks everyone, as a backstop.
+  // The connection is kept only as a scrambled code (not the IP address), and only for 15 minutes.
+  $who = substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), $key), 0, 16);
   $failFile = $dir . '/.fails';
-  $fails = array_filter((array)json_decode((string)@file_get_contents($failFile), true), fn($t) => $t > time() - 900);
+  $fails = array_values(array_filter((array)json_decode((string)@file_get_contents($failFile), true), fn($f) => is_array($f) && ($f[0] ?? 0) > time() - 900));
+  $mine = count(array_filter($fails, fn($f) => ($f[1] ?? '') === $who));
   $msg = '';
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (count($fails) >= 5) { $msg = 'Too many wrong tries. Wait 15 minutes.'; }
+    if ($mine >= 5 || count($fails) >= 30) { $msg = 'Too many wrong tries. Wait 15 minutes.'; }
     elseif (password_verify((string)($_POST['pw'] ?? ''), $PASS_HASH)) {
       $exp = time() + 7 * 86400;
       setcookie('rb_stats', $sign($exp), ['expires' => $exp, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
       header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'));
       exit;
-    } else { $fails[] = time(); @file_put_contents($failFile, json_encode(array_values($fails)), LOCK_EX); sleep(2); $msg = 'Wrong password.'; }
+    } else { $fails[] = [time(), $who]; @file_put_contents($failFile, json_encode(array_values($fails)), LOCK_EX); sleep(2); $msg = 'Wrong password.'; }
   }
   http_response_code(401);
   echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sign in</title><style>body{font-family:system-ui,sans-serif;max-width:340px;margin:20vh auto;padding:0 16px}input,button{font:inherit;padding:12px;width:100%;box-sizing:border-box;margin-top:10px}button{background:#1d1f21;color:#fff;border:0;border-radius:8px}</style></head><body><h1 style="font-size:22px">Redbay counts</h1><form method="post"><input type="password" name="pw" placeholder="Password" autofocus autocomplete="current-password"><button>Sign in</button></form><p style="color:#b00">' . htmlspecialchars($msg) . '</p></body></html>';
