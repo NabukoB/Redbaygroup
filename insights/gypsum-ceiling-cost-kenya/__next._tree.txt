@@ -4,4 +4,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"gypsum-ceiling-cost-kenya","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"1_9mC-FYsD9GoXFHb5BDO","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"glbWF3p6lVcLNG7wrgpEj","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
