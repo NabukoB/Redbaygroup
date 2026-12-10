@@ -2,4 +2,4 @@
 :HC["/",""]
 :HL["/projects/nanyuki-baraka-home/finished-front-800.webp","image",{"imageSrcSet":"/projects/nanyuki-baraka-home/finished-front-800.webp 800w, /projects/nanyuki-baraka-home/finished-front-1600.webp 1600w","imageSizes":"(min-width: 1400px) 1400px, 100vw","fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"zNO_yIy8YRr6vPS2Idiex","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"k-jAWk64L4HzyNStyXFPy","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
