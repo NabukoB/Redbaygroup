@@ -1,5 +1,6 @@
 import Link from "@/components/link";
 import { ArrowUpRight } from "lucide-react";
+import { DeveloperForm } from "@/components/developer-form";
 import { CtaPanel, Footer, Nav, PageHero, SectionHead, whatsappLink, wrap } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
@@ -89,7 +90,7 @@ export default function DevelopersPage() {
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
-  const msg = whatsappLink("Hello Redbay Group, I am a developer planning a project and would like a BoQ and a quote. The project is: ");
+  const msg = whatsappLink("[Developers page] Hello Redbay Group, I am a developer planning a project and would like a BoQ and a quote. The project is: ");
   return (
     <>
       <Nav />
@@ -112,6 +113,9 @@ export default function DevelopersPage() {
               <a href={msg} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center justify-center rounded-full bg-white/10 px-8 text-base font-semibold text-white transition-colors hover:bg-white/20">
                 Message us on WhatsApp
               </a>
+              <Link href="#project" className="inline-flex h-14 items-center justify-center rounded-full bg-white/10 px-8 text-base font-semibold text-white transition-colors hover:bg-white/20">
+                Send project details
+              </Link>
             </div>
           </div>
         </PageHero>
@@ -162,6 +166,15 @@ export default function DevelopersPage() {
                   </li>
                 ))}
               </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="project" className="scroll-mt-20 border-t border-line py-20 md:py-28">
+          <div className={wrap}>
+            <SectionHead label="Your project" title="Tell us about your development" text="Two minutes. We reply with next steps and what we need to price it." />
+            <div className="mx-auto mt-12 max-w-4xl">
+              <DeveloperForm />
             </div>
           </div>
         </section>
@@ -245,7 +258,7 @@ export default function DevelopersPage() {
         <CtaPanel
           title="Tell us about your development."
           text="Send your drawings, or just the number of units and the plot location. We reply with next steps and a price."
-          message="Hello Redbay Group, I am a developer planning a project and would like a BoQ and a quote. The project is: "
+          message="[Developers page] Hello Redbay Group, I am a developer planning a project and would like a BoQ and a quote. The project is: "
         />
       </main>
       <Footer />

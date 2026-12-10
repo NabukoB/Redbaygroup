@@ -170,7 +170,7 @@ export function Nav() {
             transition={{ duration: 0.25 }}
             className="overflow-hidden border-t border-line bg-white lg:hidden"
           >
-            <div className={`${wrap} py-4`}>
+            <div className={`${wrap} max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain py-3 pb-24`}>
               <p className="px-1 pb-2 pt-1 text-sm text-slate">Our divisions</p>
               <ul className="grid grid-cols-2 gap-2">
                 {companies.map((c) => (
@@ -184,7 +184,7 @@ export function Nav() {
               <ul className="mt-3 divide-y divide-line">
                 {links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} onClick={() => setMenuOpen(false)} className="block px-1 py-3.5 text-lg font-medium">
+                    <Link href={l.href} onClick={() => setMenuOpen(false)} className="block px-1 py-3 text-lg font-medium">
                       {l.label}
                     </Link>
                   </li>

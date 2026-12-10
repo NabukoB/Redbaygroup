@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { DeveloperForm } from "@/components/developer-form";
 import { CtaPanel, Footer, Nav, PageHero, SectionHead, wrap } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectCard } from "@/components/project-card";
@@ -25,6 +26,13 @@ export async function generateMetadata({ params }: PageProps<"/developers/[type]
 
 const li = "flex gap-3 text-lg leading-relaxed text-charcoal";
 const dot = <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-red" aria-hidden="true" />;
+
+const formTypes: Record<string, string> = {
+  "rental-blocks": "Rental block or apartments",
+  "hostels-and-student-housing": "Hostel or student housing",
+  "schools-and-institutions": "School or institution",
+  "gated-plots-and-site-works": "Gated plots or site works",
+};
 
 export default async function DeveloperTypePage({ params }: PageProps<"/developers/[type]">) {
   const { type } = await params;
@@ -126,7 +134,16 @@ export default async function DeveloperTypePage({ params }: PageProps<"/develope
           </div>
         </section>
 
-        <CtaPanel title={`Planning ${t.name.toLowerCase()}?`} text="Send your drawings, or the key numbers and the plot location. We reply with next steps and a price." message={t.message} />
+        <section id="project" className="scroll-mt-20 pb-20 md:pb-28">
+          <div className={wrap}>
+            <SectionHead label="Your project" title={`Tell us about your ${t.name.toLowerCase()}`} text="Two minutes. We reply with next steps and what we need to price it." />
+            <div className="mx-auto mt-12 max-w-4xl">
+              <DeveloperForm defaultType={formTypes[t.slug] ?? ""} source={`Developers: ${t.name}`} />
+            </div>
+          </div>
+        </section>
+
+        <CtaPanel title={`Planning ${t.name.toLowerCase()}?`} text="Send your drawings, or the key numbers and the plot location. We reply with next steps and a price." message={`[Developers: ${t.name}] ${t.message}`} />
       </main>
       <Footer />
     </>

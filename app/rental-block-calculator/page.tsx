@@ -115,7 +115,7 @@ export default function RentalBlockPage() {
         <CtaPanel
           title="Ready to price your development?"
           text="Send your drawings, or just the number of units and the plot location. We reply with a bill of quantities and one fixed price."
-          message="Hello Redbay Group, I am planning a rental development and would like a BoQ and a quote. My plot is in: "
+          message="[Rental calculator] Hello Redbay Group, I am planning a rental development and would like a BoQ and a quote. My plot is in: "
         />
       </main>
       <Footer />

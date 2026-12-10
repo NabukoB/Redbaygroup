@@ -25,7 +25,7 @@ export function RentalCalculator() {
     return Math.abs(a - b) < 0.05 ? `${f(a)} years` : `${f(a)} to ${f(b)} years`;
   };
   const hasRent = e.annualRent > 0;
-  const message = `Hello Redbay Group, I used your rental block planner: ${e.units} units of about ${e.unitArea} m² (${tiers.find((t) => t.id === tier)!.label.toLowerCase()} finish), about ${e.builtArea} m² built, guide cost ${range(e.totalLow, e.totalHigh)}.${hasRent ? ` Rent I expect: KSh ${Number(rent).toLocaleString("en-KE")} per unit per month at ${occupancy}% occupancy.` : ""} I would like a BoQ and a proper quote. My plot is in: ${place}`;
+  const message = `[Rental calculator] Hello Redbay Group, I used your rental block planner: ${e.units} units of about ${e.unitArea} m² (${tiers.find((t) => t.id === tier)!.label.toLowerCase()} finish), about ${e.builtArea} m² built, guide cost ${range(e.totalLow, e.totalHigh)}.${hasRent ? ` Rent I expect: KSh ${Number(rent).toLocaleString("en-KE")} per unit per month at ${occupancy}% occupancy.` : ""} I would like a BoQ and a proper quote. My plot is in: ${place}`;
 
   return (
     <div className="rounded-3xl bg-charcoal-deep p-6 text-white md:p-10">
