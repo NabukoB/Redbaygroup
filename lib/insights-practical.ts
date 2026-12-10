@@ -959,10 +959,10 @@ export const practicalInsights: Insight[] = [
     slug: "water-tank-size-for-a-home-kenya",
     title: "Water tank size for a home in Kenya: how to choose",
     description:
-      "How to pick a water tank size for a home in Kenya, what a full tank weighs, why the base matters, and the current Redbay prices for 10,000 litre tanks.",
+      "How to pick a water tank size for a home in Kenya, what a full tank weighs, why the base matters, and Redbay prices for 5,000 and 10,000 litre tanks.",
     date: "2026-12-05",
     quick:
-      "Work out your daily use, then decide how many days of water to store. A full 10,000 litre tank holds about 10 tonnes of water, so plan the base first. Redbay prices, December 2026: Kentank KSh 85,000 and Top Tank KSh 82,000, both 10,000 litres, with free delivery to site.",
+      "Work out your daily use, then decide how many days of water to store. A full 10,000 litre tank holds about 10 tonnes of water, so plan the base first. Redbay prices, December 2026: 5,000 litre tanks from KSh 38,000 and 10,000 litre tanks from KSh 82,000, with free delivery to site.",
     sections: [
       {
         heading: "Start with how much water you use",
@@ -987,11 +987,14 @@ export const practicalInsights: Insight[] = [
       {
         heading: "Compare the price per litre",
         body: [
-          "Redbay prices for 10,000 litre tanks in December 2026, with no VAT added:",
+          "Redbay prices in December 2026, with no VAT added:",
+          "Two 5,000 litre tanks cost less than one 10,000 litre tank, KSh 76,000 to 80,000 against KSh 82,000 to 85,000. But two tanks need space and a base for each, and pipework to join them, so count those costs before you choose.",
         ],
         list: [
-          "Kentank 10,000 litres: KSh 85,000, about KSh 8.50 per litre",
-          "Top Tank 10,000 litres: KSh 82,000, about KSh 8.20 per litre",
+          "Kentank 5,000 litres: KSh 40,000, KSh 8.00 per litre",
+          "Top Tank 5,000 litres: KSh 38,000, KSh 7.60 per litre",
+          "Kentank 10,000 litres: KSh 85,000, KSh 8.50 per litre",
+          "Top Tank 10,000 litres: KSh 82,000, KSh 8.20 per litre",
         ],
       },
       {
