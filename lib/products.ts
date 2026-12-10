@@ -62,6 +62,7 @@ export const products: Product[] = [
   { slug: "kentank-10000-litre", category: "Water storage tanks", brand: "Kentank", name: "Kentank 10,000 litre water tank", litres: 10000, price: 85000 },
   { slug: "top-tank-10000-litre", category: "Water storage tanks", brand: "Top Tank", name: "Top Tank 10,000 litre water tank", litres: 10000, price: 82000 },
   // Chain link and chicken mesh, per 16 m roll. Supplier cost in KSh (price list effective January 2024, confirmed current December 2026)
+  ...fence("chain-link-12g-80", "Chain link 12.5 gauge, 80 mm mesh", "2.5 mm wire, 80 × 80 mm mesh. Galvanised, barbed ends. Our usual farm and plot fence", [7500, 9375, 11250, 13125, 15000]),
   ...fence("chain-link-12g-50", "Chain link 12.5 gauge, 50 mm mesh", "2.5 mm wire, 50 × 50 mm mesh. Galvanised, barbed ends", [13200, 16400, 19700, 23000, 26300]),
   ...fence("chain-link-12g-65", "Chain link 12.5 gauge, 65 mm mesh", "2.5 mm wire, 65 × 65 mm mesh. Galvanised, barbed ends", [11100, 13900, 16700, 19500, 22200]),
   ...fence("chain-link-11g-50", "Chain link 11 gauge, 50 mm mesh", "Heavier 3 mm wire, 50 × 50 mm mesh. Galvanised, barbed ends", [20700, 25900, 31000, 36100, 41300]),

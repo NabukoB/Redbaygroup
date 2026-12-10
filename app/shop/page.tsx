@@ -14,6 +14,8 @@ const big = prices(10000);
 const pair = { size: "5,000", big: "10,000", lowTwo: 2 * Math.min(...small), highTwo: 2 * Math.max(...small), lowOne: Math.min(...big), highOne: Math.max(...big) };
 
 const path = "/shop/";
+// Guide rate to put up chain link, per metre, excluding the mesh: treated poles, concrete, tension and barbed wire, labour, transport (Rumuruti quote, Nov 2026, ×1.25)
+const FENCE_FIX = 1090;
 
 export const metadata = pageMeta({
   title: "Redbay Essentials: Water Tanks and Building Materials",
@@ -100,7 +102,7 @@ export default function ShopPage() {
               <div>
                 <h3 className="text-lg font-semibold tracking-tight">Which chain link?</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate">
-                  Each roll is 16 metres long, so divide your boundary length by 16 and round up. 12.5 gauge suits most home fences. 11 gauge is thicker wire for schools, farms and sites that take knocks. The 50 mm mesh is tighter and harder to climb than 65 mm. Posts, straining wire and labour are quoted separately. For a solid boundary, see our <Link href="/perimeter-wall-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">perimeter wall calculator</Link>.
+                  Each roll is 16 metres long, so divide your boundary length by 16 and round up. 12.5 gauge suits most home fences. 11 gauge is thicker wire for schools, farms and sites that take knocks. The 50 mm mesh is tighter and harder to climb than 65 mm. Want it put up? Our team sets treated poles every 3 metres in concrete footings, runs tension wire, fixes the mesh and adds barbed wire, from about {ksh(FENCE_FIX)} a metre on top of the mesh (firm soil, gate extra). Tick it below and we quote your site. For a solid boundary, see our <Link href="/perimeter-wall-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">perimeter wall calculator</Link>.
                 </p>
               </div>
               <div>
