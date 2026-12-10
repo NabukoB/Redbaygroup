@@ -6,15 +6,16 @@ import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
 import { bankQuestions, loanChecklist } from "@/lib/loan-checklist";
 import { pageMeta } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { ProjectCard } from "@/components/project-card";
+import { projects, site } from "@/lib/site";
 
 const path = "/building-with-a-construction-loan/";
 const pdf = "/downloads/construction-loan-checklist.pdf";
 
 export const metadata = pageMeta({
-  title: "Building With a Construction Loan in Kenya",
+  title: "Building With a Construction Loan or Mortgage in Kenya",
   description:
-    "What banks in Kenya ask for before they fund a build, how stage payments work, and how Redbay prepares your BoQ, contract and site for the bank.",
+    "Building with a construction loan or mortgage in Kenya: what banks ask for, how stage payments work, and how Redbay gets your project bank-ready.",
   path,
 });
 
@@ -71,6 +72,7 @@ const faqs = [
 ];
 
 export default function ConstructionLoanPage() {
+  const nanyuki = projects.find((p) => p.slug === "nanyuki-baraka-home");
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -79,7 +81,7 @@ export default function ConstructionLoanPage() {
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Building with a construction loan",
+    name: "Building with a construction loan or mortgage",
     serviceType: "Bank-ready construction: BoQ, contract and staged building for loan-funded projects",
     url: `${site.url}${path}`,
     provider: { "@id": `${site.url}/#organization` },
@@ -94,11 +96,11 @@ export default function ConstructionLoanPage() {
         <JsonLd data={serviceLd} />
         <JsonLd data={faqLd} />
         <PageHero
-          crumbs={[{ name: "Building with a construction loan", path }]}
-          label="Construction loans"
-          title="Building With a Construction Loan in Kenya"
+          crumbs={[{ name: "Building with a loan or mortgage", path }]}
+          label="Loans and mortgages"
+          title="Building With a Construction Loan or Mortgage in Kenya"
           sub="We make your project bank-ready."
-          intro="Banks lend for building in stages, and only against the right papers: approved drawings, a priced bill of quantities, a fixed-price contract and a registered, insured contractor. We prepare our part so the bank can approve and release money without delays."
+          intro="Banks and SACCOs lend for building in stages, and only against the right papers: approved drawings, a priced bill of quantities, a fixed-price contract and a registered, insured contractor. We prepare our part so the bank can approve and release money without delays."
         >
           <div className="rounded-3xl bg-charcoal-deep p-8 text-white md:p-10">
             <h2 className="text-xl font-semibold">What we prepare for your bank</h2>
@@ -197,6 +199,18 @@ export default function ConstructionLoanPage() {
           </div>
         </section>
 
+        <section className="border-t border-line py-24 md:py-28">
+          <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2`}>
+            <div>
+              <SectionHead label="We have done it" title="A mortgage-financed home we built" text="Our family maisonette in Baraka Estate, Nanyuki was financed with a mortgage. We built it from walling to the final coat of paint." center={false} />
+              <Link href="/projects/nanyuki-baraka-home/" className="mt-8 inline-flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline">
+                See the Nanyuki project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            {nanyuki && <ProjectCard p={nanyuki} />}
+          </div>
+        </section>
+
         <section id="project" className="scroll-mt-20 border-t border-line py-24 md:py-28">
           <div className={wrap}>
             <SectionHead label="Your build" title="Tell us about your loan and your house" text="Two minutes. We reply with what your bank will need from us and what is still missing." />
@@ -241,12 +255,12 @@ export default function ConstructionLoanPage() {
 
         <div className="pb-12 pt-12">
           <div className={wrap}>
-            <ShareButtons path={path} title="Building with a construction loan in Kenya: the bank-ready checklist" />
+            <ShareButtons path={path} title="Building with a construction loan or mortgage in Kenya: the bank-ready checklist" />
           </div>
         </div>
 
         <CtaPanel
-          title="Got a loan offer, or applying for one?"
+          title="Got a loan or mortgage offer, or applying for one?"
           text="Send your drawings and tell us your bank. We prepare the BoQ in 72 hours and tell you what else the bank will need."
           message="[Construction loan] Hello Redbay Group, I am building with a construction loan. My bank is: "
           button="Talk to us on WhatsApp"

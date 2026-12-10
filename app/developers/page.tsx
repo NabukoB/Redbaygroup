@@ -72,8 +72,8 @@ const guides = [
 
 const faqs = [
   {
-    q: "Can you build a project funded by a bank loan?",
-    a: "Yes. Banks release construction loans in stages against a priced BoQ, a fixed-price contract and an insured, NCA-registered contractor. Our phased BoQ matches those stages. See our page on building with a construction loan.",
+    q: "Can you build a project funded by a bank loan or mortgage?",
+    a: "Yes. Banks release construction loans in stages against a priced BoQ, a fixed-price contract and an insured, NCA-registered contractor. Our phased BoQ matches those stages. See our page on building with a loan or mortgage.",
   },
   {
     q: "Do you work with small developers?",

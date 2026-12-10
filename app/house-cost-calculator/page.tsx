@@ -121,7 +121,7 @@ export default function HouseCalculatorPage() {
                 href="/building-with-a-construction-loan/"
                 className="mt-4 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
               >
-                Building with a bank loan? What the bank needs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Building with a loan or mortgage? What the bank needs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/book-a-site-visit/"

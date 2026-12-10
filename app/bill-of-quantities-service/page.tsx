@@ -211,7 +211,7 @@ export default function BoqServicePage() {
                 Using a BoQ to plan funding <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link href="/building-with-a-construction-loan/" className="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
-                Building with a construction loan <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Building with a loan or mortgage <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link href="/insights/labour-cost-to-build-a-house-kenya/" className="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
                 Labour cost of building a house <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

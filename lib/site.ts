@@ -211,7 +211,7 @@ export const projects: Project[] = [
     note: "Full build",
     slug: "nanyuki-baraka-home",
     summary:
-      "A family maisonette in Baraka Estate, Nanyuki, built from walling to the final coat of paint, with tiled floors and a cabro driveway.",
+      "A mortgage-financed family maisonette in Baraka Estate, Nanyuki, built from walling to the final coat of paint, with tiled floors and a cabro driveway.",
     scope: [
       "Machine-cut stone walling with a reinforced concrete frame",
       "Ground-floor and roof slabs, columned balconies and parapet detailing",
