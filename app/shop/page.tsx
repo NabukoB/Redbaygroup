@@ -88,7 +88,7 @@ export default function ShopPage() {
               <div>
                 <h3 className="text-lg font-semibold tracking-tight">How many roofing sheets?</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate">
-                  Sheets are sold per metre and cut to your length. Our <Link href="/roofing-sheets-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">roofing sheets calculator</Link> works out the number of sheets and the total metres from your roof size. Order a little extra for cutting.
+                  Sheets are sold per metre and cut to your length. Our <Link href="/roofing-sheets-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">roofing sheets calculator</Link> works out the number of sheets and the total metres from your roof size. Order a little extra for cutting. Want it fixed too? <Link href="/services/roofing/#roof-quote" className="font-medium text-charcoal-deep underline underline-offset-4">Send your roof plan</Link> for a materials and labour quote.
                 </p>
               </div>
               <div>

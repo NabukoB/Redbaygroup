@@ -86,7 +86,7 @@ describe("links point to real pages", () => {
   const internal = (href: string) => href.startsWith("/");
 
   it.each(insights.map((i) => [i.slug, i] as const))("guide %s", (_s, g) => {
-    for (const r of g.related ?? []) if (internal(r.href)) expect(pages.has(r.href.split("?")[0]!), r.href).toBe(true);
+    for (const r of g.related ?? []) if (internal(r.href)) expect(pages.has(r.href.split(/[?#]/)[0]!), r.href).toBe(true);
   });
 
   it.each(locations.map((l) => [l.slug, l] as const))("area %s lists real projects and guides", (_s, l) => {

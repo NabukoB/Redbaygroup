@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/link";
 import { useState } from "react";
 import { site } from "@/lib/site";
 import { profiles, sheetEstimate, type ProfileId } from "@/lib/roofing-calc";
@@ -63,6 +64,7 @@ export function RoofingCalculator() {
         Buy the sheets, delivered free
       </a>
       <p className="mt-4 text-sm leading-relaxed text-white/50">
+        Want the whole roof priced, materials and labour? <Link href="/services/roofing/#roof-quote" className="font-medium text-white underline underline-offset-4">Send your roof plan</Link>.{" "}
         A guide, not a quote. Hips, valleys, dormers and sheets that run beyond the roof edge change the count. We confirm the exact order after seeing the roof or the drawings.
       </p>
     </div>

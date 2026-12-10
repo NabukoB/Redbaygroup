@@ -37,7 +37,7 @@ describe("knowledge hub", () => {
     for (const [slug, list] of Object.entries(guideHelp)) {
       expect(insights.some((i) => i.slug === slug), slug).toBe(true);
       expect(list.length, slug).toBeGreaterThanOrEqual(2);
-      for (const h of list) expect(known.has(h.href.split("?")[0]!), `${slug}: ${h.href}`).toBe(true);
+      for (const h of list) expect(known.has(h.href.split(/[?#]/)[0]!), `${slug}: ${h.href}`).toBe(true);
     }
   });
   it("links to the site setup service from the wall pages", () => {

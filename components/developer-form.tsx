@@ -42,6 +42,19 @@ const variants = {
     prefix: "Loan",
     thanks: "Thank you. We have your details.",
   },
+  roof: {
+    types: ["New roof", "Re-roofing (replace an old roof)", "Roof repair", "Sheets only, no fixing"],
+    budgets: ["Not sure yet", "Under KSh 300,000", "KSh 300,000–700,000", "KSh 700,000–1.5 million", "Over KSh 1.5 million"],
+    typeLabel: "What do you need? *",
+    unitsLabel: "House or roof size",
+    unitsPlaceholder: "e.g. 3 bedroom bungalow, or about 150 m² of roof",
+    detailsPlaceholder: "Sheet profile and gauge you like, timber or steel trusses, gutters, ceiling…",
+    hello: "I would like a quote for roofing materials and labour. I will send my roof plan in this chat.",
+    prefix: "Roof",
+    thanks: "Thank you. Now send the roof plan or photos on WhatsApp so we can price it.",
+    drawingsLabel: "Do you have a roof plan?",
+    drawingsOpts: ["Yes, a roof plan or house drawings", "Only photos of the house", "No plan yet"],
+  },
 } as const;
 const starts = ["As soon as possible", "Within 3 months", "In 3–6 months", "Later than 6 months", "Just planning"];
 const drawingsOpts = ["Yes, approved drawings", "Yes, but not yet approved", "No drawings yet"];
@@ -51,6 +64,8 @@ const label = "block text-sm font-medium text-charcoal-deep";
 
 export function DeveloperForm({ defaultType = "", source = "Developers page", variant = "developer" }: { defaultType?: string; source?: string; variant?: keyof typeof variants }) {
   const v = variants[variant];
+  const dLabel = "drawingsLabel" in v ? v.drawingsLabel : "Do you have drawings?";
+  const dOpts: readonly string[] = "drawingsOpts" in v ? v.drawingsOpts : drawingsOpts;
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -74,7 +89,7 @@ export function DeveloperForm({ defaultType = "", source = "Developers page", va
         `Project: ${get("type")}`,
         units && `${variant === "developer" ? "Units or size" : "Bedrooms and size"}: ${units}`,
         `Site: ${get("location")}`,
-        get("drawings") && `Drawings: ${get("drawings")}`,
+        get("drawings") && `${variant === "roof" ? "Roof plan" : "Drawings"}: ${get("drawings")}`,
         get("budget") && `Budget: ${get("budget")}`,
         get("start") && `Start: ${get("start")}`,
         get("details") && `Details: ${get("details")}`,
@@ -135,10 +150,10 @@ export function DeveloperForm({ defaultType = "", source = "Developers page", va
           <input id="d-location" name="location" required placeholder="Town or area, e.g. Kitengela" className={field} />
         </div>
         <div>
-          <label htmlFor="d-drawings" className={label}>Do you have drawings?</label>
+          <label htmlFor="d-drawings" className={label}>{dLabel}</label>
           <select id="d-drawings" name="drawings" defaultValue="" className={field}>
             <option value="">Choose one</option>
-            {drawingsOpts.map((t) => <option key={t}>{t}</option>)}
+            {dOpts.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
         <div>
@@ -181,7 +196,7 @@ export function DeveloperForm({ defaultType = "", source = "Developers page", va
         <button type="submit" onClick={() => (mode.current = "whatsapp")} className="inline-flex h-14 w-full items-center justify-center rounded-full bg-red px-8 text-base font-semibold text-white transition-colors hover:bg-red/90 sm:w-auto">Send on WhatsApp</button>
         <button type="submit" disabled={busy} onClick={() => (mode.current = "enquiry")} className="inline-flex h-14 w-full items-center justify-center rounded-full border border-charcoal-deep px-8 text-base font-semibold text-charcoal-deep transition-colors hover:bg-white disabled:opacity-60 sm:w-auto">{busy ? "Sending…" : "Send as an enquiry"}</button>
       </div>
-      <p className="mt-4 text-sm leading-relaxed text-slate">WhatsApp opens with your answers filled in, so you can add drawings. Or send an enquiry here and we reply by phone or email. Enquiries are saved only so we can reply, and never sold.</p>
+      <p className="mt-4 text-sm leading-relaxed text-slate">WhatsApp opens with your answers filled in, so you can {variant === "roof" ? "send the roof plan or photos" : "add drawings"}. Or send an enquiry here and we reply by phone or email. Enquiries are saved only so we can reply, and never sold.</p>
     </form>
   );
 }

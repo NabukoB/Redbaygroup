@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { DeveloperForm } from "@/components/developer-form";
 import { cardItem, cardRow, CtaPanel, Footer, Nav, PageHero, SectionHead, whatsappLink, wrap } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
 import { ProjectCard } from "@/components/project-card";
@@ -176,6 +177,24 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   </li>
                 ))}
               </ul>
+            </div>
+          </section>
+        )}
+
+        {s.slug === "roofing" && (
+          <section id="roof-quote" className="scroll-mt-20 border-t border-line py-24 md:py-28">
+            <div className={wrap}>
+              <SectionHead
+                label="Roof quote"
+                title="Send your roof plan, get a quote"
+                text="Tell us about the roof here, then send the plan or photos on WhatsApp. We price the materials and the labour separately, with sheets at our shop prices, delivered free."
+              />
+              <div className="mx-auto mt-12 max-w-4xl">
+                <DeveloperForm variant="roof" source="Roof quote" />
+              </div>
+              <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] text-slate">
+                Just need the sheets? <Link href="/shop/?c=roofing-sheets" className="font-medium text-charcoal-deep underline underline-offset-4">See roofing sheet prices</Link>, or count them with the <Link href="/roofing-sheets-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">roofing sheets calculator</Link>.
+              </p>
             </div>
           </section>
         )}
