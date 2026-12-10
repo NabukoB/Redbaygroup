@@ -31,6 +31,17 @@ const variants = {
     prefix: "Home",
     thanks: "Thank you. We have your details.",
   },
+  loan: {
+    types: ["Bungalow", "Maisonette", "Rental units", "Extension or an extra floor", "Something else"],
+    budgets: ["Not sure yet", "Under KSh 5 million", "KSh 5–10 million", "KSh 10–20 million", "Over KSh 20 million"],
+    typeLabel: "What are you building? *",
+    unitsLabel: "Bedrooms, units or floor area",
+    unitsPlaceholder: "e.g. 4 bedrooms, about 180 m²",
+    detailsPlaceholder: "Your bank, where the loan is (applying, approved), and anything about the plot…",
+    hello: "I am building with a construction loan and need a contractor.",
+    prefix: "Loan",
+    thanks: "Thank you. We have your details.",
+  },
 } as const;
 const starts = ["As soon as possible", "Within 3 months", "In 3–6 months", "Later than 6 months", "Just planning"];
 const drawingsOpts = ["Yes, approved drawings", "Yes, but not yet approved", "No drawings yet"];
@@ -54,14 +65,14 @@ export function DeveloperForm({ defaultType = "", source = "Developers page", va
       return;
     }
     const units = get("units");
-    const details = [units && `${variant === "home" ? "Bedrooms and size" : "Units or size"}: ${units}`, get("details")].filter(Boolean).join(". ");
+    const details = [units && `${variant === "developer" ? "Units or size" : "Bedrooms and size"}: ${units}`, get("details")].filter(Boolean).join(". ");
     setError("");
 
     if (mode.current === "whatsapp") {
       const lines = [
         `[${source}] Hello Redbay Group, ${v.hello}`,
         `Project: ${get("type")}`,
-        units && `${variant === "home" ? "Bedrooms and size" : "Units or size"}: ${units}`,
+        units && `${variant === "developer" ? "Units or size" : "Bedrooms and size"}: ${units}`,
         `Site: ${get("location")}`,
         get("drawings") && `Drawings: ${get("drawings")}`,
         get("budget") && `Budget: ${get("budget")}`,

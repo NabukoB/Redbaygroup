@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/developers/", 0.9, changed("app/developers/page.tsx")),
     ...developerTypes.map((d) => page(`/developers/${d.slug}/`, 0.8, changed("app/developers/[type]/page.tsx", "lib/developer-types.ts"))),
     page("/rental-block-calculator/", 0.9, changed("app/rental-block-calculator/page.tsx", "lib/rental-block.ts")),
+    page("/building-with-a-construction-loan/", 0.8, changed("app/building-with-a-construction-loan/page.tsx", "lib/loan-checklist.ts")),
     page("/house-cost-calculator/", 0.8, changed("app/house-cost-calculator/page.tsx", "lib/house-cost.ts")),
     page("/get-a-quote/", 0.9, changed("app/get-a-quote/page.tsx", "lib/quote.ts")),
     page("/services/", 0.8, changed("app/services/page.tsx", "lib/services.ts")),

@@ -72,6 +72,10 @@ const guides = [
 
 const faqs = [
   {
+    q: "Can you build a project funded by a bank loan?",
+    a: "Yes. Banks release construction loans in stages against a priced BoQ, a fixed-price contract and an insured, NCA-registered contractor. Our phased BoQ matches those stages. See our page on building with a construction loan.",
+  },
+  {
     q: "Do you work with small developers?",
     a: "Yes. Redbay is an NCA Category 7 contractor, and we build for individuals and small and medium developers as well as schools and institutions. Tell us the project and the plot and we will say plainly whether it suits us.",
   },
