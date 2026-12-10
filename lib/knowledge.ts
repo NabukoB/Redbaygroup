@@ -36,6 +36,10 @@ export const topics: Topic[] = [
       "cabro-paving-cost-kenya",
       "rental-block-cost-and-payback-kenya",
       "using-a-boq-to-plan-funding-kenya",
+      "cost-of-building-a-2-bedroom-house-kenya",
+      "cost-of-building-a-3-bedroom-bungalow-kenya",
+      "cost-of-building-a-4-bedroom-maisonette-kenya",
+      "cost-of-building-a-5-bedroom-house-kenya",
       "hostel-construction-cost-and-planning-kenya",
       "fixed-price-or-cost-plus-building-contract-kenya",
       "what-to-send-a-contractor-to-price-a-development-kenya",
@@ -234,6 +238,8 @@ const hybrid: Help = { label: "Does wind make sense at your site?", text: "A fiv
 const drawings: Help = { label: "Architectural and structural drawings", text: "Drawings for approval and for building, prepared by Redbay.", href: "/services/drawings/" };
 const materialsCalc: Help = { label: "Building materials calculator", text: "Quick quantities of blocks, cement, sand and ballast.", href: "/building-materials-calculator/" };
 const houseCalc: Help = { label: "House cost calculator", text: "A quick published-guide estimate from your floor area.", href: "/house-cost-calculator/" };
+// The calculator opened at a given floor area
+const calcAt = (m2: number): Help => ({ label: "House cost calculator", text: `Opens at ${m2} m². Change the size and finish to match your plan.`, href: `/house-cost-calculator/?area=${m2}` });
 
 // Guides whose best next step differs from their topic's default list.
 export const guideHelp: Record<string, Help[]> = {
@@ -265,6 +271,10 @@ export const guideHelp: Record<string, Help[]> = {
   "how-to-check-a-building-contractor": [checklist, boq, audits],
   "building-your-house-in-phases": [pm, boq],
   "cost-of-building-a-house-per-square-metre-kenya": [houseCalc, boq, pm],
+  "cost-of-building-a-2-bedroom-house-kenya": [calcAt(80), quote, boq],
+  "cost-of-building-a-3-bedroom-bungalow-kenya": [calcAt(120), quote, { label: "Home designs", text: "Concept designs with room-by-room layouts.", href: "/designs/" }],
+  "cost-of-building-a-4-bedroom-maisonette-kenya": [calcAt(180), quote, drawings],
+  "cost-of-building-a-5-bedroom-house-kenya": [calcAt(250), quote, boq],
   "types-of-iron-sheets-kenya": [{ label: "Roofing sheets calculator", text: "How many sheets your roof needs, from its width and length.", href: "/roofing-sheets-calculator/" }, { label: "Roofing service", text: "Redbay supplies and fixes roofs in sheets, tiles and flat roofs.", href: "/services/roofing/" }],
   "solar-wind-hybrid-systems": [hybrid, { label: "Redbay Energy", text: "Solar and wind systems for homes and schools.", href: "/companies/energy/" }],
   "small-wind-turbines-kenya": [hybrid, { label: "Redbay Energy", text: "Solar and wind systems for homes and schools.", href: "/companies/energy/" }],

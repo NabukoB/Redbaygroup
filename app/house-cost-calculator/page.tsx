@@ -4,6 +4,7 @@ import { CtaPanel, Footer, Nav, PageHero, SectionHead, wrap } from "@/components
 import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
 import { HouseCalculator } from "@/components/house-calculator";
+import { DeveloperForm } from "@/components/developer-form";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -70,6 +71,15 @@ export default function HouseCalculatorPage() {
         >
           <HouseCalculator />
         </PageHero>
+
+        <section id="project" className="scroll-mt-20 border-t border-line py-24 md:py-28">
+          <div className={wrap}>
+            <SectionHead label="Next step" title="Ready for a real price?" text="Tell us about your house in two minutes. We reply with what we need to give you a firm price." />
+            <div className="mx-auto mt-12 max-w-4xl">
+              <DeveloperForm variant="home" source="House calculator" />
+            </div>
+          </div>
+        </section>
 
         <section className="border-t border-line py-24 md:py-28">
           <div className={`${wrap} grid gap-12 lg:grid-cols-2`}>

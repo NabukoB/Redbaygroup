@@ -735,6 +735,8 @@ export const moreInsights: Insight[] = [
       { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
       { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" },
       { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" },
+      { label: "Cost of building a 3 bedroom bungalow", href: "/insights/cost-of-building-a-3-bedroom-bungalow-kenya/" },
+      { label: "Cost of building a 4 bedroom maisonette", href: "/insights/cost-of-building-a-4-bedroom-maisonette-kenya/" },
     ],
   },
   {

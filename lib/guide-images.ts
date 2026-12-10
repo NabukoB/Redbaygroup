@@ -14,6 +14,10 @@ export const guideImages: Record<string, GuideImage> = {
   // Building costs and BoQs
   "cost-of-building-a-house-per-square-metre-kenya": p("nanyuki-baraka-home", "finished-front", "Finished two-storey maisonette in Baraka Estate, Nanyuki, with balconies and a boundary wall"),
   "how-to-read-a-bill-of-quantities": panel("file", "Bill of quantities"),
+  "cost-of-building-a-2-bedroom-house-kenya": p("tala-bungalow-shell", "finished-roof", "Bungalow in Tala, Kangundo with a grey stone-coated tile hipped roof and steel windows"),
+  "cost-of-building-a-3-bedroom-bungalow-kenya": p("kakamega-bungalow", "finished-front", "Finished family bungalow in Kakamega with a dark tiled hipped roof and steel windows"),
+  "cost-of-building-a-4-bedroom-maisonette-kenya": p("lukenya-four-bedroom", "finished-stone-cladding", "Four-bedroom house in Lukenya with yellow and charcoal stone cladding"),
+  "cost-of-building-a-5-bedroom-house-kenya": p("diani-maisonette", "front-pergolas", "Coastal maisonette in Diani with coral stone cladding and a glass balcony"),
   "does-your-quotation-include-everything": panel("clipboard", "Quotation checklist"),
   "perimeter-wall-cost-kenya": p("karen-perimeter-wall", "finished-panels", "Finished stone perimeter wall panels in Karen"),
   "blocks-for-perimeter-wall-50-by-100-plot": p("kikuyu-perimeter-wall", "wall-corner", "Corner of a perimeter wall going up in Kikuyu"),

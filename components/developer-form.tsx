@@ -7,15 +7,39 @@ import { site } from "@/lib/site";
 // Project form for developers. Two ways to send: open WhatsApp with the answers written out,
 // or post them to inquiry.php, which emails the office and keeps a private copy.
 // The page the form was sent from is recorded, so the office knows where the lead came from.
-const types = ["Rental block or apartments", "Hostel or student housing", "School or institution", "Gated plots or site works", "Commercial building", "Something else"];
-const budgets = ["Not sure yet", "Under KSh 10 million", "KSh 10–25 million", "KSh 25–50 million", "Over KSh 50 million"];
+// Two versions of the same form: for developers, and for people building their own home
+const variants = {
+  developer: {
+    types: ["Rental block or apartments", "Hostel or student housing", "School or institution", "Gated plots or site works", "Commercial building", "Something else"],
+    budgets: ["Not sure yet", "Under KSh 10 million", "KSh 10–25 million", "KSh 25–50 million", "Over KSh 50 million"],
+    typeLabel: "What are you developing? *",
+    unitsLabel: "Number of units, rooms or floor area",
+    unitsPlaceholder: "e.g. 12 units of 45 m²",
+    detailsPlaceholder: "Services you want on site, finishes, funding stage, deadlines…",
+    hello: "I am a developer and would like a BoQ and a quote.",
+    prefix: "Developer",
+    thanks: "Thank you. We have your project.",
+  },
+  home: {
+    types: ["Bungalow", "Maisonette", "Extension or an extra floor", "Finishing a house already started", "Something else"],
+    budgets: ["Not sure yet", "Under KSh 3 million", "KSh 3–6 million", "KSh 6–10 million", "KSh 10–20 million", "Over KSh 20 million"],
+    typeLabel: "What are you building? *",
+    unitsLabel: "Bedrooms and floor area",
+    unitsPlaceholder: "e.g. 3 bedrooms, about 120 m²",
+    detailsPlaceholder: "Finishes you like, a design you saw on our site, anything about the plot…",
+    hello: "I am planning a house and would like a BoQ and a quote.",
+    prefix: "Home",
+    thanks: "Thank you. We have your details.",
+  },
+} as const;
 const starts = ["As soon as possible", "Within 3 months", "In 3–6 months", "Later than 6 months", "Just planning"];
 const drawingsOpts = ["Yes, approved drawings", "Yes, but not yet approved", "No drawings yet"];
 
 const field = "mt-2 h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] text-charcoal-deep outline-none focus-visible:ring-2 focus-visible:ring-red";
 const label = "block text-sm font-medium text-charcoal-deep";
 
-export function DeveloperForm({ defaultType = "", source = "Developers page" }: { defaultType?: string; source?: string }) {
+export function DeveloperForm({ defaultType = "", source = "Developers page", variant = "developer" }: { defaultType?: string; source?: string; variant?: keyof typeof variants }) {
+  const v = variants[variant];
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -30,14 +54,14 @@ export function DeveloperForm({ defaultType = "", source = "Developers page" }: 
       return;
     }
     const units = get("units");
-    const details = [units && `Units or size: ${units}`, get("details")].filter(Boolean).join(". ");
+    const details = [units && `${variant === "home" ? "Bedrooms and size" : "Units or size"}: ${units}`, get("details")].filter(Boolean).join(". ");
     setError("");
 
     if (mode.current === "whatsapp") {
       const lines = [
-        `[${source}] Hello Redbay Group, I am a developer and would like a BoQ and a quote.`,
+        `[${source}] Hello Redbay Group, ${v.hello}`,
         `Project: ${get("type")}`,
-        units && `Units or size: ${units}`,
+        units && `${variant === "home" ? "Bedrooms and size" : "Units or size"}: ${units}`,
         `Site: ${get("location")}`,
         get("drawings") && `Drawings: ${get("drawings")}`,
         get("budget") && `Budget: ${get("budget")}`,
@@ -59,7 +83,7 @@ export function DeveloperForm({ defaultType = "", source = "Developers page" }: 
     setBusy(true);
     try {
       f.set("details", details);
-      f.set("type", `Developer: ${get("type")}`);
+      f.set("type", `${v.prefix}: ${get("type")}`);
       f.set("page", location.pathname);
       const r = await fetch("/inquiry.php", { method: "POST", body: f });
       const j = (await r.json()) as { ok?: boolean };
@@ -75,7 +99,7 @@ export function DeveloperForm({ defaultType = "", source = "Developers page" }: 
   if (sent) {
     return (
       <div role="status" className="rounded-3xl bg-mist p-8 md:p-10">
-        <h3 className="heading text-[28px]">Thank you. We have your project.</h3>
+        <h3 className="heading text-[28px]">{v.thanks}</h3>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate">We will reply on the phone number or email you gave us, usually within a working day.</p>
       </div>
     );
@@ -85,15 +109,15 @@ export function DeveloperForm({ defaultType = "", source = "Developers page" }: 
     <form onSubmit={onSubmit} className="rounded-3xl bg-mist p-6 md:p-10" noValidate>
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label htmlFor="d-type" className={label}>What are you developing? *</label>
+          <label htmlFor="d-type" className={label}>{v.typeLabel}</label>
           <select id="d-type" name="type" required defaultValue={defaultType} className={field}>
             <option value="" disabled>Choose one</option>
-            {types.map((t) => <option key={t}>{t}</option>)}
+            {v.types.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="d-units" className={label}>Number of units, rooms or floor area</label>
-          <input id="d-units" name="units" placeholder="e.g. 12 units of 45 m²" className={field} />
+          <label htmlFor="d-units" className={label}>{v.unitsLabel}</label>
+          <input id="d-units" name="units" placeholder={v.unitsPlaceholder} className={field} />
         </div>
         <div>
           <label htmlFor="d-location" className={label}>Where is the plot? *</label>
@@ -110,7 +134,7 @@ export function DeveloperForm({ defaultType = "", source = "Developers page" }: 
           <label htmlFor="d-budget" className={label}>Rough budget</label>
           <select id="d-budget" name="budget" defaultValue="" className={field}>
             <option value="">Choose one</option>
-            {budgets.map((t) => <option key={t}>{t}</option>)}
+            {v.budgets.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
         <div>
@@ -138,7 +162,7 @@ export function DeveloperForm({ defaultType = "", source = "Developers page" }: 
         </div>
         <div className="md:col-span-2">
           <label htmlFor="d-details" className={label}>Anything else we should know?</label>
-          <textarea id="d-details" name="details" rows={3} placeholder="Services you want on site, finishes, funding stage, deadlines…" className="mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-charcoal-deep outline-none focus-visible:ring-2 focus-visible:ring-red" />
+          <textarea id="d-details" name="details" rows={3} placeholder={v.detailsPlaceholder} className="mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-charcoal-deep outline-none focus-visible:ring-2 focus-visible:ring-red" />
         </div>
       </div>
       {error && <p role="alert" className="mt-5 text-[15px] font-medium text-red">{error}</p>}

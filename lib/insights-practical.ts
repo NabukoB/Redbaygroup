@@ -483,6 +483,8 @@ export const practicalInsights: Insight[] = [
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
       { label: "Rental block cost and payback in Kenya", href: "/insights/rental-block-cost-and-payback-kenya/" },
+      { label: "Cost of building a 3 bedroom bungalow", href: "/insights/cost-of-building-a-3-bedroom-bungalow-kenya/" },
+      { label: "Cost of building a 4 bedroom maisonette", href: "/insights/cost-of-building-a-4-bedroom-maisonette-kenya/" },
     ],
   },
   {

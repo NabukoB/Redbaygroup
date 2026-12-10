@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { MAX_AREA, houseEstimate, iqsk, sizes, tiers, type TierId } from "@/lib/house-cost";
 import { ksh } from "@/lib/wall";
@@ -8,12 +8,17 @@ import { ksh } from "@/lib/wall";
 export function HouseCalculator() {
   const [area, setArea] = useState("120");
   const [tier, setTier] = useState<TierId>("standard");
+  // A guide can link here with ?area=120 to open the calculator at that size
+  useEffect(() => {
+    const a = Number(new URLSearchParams(location.search).get("area"));
+    if (a > 0 && a <= MAX_AREA) setArea(String(Math.round(a))); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
   const e = houseEstimate(area, tier);
   const name = tiers.find((t) => t.id === tier)!.label.toLowerCase();
   const range = (a: number, b: number) => (a === b ? ksh(a) : `${ksh(a)} to ${ksh(b)}`);
   const million = (n: number) => `${(Math.round(n / 10_000) / 100).toLocaleString("en-KE", { maximumFractionDigits: 2 })}`;
   const headline = e.totalLow === e.totalHigh ? `KSh ${million(e.totalLow)} million` : `KSh ${million(e.totalLow)} to ${million(e.totalHigh)} million`;
-  const message = `Hello Redbay Group, I used your house cost guide: about ${e.area} m² (${name}), guide ${range(e.totalLow, e.totalHigh)}. I would like a BoQ and a real quote for my house. My site is in: `;
+  const message = `[House calculator] Hello Redbay Group, I used your house cost guide: about ${e.area} m² (${name}), guide ${range(e.totalLow, e.totalHigh)}. I would like a BoQ and a real quote for my house. My site is in: `;
 
   return (
     <div className="rounded-3xl bg-charcoal-deep p-6 text-white md:p-10">
@@ -52,6 +57,9 @@ export function HouseCalculator() {
 
       <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-14 w-full items-center justify-center rounded-full bg-red px-8 text-base font-semibold text-white transition-colors hover:bg-red/90 sm:w-auto">
         Get a real quote on WhatsApp
+      </a>
+      <a href="#project" className="mt-3 inline-flex h-14 w-full items-center justify-center rounded-full bg-white/10 px-8 text-base font-semibold text-white transition-colors hover:bg-white/20 sm:ml-3 sm:mt-8 sm:w-auto">
+        Or send your details
       </a>
       <p className="mt-4 text-sm leading-relaxed text-white/50">
         Your real cost depends on your drawings, finishes, soil, site access and the year. A bill of quantities from your drawings gives the firm figure.
