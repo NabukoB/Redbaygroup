@@ -83,7 +83,7 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
             <div className={wrap}>
               <SectionHead
                 label="Shop"
-                title="Water tanks and roofing sheets"
+                title="Water tanks, roofing sheets and fencing"
                 text={`Redbay prices, ${productsUpdated}. No VAT is added. Delivery to your site is free.`}
               />
               <ul className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
@@ -97,8 +97,14 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
                 <li className="rounded-3xl border border-line bg-white p-7 md:col-span-2">
                   <span className="text-sm font-medium text-red">Roofing sheets</span>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight">Tile, box and corrugated profiles, cut to length</h3>
-                  <p className="mt-4 text-3xl font-semibold tracking-tight">From {ksh(Math.min(...products.filter((x) => x.group).map((x) => x.price)))} <span className="text-base font-medium text-slate">per metre</span></p>
+                  <p className="mt-4 text-3xl font-semibold tracking-tight">From {ksh(Math.min(...products.filter((x) => x.unit === "metre").map((x) => x.price)))} <span className="text-base font-medium text-slate">per metre</span></p>
                   <Link href="/shop/?c=roofing-sheets" className="mt-4 inline-flex font-medium text-charcoal-deep underline underline-offset-4">See all roofing sheets</Link>
+                </li>
+                <li className="rounded-3xl border border-line bg-white p-7 md:col-span-2">
+                  <span className="text-sm font-medium text-red">Fencing</span>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight">Galvanised chain link and chicken mesh, 4 to 8 ft high</h3>
+                  <p className="mt-4 text-3xl font-semibold tracking-tight">From {ksh(Math.min(...products.filter((x) => x.unit === "roll").map((x) => x.price)))} <span className="text-base font-medium text-slate">per 16 m roll</span></p>
+                  <Link href="/shop/?c=fencing" className="mt-4 inline-flex font-medium text-charcoal-deep underline underline-offset-4">See all fencing</Link>
                 </li>
               </ul>
               <div className="mt-10 text-center">

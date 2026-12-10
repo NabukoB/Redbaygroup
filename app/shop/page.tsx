@@ -18,7 +18,7 @@ const path = "/shop/";
 export const metadata = pageMeta({
   title: "Redbay Essentials: Water Tanks and Building Materials",
   description:
-    "Shop Redbay Essentials: water tanks and roofing sheets (tile, box and corrugated profiles) at Redbay prices, delivered free to your site in Kenya.",
+    "Shop Redbay Essentials: water tanks, roofing sheets and chain link fencing at Redbay prices, delivered free to your site in Kenya.",
   path,
 });
 
@@ -39,7 +39,7 @@ export default function ShopPage() {
           priceCurrency: "KES",
           availability: "https://schema.org/InStock",
           url: `${site.url}${path}`,
-          ...(p.unit === "metre" ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "KES", unitText: "metre" } } : {}),
+          ...(p.unit === "metre" || p.unit === "roll" ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "KES", unitText: p.unit === "roll" ? "16 m roll" : "metre" } } : {}),
         },
       },
     })),
@@ -98,9 +98,15 @@ export default function ShopPage() {
                 </p>
               </div>
               <div>
+                <h3 className="text-lg font-semibold tracking-tight">Which chain link?</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">
+                  Each roll is 16 metres long, so divide your boundary length by 16 and round up. 12.5 gauge suits most home fences. 11 gauge is thicker wire for schools, farms and sites that take knocks. The 50 mm mesh is tighter and harder to climb than 65 mm. Posts, straining wire and labour are quoted separately. For a solid boundary, see our <Link href="/perimeter-wall-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">perimeter wall calculator</Link>.
+                </p>
+              </div>
+              <div>
                 <h3 className="text-lg font-semibold tracking-tight">Delivery and ordering</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate">
-                  Delivery to your site is free. Add the tanks you want to your order above and send it on WhatsApp with your location. We reply to confirm stock and the delivery day. No VAT is added.
+                  Delivery to your site is free. Add what you want to your order above and send it on WhatsApp with your location. We reply to confirm stock and the delivery day. No VAT is added.
                 </p>
               </div>
             </div>

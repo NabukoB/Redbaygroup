@@ -41,12 +41,12 @@ export function Shop() {
     setQty((q) => ({ ...q, [p.slug]: Math.max(0, Math.min(limit(p), (q[p.slug] ?? 0) + d)) }));
   const setTo = (p: Product, v: number) =>
     setQty((q) => ({ ...q, [p.slug]: Math.max(0, Math.min(limit(p), Math.round(v) || 0)) }));
-  const qtyText = (p: Product, n: number) => (perMetre(p) ? `${n} m` : `${n} x`);
+  const qtyText = (p: Product, n: number) => (perMetre(p) ? `${n} m` : p.unit === "roll" ? `${n} ${n === 1 ? "roll" : "rolls"}` : `${n} x`);
   const toggle = (a: string) => setExtras((x) => (x.includes(a) ? x.filter((i) => i !== a) : [...x, a]));
 
   const message = [
     "Hello Redbay Essentials, I would like to order:",
-    ...lines.map((p) => `- ${qtyText(p, qty[p.slug] ?? 0)} ${p.name} (${ksh(p.price)} ${perMetre(p) ? "per metre" : "each"})`),
+    ...lines.map((p) => `- ${qtyText(p, qty[p.slug] ?? 0)} ${p.name} (${ksh(p.price)} ${p.unitLabel ?? (perMetre(p) ? "per metre" : "each")})`),
     `Order total: ${ksh(total)}. Delivery to site is free.`,
     extras.length ? `Please quote me for: ${extras.join(", ")}.` : "",
     `My site is in: ${place.trim()}`,
@@ -128,7 +128,7 @@ export function Shop() {
                 {options.length === 1 && p.option && <p className="mt-3 text-xs font-semibold text-charcoal-deep">{p.option}</p>}
                 <p className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">
                   {ksh(p.price)}
-                  {metres && <span className="text-sm font-medium text-slate"> per metre</span>}
+                  {(metres || p.unitLabel) && <span className="text-sm font-medium text-slate"> {p.unitLabel ?? "per metre"}</span>}
                 </p>
                 <p className="mt-1 text-sm text-slate">{metres ? "Cut to your length. Free delivery" : "Free delivery to site"}</p>
                 <div className="mt-auto pt-4">

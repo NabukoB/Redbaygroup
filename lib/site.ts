@@ -126,15 +126,16 @@ export const companies: Company[] = [
     name: "Redbay Essentials",
     division: "Essentials",
     line: "Building materials, supplied and delivered.",
-    text: "Quality building materials for homes and projects: water storage tanks and roofing sheets.",
+    text: "Quality building materials for homes and projects: water storage tanks, roofing sheets and chain link fencing.",
     seoTitle: "Water Tanks and Building Materials in Kenya",
     seoDescription:
-      "Redbay Essentials supplies water tanks and roofing sheets in Kenya with free delivery to site. See prices and order on WhatsApp.",
+      "Redbay Essentials supplies water tanks, roofing sheets and chain link in Kenya with free delivery to site. See prices and order on WhatsApp.",
     intro:
-      "We supply the materials your build needs: Kentank and Top Tank water tanks, and pre-painted roofing sheets cut to your length, all delivered free to your site. Base, installation, plumbing and roof fixing are quoted separately.",
+      "We supply the materials your build needs: Kentank and Top Tank water tanks, pre-painted roofing sheets cut to your length, and galvanised chain link, all delivered free to your site. Base, installation, plumbing and roof fixing are quoted separately.",
     services: [
       { name: "Water storage tanks", text: "Kentank and Top Tank tanks, supplied to your site." },
       { name: "Roofing sheets", text: "Tile, box and corrugated profiles in gauge 30 and 28, sold per metre and cut to length." },
+      { name: "Chain link fencing", text: "Galvanised chain link in 12.5 and 11 gauge, and chicken mesh, 4 to 8 ft high, sold in 16 m rolls." },
       { name: "Free delivery to site", text: "We deliver tanks and sheets to your plot at no extra charge." },
       { name: "Base, tank and tap installation", text: "We build the base, set the tank and fit the taps. Quoted for your site." },
       { name: "Plumbing", text: "Pipework from the tank to where you need water. Quoted for your site." },

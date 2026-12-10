@@ -9,6 +9,7 @@ import { products, productsUpdated } from "@/lib/products";
 import { ksh } from "@/lib/wall";
 
 // Roofing sheet prices, from the product list so they never drift
+const fencePrices = products.filter((p) => p.unit === "roll").map((p) => `${p.name}: ${ksh(p.price)}`).join("; ");
 const sheetPrices = products.filter((p) => p.unit === "metre").map((p) => `${p.name}: ${ksh(p.price)} a metre`).join("; ");
 import { companies, faqs, hasPage, projects, site } from "@/lib/site";
 
@@ -38,6 +39,7 @@ export function GET() {
     `- [Perimeter wall cost calculator](${u("/perimeter-wall-calculator/")}): instant estimate from the boundary length.`,
     `- [Construction Knowledge Hub](${u("/insights/")}): guides by topic, from building costs to roofing, materials and finishes.`,
     `- [Redbay Essentials shop: roofing sheets](${u("/shop/?c=roofing-sheets")}): pre-painted roofing sheets sold by the metre, cut to length, free delivery. ${sheetPrices} (Redbay prices, ${productsUpdated}, no VAT added).`,
+    `- [Redbay Essentials shop: fencing](${u("/shop/?c=fencing")}): galvanised chain link and chicken mesh, priced per 16 m roll, free delivery. ${fencePrices} (Redbay prices, ${productsUpdated}, no VAT added). Posts and labour quoted separately.`,
     `- [Redbay Essentials shop: water tanks](${u("/shop/")}): Kentank and Top Tank water tanks in 5,000 litres (KSh 40,000 and KSh 38,000) and 10,000 litres (KSh 85,000 and KSh 82,000) (Redbay prices, December 2026, no VAT added), free delivery to site; base, tank and tap installation and plumbing quoted separately. Orders by WhatsApp.`,
     `- [Capability statement](${u("/capability-statement/")}): registration, insurance, process and selected work for institutions, with a one-page PDF.`,
     `- [Building materials calculator](${u("/building-materials-calculator/")}): how many blocks, bags of cement, sand and ballast a job needs.`,
