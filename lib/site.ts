@@ -126,15 +126,16 @@ export const companies: Company[] = [
     name: "Redbay Essentials",
     division: "Essentials",
     line: "Building materials, supplied and delivered.",
-    text: "Quality building materials for homes and projects, starting with water storage tanks.",
+    text: "Quality building materials for homes and projects: water storage tanks and roofing sheets.",
     seoTitle: "Water Tanks and Building Materials in Kenya",
     seoDescription:
-      "Redbay Essentials supplies Kentank and Top Tank water storage tanks in Kenya with free delivery to site. See prices and order on WhatsApp.",
+      "Redbay Essentials supplies water tanks and roofing sheets in Kenya with free delivery to site. See prices and order on WhatsApp.",
     intro:
-      "We supply the materials your build needs, and we start with water storage tanks: Kentank and Top Tank, delivered free to your site. Base, installation and plumbing are quoted separately.",
+      "We supply the materials your build needs: Kentank and Top Tank water tanks, and pre-painted roofing sheets cut to your length, all delivered free to your site. Base, installation, plumbing and roof fixing are quoted separately.",
     services: [
       { name: "Water storage tanks", text: "Kentank and Top Tank tanks, supplied to your site." },
-      { name: "Free delivery to site", text: "We deliver the tank to your plot at no extra charge." },
+      { name: "Roofing sheets", text: "Tile, box and corrugated profiles in gauge 30 and 28, sold per metre and cut to length." },
+      { name: "Free delivery to site", text: "We deliver tanks and sheets to your plot at no extra charge." },
       { name: "Base, tank and tap installation", text: "We build the base, set the tank and fit the taps. Quoted for your site." },
       { name: "Plumbing", text: "Pipework from the tank to where you need water. Quoted for your site." },
     ],

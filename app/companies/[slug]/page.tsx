@@ -83,17 +83,23 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
             <div className={wrap}>
               <SectionHead
                 label="Shop"
-                title="Kentank and Top Tank"
+                title="Water tanks and roofing sheets"
                 text={`Redbay prices, ${productsUpdated}. No VAT is added. Delivery to your site is free.`}
               />
               <ul className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2">
-                {products.map((pr) => (
+                {products.filter((pr) => !pr.group).map((pr) => (
                   <li key={pr.slug} className="rounded-3xl border border-line bg-white p-7">
                     <span className="text-sm font-medium text-red">{pr.brand}</span>
                     <h3 className="mt-2 text-xl font-semibold tracking-tight">{productTitle(pr)}</h3>
                     <p className="mt-4 text-3xl font-semibold tracking-tight">{ksh(pr.price)}</p>
                   </li>
                 ))}
+                <li className="rounded-3xl border border-line bg-white p-7 md:col-span-2">
+                  <span className="text-sm font-medium text-red">Roofing sheets</span>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight">Tile, box and corrugated profiles, cut to length</h3>
+                  <p className="mt-4 text-3xl font-semibold tracking-tight">From {ksh(Math.min(...products.filter((x) => x.group).map((x) => x.price)))} <span className="text-base font-medium text-slate">per metre</span></p>
+                  <Link href="/shop/?c=roofing-sheets" className="mt-4 inline-flex font-medium text-charcoal-deep underline underline-offset-4">See all roofing sheets</Link>
+                </li>
               </ul>
               <div className="mt-10 text-center">
                 <Button asChild>

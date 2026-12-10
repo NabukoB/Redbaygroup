@@ -18,7 +18,7 @@ const path = "/shop/";
 export const metadata = pageMeta({
   title: "Redbay Essentials: Water Tanks and Building Materials",
   description:
-    "Shop Redbay Essentials: Kentank and Top Tank water tanks in 5,000 and 10,000 litres at Redbay prices, with free delivery to your site in Kenya.",
+    "Shop Redbay Essentials: water tanks and roofing sheets (tile, box and corrugated profiles) at Redbay prices, delivered free to your site in Kenya.",
   path,
 });
 
@@ -33,7 +33,14 @@ export default function ShopPage() {
         "@type": "Product",
         name: p.name,
         brand: { "@type": "Brand", name: p.brand },
-        offers: { "@type": "Offer", price: p.price, priceCurrency: "KES", availability: "https://schema.org/InStock", url: `${site.url}${path}` },
+        offers: {
+          "@type": "Offer",
+          price: p.price,
+          priceCurrency: "KES",
+          availability: "https://schema.org/InStock",
+          url: `${site.url}${path}`,
+          ...(p.unit === "metre" ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "KES", unitText: "metre" } } : {}),
+        },
       },
     })),
   };
@@ -76,6 +83,18 @@ export default function ShopPage() {
                 <h3 className="text-lg font-semibold tracking-tight">Build a proper base</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate">
                   Water weighs a kilogram a litre, so a full 10,000 litre tank weighs about 10 tonnes. Set it on a level concrete or block base wider than the tank. A tank on uneven ground can crack or tip. We can build the base for you.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">How many roofing sheets?</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">
+                  Sheets are sold per metre and cut to your length. Our <Link href="/roofing-sheets-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">roofing sheets calculator</Link> works out the number of sheets and the total metres from your roof size. Order a little extra for cutting.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">Gauge 30 or gauge 28?</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">
+                  The lower the number, the thicker the sheet. Gauge 28 is stronger and lasts longer, and gauge 30 costs less. Our <Link href="/insights/types-of-iron-sheets-kenya/" className="font-medium text-charcoal-deep underline underline-offset-4">iron sheets guide</Link> explains gauges and profiles.
                 </p>
               </div>
               <div>

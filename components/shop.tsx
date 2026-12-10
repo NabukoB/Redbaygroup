@@ -1,15 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TankPicture } from "@/components/division-art";
-import { productTitle, products, productsUpdated } from "@/lib/products";
+import { type Product, productTitle, products, productsUpdated } from "@/lib/products";
 import { site } from "@/lib/site";
 import { ksh } from "@/lib/wall";
 
 const categories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
-const addOns = ["Base for the tank", "Tank and tap installation", "Plumbing"];
+const addOns = ["Base for the tank", "Tank and tap installation", "Plumbing", "Roof fixing by our team", "Ridge caps and flashings"];
+const slugify = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const perMetre = (p: Product) => p.unit === "metre";
+const MAX_METRES = 5000;
 
 export function Shop() {
   const [qty, setQty] = useState<Record<string, number>>({});
@@ -17,21 +20,33 @@ export function Shop() {
   const [place, setPlace] = useState("");
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState<"default" | "low" | "high">("default");
+  const [pick, setPick] = useState<Record<string, string>>({}); // chosen option (gauge) per card
+  // A link such as /shop/?c=roofing-sheets opens on that category
+  useEffect(() => {
+    const c = new URLSearchParams(location.search).get("c");
+    const match = categories.find((x) => slugify(x) === c);
+    if (match) setCategory(match); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
 
   const shown = products
     .filter((p) => category === "All" || p.category === category)
     .sort((a, b) => (sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : 0));
   const lines = products.filter((p) => (qty[p.slug] ?? 0) > 0);
-  const count = lines.reduce((n, p) => n + (qty[p.slug] ?? 0), 0);
+  // Tanks count one by one; a length of sheet counts as one item
+  const count = lines.reduce((n, p) => n + (perMetre(p) ? 1 : (qty[p.slug] ?? 0)), 0);
   const total = lines.reduce((n, p) => n + (qty[p.slug] ?? 0) * p.price, 0);
 
-  const change = (slug: string, d: number) =>
-    setQty((q) => ({ ...q, [slug]: Math.max(0, Math.min(20, (q[slug] ?? 0) + d)) }));
+  const limit = (p: Product) => (perMetre(p) ? MAX_METRES : 20);
+  const change = (p: Product, d: number) =>
+    setQty((q) => ({ ...q, [p.slug]: Math.max(0, Math.min(limit(p), (q[p.slug] ?? 0) + d)) }));
+  const setTo = (p: Product, v: number) =>
+    setQty((q) => ({ ...q, [p.slug]: Math.max(0, Math.min(limit(p), Math.round(v) || 0)) }));
+  const qtyText = (p: Product, n: number) => (perMetre(p) ? `${n} m` : `${n} x`);
   const toggle = (a: string) => setExtras((x) => (x.includes(a) ? x.filter((i) => i !== a) : [...x, a]));
 
   const message = [
     "Hello Redbay Essentials, I would like to order:",
-    ...lines.map((p) => `- ${qty[p.slug]} x ${p.name} (${ksh(p.price)} each)`),
+    ...lines.map((p) => `- ${qtyText(p, qty[p.slug] ?? 0)} ${p.name} (${ksh(p.price)} ${perMetre(p) ? "per metre" : "each"})`),
     `Order total: ${ksh(total)}. Delivery to site is free.`,
     extras.length ? `Please quote me for: ${extras.join(", ")}.` : "",
     `My site is in: ${place.trim()}`,
@@ -71,31 +86,77 @@ export function Shop() {
         const items = shown.filter((p) => p.category === c);
         if (items.length === 0) return null;
         return (
-      <section key={c} className="mt-8" aria-labelledby={`cat-${c}`}>
+      <section key={c} id={slugify(c)} className="mt-8 scroll-mt-24" aria-labelledby={`cat-${c}`}>
         <h2 id={`cat-${c}`} className="text-2xl font-semibold tracking-tight">{c}</h2>
       <ul className="mt-4 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
-        {items.map((p) => {
+        {items
+          .filter((p, k, all) => !p.group || all.findIndex((x) => x.group === p.group) === k)
+          .map((first) => {
+          const options = first.group ? items.filter((x) => x.group === first.group) : [first];
+          const p = options.find((x) => x.slug === pick[first.group ?? ""]) ?? options[0]!;
           const n = qty[p.slug] ?? 0;
+          const metres = perMetre(p);
           return (
-            <li key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white md:rounded-3xl">
-              <div className="bg-mist p-3 md:p-5">
-                <TankPicture label={`${p.brand} ${p.litres.toLocaleString("en-KE")} litre water tank`} />
-              </div>
+            <li key={first.group ?? first.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white md:rounded-3xl">
+              {p.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.image} alt={`${productTitle(p)}, ${p.detail ?? ""}`} loading="lazy" className="aspect-square w-full bg-mist object-cover" />
+              ) : (
+                <div className="bg-mist p-3 md:p-5">
+                  <TankPicture label={`${p.brand} ${p.litres.toLocaleString("en-KE")} litre water tank`} />
+                </div>
+              )}
               <div className="flex flex-1 flex-col p-4 md:p-6">
                 <span className="text-sm font-medium text-red">{p.brand}</span>
                 <h3 className="mt-1 text-base font-semibold tracking-tight md:text-lg">{productTitle(p)}</h3>
-                <p className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">{ksh(p.price)}</p>
-                <p className="mt-1 text-sm text-slate">Free delivery to site</p>
+                {p.detail && <p className="mt-1 text-sm text-slate">{p.detail}</p>}
+                {options.length > 1 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={`Choose for ${productTitle(p)}`}>
+                    {options.map((o) => (
+                      <button
+                        key={o.slug}
+                        type="button"
+                        onClick={() => setPick((x) => ({ ...x, [first.group ?? ""]: o.slug }))}
+                        aria-pressed={o.slug === p.slug}
+                        className={`rounded-full px-3 py-1.5 text-xs font-semibold ${o.slug === p.slug ? "bg-charcoal-deep text-white" : "bg-mist text-charcoal-deep"}`}
+                      >
+                        {o.option}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {options.length === 1 && p.option && <p className="mt-3 text-xs font-semibold text-charcoal-deep">{p.option}</p>}
+                <p className="mt-2 text-xl font-semibold tracking-tight md:text-2xl">
+                  {ksh(p.price)}
+                  {metres && <span className="text-sm font-medium text-slate"> per metre</span>}
+                </p>
+                <p className="mt-1 text-sm text-slate">{metres ? "Cut to your length. Free delivery" : "Free delivery to site"}</p>
                 <div className="mt-auto pt-4">
                   {n === 0 ? (
-                    <Button onClick={() => change(p.slug, 1)} className="w-full">Add to order</Button>
+                    <Button onClick={() => (metres ? setTo(p, 10) : change(p, 1))} className="w-full">Add to order</Button>
                   ) : (
                     <div className="flex items-center justify-between rounded-full border border-line p-1">
-                      <button type="button" onClick={() => change(p.slug, -1)} aria-label={`Remove one ${p.name}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-mist">
+                      <button type="button" onClick={() => change(p, -1)} aria-label={`Remove one ${metres ? "metre of " : ""}${p.name}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-mist">
                         <Minus className="h-4 w-4" aria-hidden="true" />
                       </button>
-                      <span className="font-semibold" aria-live="polite">{n}</span>
-                      <button type="button" onClick={() => change(p.slug, 1)} aria-label={`Add one more ${p.name}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-mist">
+                      {metres ? (
+                        <label className="flex items-center gap-1 font-semibold">
+                          <input
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            max={MAX_METRES}
+                            value={n}
+                            onChange={(e) => setTo(p, Number(e.target.value))}
+                            aria-label={`Metres of ${p.name}`}
+                            className="w-16 rounded-lg border border-line px-1 py-1 text-center"
+                          />
+                          m
+                        </label>
+                      ) : (
+                        <span className="font-semibold" aria-live="polite">{n}</span>
+                      )}
+                      <button type="button" onClick={() => change(p, 1)} aria-label={`Add one more ${metres ? "metre of " : ""}${p.name}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-mist">
                         <Plus className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
@@ -112,7 +173,7 @@ export function Shop() {
       <p className="mt-8 rounded-2xl border border-dashed border-line p-5 text-[15px] leading-relaxed text-slate"><span className="font-semibold text-charcoal-deep">More categories are coming.</span> Need another size, brand or building material? Ask on WhatsApp and we will quote it.</p>
 
       <section className="mt-12 rounded-3xl bg-mist p-6 md:p-8" aria-labelledby="addons">
-        <h2 id="addons" className="text-xl font-semibold tracking-tight">Need a tank installed? We quote these for your site</h2>
+        <h2 id="addons" className="text-xl font-semibold tracking-tight">Need it installed? We quote these for your site</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {addOns.map((a) => (
             <li key={a}>
@@ -136,7 +197,7 @@ export function Shop() {
             <ul className="mt-4 space-y-2">
               {lines.map((p) => (
                 <li key={p.slug} className="flex justify-between gap-4 text-[15px]">
-                  <span>{qty[p.slug]} x {p.name}</span>
+                  <span>{qtyText(p, qty[p.slug] ?? 0)} {p.name}</span>
                   <span className="whitespace-nowrap">{ksh((qty[p.slug] ?? 0) * p.price)}</span>
                 </li>
               ))}

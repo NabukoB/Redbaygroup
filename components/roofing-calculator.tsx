@@ -13,7 +13,8 @@ export function RoofingCalculator() {
   const [sides, setSides] = useState<1 | 2>(2);
   const e = sheetEstimate(width, run, profile, sides);
   const label = profiles.find((p) => p.id === profile)!.label.toLowerCase();
-  const message = `Hello Redbay Group, I used your roofing sheets calculator: about ${e.sheets} ${label} sheets, each ${e.run} m long, for a roof of ${e.area} m². I would like a quote for the roofing. My site is in: `;
+  const metres = Math.ceil(e.sheets * e.run);
+  const message = `[Roofing calculator] Hello Redbay Group, I used your roofing sheets calculator: about ${e.sheets} ${label} sheets, each ${e.run} m long (about ${metres} m of sheet), for a roof of ${e.area} m². I would like a quote for the sheets or the roofing. My site is in: `;
 
   return (
     <div className="rounded-3xl bg-charcoal-deep p-6 text-white md:p-10">
@@ -51,12 +52,15 @@ export function RoofingCalculator() {
         <p className="text-sm text-white/60">Sheets needed</p>
         <p className="mt-1 text-[clamp(2.4rem,7vw,3.6rem)] font-semibold leading-none tracking-tight">{e.sheets} sheets</p>
         <p className="mt-3 text-[15px] leading-relaxed text-white/65">
-          {e.perSide} sheets across each slope ({e.width} m ÷ {Math.round(e.cover * 1000)} mm cover, rounded up), each {e.run} m long. Add {e.spare} spare for cutting and damage. Roof area about {e.area} m². Ridge caps and flashings are bought separately.
+          {e.perSide} sheets across each slope ({e.width} m ÷ {Math.round(e.cover * 1000)} mm cover, rounded up), each {e.run} m long. Add {e.spare} spare for cutting and damage. Roof area about {e.area} m². That is about {metres} metres of sheet. Ridge caps and flashings are bought separately.
         </p>
       </div>
 
       <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-14 w-full items-center justify-center rounded-full bg-red px-8 text-base font-semibold text-white transition-colors hover:bg-red/90 sm:w-auto">
         Get a roofing quote on WhatsApp
+      </a>
+      <a href="/shop/?c=roofing-sheets" className="mt-3 inline-flex h-14 w-full items-center justify-center rounded-full bg-white/10 px-8 text-base font-semibold text-white transition-colors hover:bg-white/20 sm:ml-3 sm:mt-8 sm:w-auto">
+        Buy the sheets, delivered free
       </a>
       <p className="mt-4 text-sm leading-relaxed text-white/50">
         A guide, not a quote. Hips, valleys, dormers and sheets that run beyond the roof edge change the count. We confirm the exact order after seeing the roof or the drawings.
