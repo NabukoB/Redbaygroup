@@ -29,7 +29,7 @@ export const designs: Design[] = [
     name: "Sloping-Roof Three-Bedroom Maisonette",
     style: "Two-storey family home, master suite upstairs",
     summary:
-      "A contemporary 187 m² family home with an open-plan ground floor, a master suite with its own study upstairs, and a roof terrace under a timber pergola.",
+      "A modern 187 m² family home with an open-plan ground floor, a master suite with its own study and lounge upstairs, and a roof terrace under a pergola.",
     source: "inspiration",
     size: "About 187 m² built over two floors, with ceilings of around 3.15 m (3.3 m floor to floor), plus a 16 m² covered porch and a 26 m² roof terrace",
     features: [
@@ -38,7 +38,7 @@ export const designs: Design[] = [
       "Kitchen island opening onto the dining area, plus a separate back kitchen and pantry for jiko, chapati and frying",
       "Two bedrooms sharing a bathroom in their own wing, which closes off with a door for privacy",
       "Visitors' toilet by the entrance",
-      "Master suite upstairs with a walk-in closet, en-suite, private study and a high window that follows the roofline",
+      "Master suite upstairs with a walk-in closet, en-suite, private study and lounge, and a high window that follows the roofline",
       "Roof terrace under a timber pergola, for evenings outside",
       "Dark roof and trims, black-framed windows; suits a family of four or five, or a couple who work from home",
     ],
@@ -62,7 +62,7 @@ export const designs: Design[] = [
         heading: "First floor",
         rooms: [
           "Master bedroom under the sloping ceiling, with a high window that follows the roofline",
-          "Private study",
+          "Private study and lounge area",
           "Walk-in closet",
           "En-suite bathroom",
           "Landing opening onto the roof terrace",

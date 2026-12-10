@@ -111,8 +111,7 @@ export const houseInsights: Insight[] = [
       "What a 3 bedroom bungalow costs to build in Kenya at Redbay's guide rates, for basic, standard and luxury finishes, with a design to start from.",
     what: "a 3 bedroom bungalow",
     area: 120,
-    sizeNote:
-      "We use 120 m² as a common size for a 3 bedroom bungalow: three bedrooms, one of them ensuite, a living and dining room, a kitchen and a second bathroom. A tight plan can be closer to 100 m².",
+    sizeNote: `We use 120 m² as a common size for a 3 bedroom bungalow: three bedrooms, one of them ensuite, a living and dining room, a kitchen and a second bathroom. A tight plan can be closer to 100 m². If you would rather build on two floors, our Sloping-Roof Three-Bedroom Maisonette design is about 187 m², which comes to ${stdSpan(187)} for the building at a standard finish.`,
     typeHeading: "What makes a bungalow cost more or less",
     typeBody: ["A bungalow has everything on one floor, so it needs no stairs and no upper floor slab. But the foundation and the roof cover the whole house, so they are a bigger share of the cost. Watch these:"],
     typeList: [
@@ -130,6 +129,7 @@ export const houseInsights: Insight[] = [
     related: [
       { label: "House cost calculator", href: "/house-cost-calculator/?area=120" },
       { label: "Three-Bedroom Flat-Roof Bungalow design", href: "/designs/three-bedroom-flat-roof-bungalow/" },
+      { label: "Sloping-Roof Three-Bedroom Maisonette design", href: "/designs/sloping-roof-three-bedroom-maisonette/" },
       { label: "Maisonette or bungalow?", href: "/insights/maisonette-or-bungalow/" },
       { label: "Building on black cotton soil", href: "/insights/building-on-black-cotton-soil/" },
     ],
