@@ -25,6 +25,58 @@ const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
 
 export const designs: Design[] = [
   {
+    slug: "sloping-roof-three-bedroom-maisonette",
+    name: "Sloping-Roof Three-Bedroom Maisonette",
+    style: "Two-storey family home, master suite upstairs",
+    summary:
+      "A contemporary 187 m² family home with an open-plan ground floor, a master suite with its own study upstairs, and a roof terrace under a timber pergola.",
+    source: "inspiration",
+    size: "About 187 m² built over two floors, with ceilings of around 3.15 m (3.3 m floor to floor), plus a 16 m² covered porch and a 26 m² roof terrace",
+    features: [
+      "Clean white walls, grey split-stone accents and a striking sloping roof mixed with flat roofs",
+      "Bright open-plan living, dining and kitchen with tall windows and a stone TV wall",
+      "Kitchen island opening onto the dining area, plus a separate back kitchen and pantry for jiko, chapati and frying",
+      "Two bedrooms sharing a bathroom in their own wing, which closes off with a door for privacy",
+      "Visitors' toilet by the entrance",
+      "Master suite upstairs with a walk-in closet, en-suite, private study and a high window that follows the roofline",
+      "Roof terrace under a timber pergola, for evenings outside",
+      "Dark roof and trims, black-framed windows; suits a family of four or five, or a couple who work from home",
+    ],
+    floors: [
+      {
+        heading: "Ground floor",
+        rooms: [
+          "Covered porch, about 16 m², with steps up to the entrance",
+          "Foyer with a visitors' WC",
+          "Living room, about 26 m², with a stone TV wall",
+          "Dining area open to the kitchen",
+          "Open kitchen with an island",
+          "Back kitchen with a pantry and its own yard door",
+          "Laundry with a yard door",
+          "Bedrooms 2 and 3, about 16.8 m² each, with built-in wardrobes",
+          "Shared bathroom",
+          "Hall with the stairs; a door closes off the bedroom wing",
+        ],
+      },
+      {
+        heading: "First floor",
+        rooms: [
+          "Master bedroom under the sloping ceiling, with a high window that follows the roofline",
+          "Private study",
+          "Walk-in closet",
+          "En-suite bathroom",
+          "Landing opening onto the roof terrace",
+          "Roof terrace, about 26 m², under a timber pergola",
+        ],
+      },
+    ],
+    photos: shots([
+      "Front of a white two-storey maisonette with a single-slope roof, a clerestory window, grey stone cladding, a covered porch and a timber pergola on the roof terrace",
+      "Aerial view of the maisonette showing the sloping roof, the roof terrace with outdoor furniture under a timber pergola, and cabro paving around the house",
+      "Back of the maisonette with the kitchen window, two yard doors with steps, the tall stair window and the pergola terrace",
+    ]),
+  },
+  {
     slug: "flat-roof-villa-with-pool-lounge",
     name: "Flat-Roof Villa with Pool Lounge",
     style: "Single-storey luxury home",
