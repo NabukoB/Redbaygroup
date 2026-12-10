@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/3-q8tt1gs2gd0.css","style"]
+:HL["/_next/static/chunks/0j8p3msqfgvdl.css","style"]
 :HC["/",""]
 :HL["/projects/diani-maisonette/front-pergolas-800.webp","image",{"imageSrcSet":"/projects/diani-maisonette/front-pergolas-800.webp 800w, /projects/diani-maisonette/front-pergolas-1600.webp 1600w","imageSizes":"(min-width: 768px) 768px, 100vw"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"cost-of-building-a-5-bedroom-house-kenya","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"8HxdZ2Bh88hrZhOKXBdtu","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"o06Le9S3x1TpOw5n_ixwN","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
