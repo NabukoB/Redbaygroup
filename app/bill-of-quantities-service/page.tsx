@@ -20,7 +20,7 @@ const path = "/bill-of-quantities-service/";
 export const metadata = pageMeta({
   title: "Bill of Quantities (BoQ) Service in Kenya",
   description:
-    "An itemised bill of quantities from your drawings, KSh 150 per m² of floor area, with labour and materials split. Know the real cost before you build.",
+    "An itemised BoQ from your drawings: KSh 150 per m² of floor area, ready in 72 hours for a home. Labour and materials split, so you know the real cost.",
   path,
 });
 
@@ -35,9 +35,9 @@ const youGet = [
 
 const steps = [
   { t: "Send your drawings", d: "Architectural drawings, and structural drawings if you have them, with the site location." },
-  { t: "We confirm the fee", d: "We work out the floor area from the drawings and confirm the fee and when it will be ready." },
+  { t: "We confirm the fee", d: "We work out the floor area from the drawings and confirm the fee." },
   { t: "We measure and price", d: "Every item is measured from the drawings and priced at current rates for your area." },
-  { t: "You get the BoQ", d: "A PDF with a summary by phase and the full itemised bill. We go through it with you and answer questions." },
+  { t: "You get the BoQ", d: "Within 72 hours for a home, or 5 days for a commercial building: a PDF with a summary by phase and the full itemised bill. We go through it with you." },
 ];
 
 const send = [
@@ -59,6 +59,10 @@ const faqs = [
   {
     q: "Do I have to hire you to build?",
     a: "No. The BoQ is yours to use however you choose, including to get quotes from other builders. If you do build with us, it becomes the basis of our fixed quotation.",
+  },
+  {
+    q: "How long does a BoQ take?",
+    a: "72 hours for a home and 5 days for a commercial building, counted from when we have complete drawings and the fee is confirmed. Missing or unclear drawings add time, so send everything you have at once.",
   },
   {
     q: "Can I use the BoQ to plan funding or a loan?",
@@ -134,7 +138,7 @@ export default function BoqServicePage() {
                 ))}
               </ul>
               <p className="mt-6 border-t border-white/10 pt-5 text-[15px] leading-relaxed text-white/70">
-                The fee is {ksh(BOQ_RATE)} per m² of floor area, confirmed from your drawings before we start. The BoQ is yours to keep and use, whether or not you build with us.
+                The fee is {ksh(BOQ_RATE)} per m² of floor area, confirmed from your drawings before we start. Ready in 72 hours for a home, 5 days for a commercial building. The BoQ is yours to keep and use, whether or not you build with us.
               </p>
               <a
                 href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`}
@@ -215,7 +219,7 @@ export default function BoqServicePage() {
 
         <CtaPanel
           title="Get your bill of quantities."
-          text={`Send your drawings and the site location on WhatsApp. ${ksh(BOQ_RATE)} per m² of floor area; we confirm the fee and when it will be ready.`}
+          text={`Send your drawings and the site location on WhatsApp. ${ksh(BOQ_RATE)} per m² of floor area, ready in 72 hours for a home or 5 days for a commercial building.`}
           message={message}
           button="Send drawings on WhatsApp"
         />

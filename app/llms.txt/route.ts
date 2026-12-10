@@ -42,7 +42,7 @@ export function GET() {
     `- [For developers](${u("/developers/")}): Redbay prices, builds and manages rental blocks, hostels, schools and gated plots for small and medium developers; BoQ first, one fixed price, staged payments.`,
     `- [Rental block calculator](${u("/rental-block-calculator/")}): guide build cost and rough payback from the number and size of units.`,
     `- [House cost calculator](${u("/house-cost-calculator/")}): published Nairobi cost per square metre for a house.`,
-    `- [Bill of quantities service](${u("/bill-of-quantities-service/")}): itemised BoQ prepared from your drawings, with labour and materials split; KSh 150 per m² of floor area.`,
+    `- [Bill of quantities service](${u("/bill-of-quantities-service/")}): itemised BoQ prepared from your drawings, with labour and materials split; KSh 150 per m² of floor area, ready in 72 hours for homes and 5 days for commercial buildings.`,
     `- [Site supervision](${u("/site-supervision/")}): stage inspections, materials and payment checks, and photo reports for people building with their own fundi or contractor.`,
     `- [Building inspection](${u("/building-inspection/")}): written defects report for a house or build, with priorities and rough repair costs. Not a structural certificate.`,
     `- [Book a site visit](${u("/book-a-site-visit/")}): request a visit for a quote, supervision or inspection, by WhatsApp or enquiry form.`,
