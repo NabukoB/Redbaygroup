@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/2kolyy42p2enh.css","style"]
+:HL["/_next/static/chunks/3wqxl1oxvgnmq.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"paying-your-contractor-stage-by-stage-kenya","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"k-jAWk64L4HzyNStyXFPy","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"hf6rKqxpXDXfogRLwtqYe","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
