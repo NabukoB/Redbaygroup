@@ -4,4 +4,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"cost-of-building-a-5-bedroom-house-kenya","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"o_C7IeFUFALRsG1B2vKpk","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"m9Kxt77LHDlNbsZDJNXY7","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
