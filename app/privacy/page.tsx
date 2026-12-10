@@ -27,6 +27,7 @@ const sections = [
     body: [
       "If you contact us through WhatsApp, a call or email, we receive your phone number or email and whatever you write. We use it to reply, to prepare quotations and bills of quantities, and to run your project if you hire us. Tools on this site, such as the calculators, only prefill a WhatsApp message. Nothing is sent until you press send in WhatsApp.",
       "If you use the enquiry button on the quote form, we receive what you typed, including your name, phone number and email if you give them. It is emailed to our office and kept on our hosting so we can reply and prepare your quote. You can ask us to delete it at any time.",
+      "To stop spam, the enquiry form limits how many enquiries one connection can send in an hour. For that it keeps a scrambled code made from your connection, never the IP address itself, and deletes it after an hour.",
       "We do not sell your details.",
     ],
   },
@@ -42,7 +43,7 @@ const sections = [
   },
   {
     heading: "Changes",
-    body: ["We will update this page if what we record changes. Last updated: 27 November 2026."],
+    body: ["We will update this page if what we record changes. Last updated: 10 December 2026."],
   },
 ];
 

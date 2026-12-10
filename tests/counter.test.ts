@@ -35,6 +35,7 @@ let passHash = "";
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "counter-"));
   copyFileSync(join(process.cwd(), "public", "hit.php"), join(dir, "hit.php"));
+  copyFileSync(join(process.cwd(), "public", "inquiry.php"), join(dir, "inquiry.php"));
   // The real password hash stays out of the tests: swap in a hash of a test password
   const testHash = execFileSync("php", ["-r", 'echo password_hash("test-pass", PASSWORD_BCRYPT);']).toString();
   passHash = testHash;
@@ -145,6 +146,25 @@ describe("private stats page", () => {
     for (let i = 0; i < 5; i++) await signIn("wrong");
     expect(await signIn("test-pass")).toBe("");
   }, 30000);
+
+  it("keeps only a scrambled code of the connection, never the IP address", async () => {
+    await signIn("wrong");
+    const raw = readFileSync(join(dir, "_stats", ".fails"), "utf8");
+    expect(raw).not.toContain("127.0.0.1");
+    expect(JSON.parse(raw)[0][1]).toMatch(/^[0-9a-f]{16}$/);
+  });
+
+  it("a stranger's wrong tries do not lock the owner out", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    writeFileSync(join(dir, "_stats", ".fails"), JSON.stringify(Array.from({ length: 10 }, () => [now, "someoneelse00000"])));
+    expect(await signIn("test-pass")).not.toBe("");
+  });
+
+  it("blocks everyone after 30 wrong tries from anywhere", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    writeFileSync(join(dir, "_stats", ".fails"), JSON.stringify(Array.from({ length: 30 }, (_, i) => [now, `someone${String(i).padStart(9, "0")}`])));
+    expect(await signIn("test-pass")).toBe("");
+  });
 });
 
 describe("counter records where visitors are and their device", () => {
@@ -180,5 +200,47 @@ describe("own-visits switch", () => {
     expect(ownVisitsIgnored("?src=fb", "1")).toBe(true);
     expect(ownVisitsIgnored("", null)).toBe(false);
     expect(ownVisitsIgnored("?notrack=maybe", null)).toBe(false);
+  });
+});
+
+describe("enquiry form", () => {
+  const enquire = (extra: Record<string, string> = {}) =>
+    fetch(`${url}/inquiry.php`, { method: "POST", body: new URLSearchParams({ type: "New home", location: "Kitengela", phone: "0712 345 678", page: "/get-a-quote/", ...extra }) });
+
+  it("saves an enquiry without the IP address", async () => {
+    const res = await enquire({ name: "Test" });
+    expect((await res.json()).ok).toBe(true);
+    const saved = read("inquiries.json") as { location: string }[];
+    expect(saved[0]?.location).toBe("Kitengela");
+    expect(JSON.stringify(saved)).not.toContain("127.0.0.1");
+    expect(readFileSync(join(dir, "_stats", ".limits"), "utf8")).not.toContain("127.0.0.1");
+  });
+
+  it("allows 3 an hour from one connection, then refuses", async () => {
+    for (let i = 0; i < 3; i++) expect((await enquire()).status).toBe(200);
+    expect((await enquire()).status).toBe(429);
+    expect((read("inquiries.json") as unknown[]).length).toBe(3);
+  });
+
+  it("other people's enquiries do not use up this connection's limit", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    writeFileSync(join(dir, "_stats", ".limits"), JSON.stringify(Array.from({ length: 20 }, (_, i) => [now, `someone${String(i).padStart(9, "0")}`])));
+    expect((await enquire()).status).toBe(200);
+  });
+
+  it("refuses everyone after 60 in an hour", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    writeFileSync(join(dir, "_stats", ".limits"), JSON.stringify(Array.from({ length: 60 }, (_, i) => [now, `someone${String(i).padStart(9, "0")}`])));
+    expect((await enquire()).status).toBe(429);
+  });
+
+  it("quietly drops bot submissions that fill the hidden field", async () => {
+    expect((await enquire({ website: "spam" })).status).toBe(200);
+    expect(read("inquiries.json")).toBeNull();
+  });
+
+  it("does not count incomplete enquiries against the limit", async () => {
+    for (let i = 0; i < 4; i++) expect((await enquire({ location: "" })).status).toBe(400);
+    expect((await enquire()).status).toBe(200);
   });
 });

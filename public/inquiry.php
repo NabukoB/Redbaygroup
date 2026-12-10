@@ -1,6 +1,8 @@
 <?php
 // Receives the enquiry form. Saves it privately and emails it to the office.
 // Saved in _stats/inquiries.json (blocked from the web). No IP address is stored.
+// Limits: 3 enquiries an hour from one connection, 60 an hour in total. The connection is kept only as a
+// scrambled code (not the IP address), only for an hour, and only to apply that limit.
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -21,6 +23,20 @@ if ($f['email'] !== '' && !filter_var($f['email'], FILTER_VALIDATE_EMAIL)) $f['e
 
 $dir = __DIR__ . '/_stats';
 if (!is_dir($dir)) { @mkdir($dir, 0750, true); }
+$keyFile = $dir . '/.key';
+if (!is_file($keyFile)) { @file_put_contents($keyFile, bin2hex(random_bytes(32)), LOCK_EX); @chmod($keyFile, 0600); }
+$who = substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), trim((string)@file_get_contents($keyFile))), 0, 16);
+$now = time();
+// Check and record the limit first, under its own lock
+$lh = @fopen($dir . '/.limits', 'c+');
+if (!$lh) out(false, 500);
+flock($lh, LOCK_EX);
+$recent = array_values(array_filter((array)json_decode((string)stream_get_contents($lh), true), fn($r) => is_array($r) && ($r[0] ?? 0) > $now - 3600));
+$mine = count(array_filter($recent, fn($r) => ($r[1] ?? '') === $who));
+if ($mine >= 3 || count($recent) >= 60) { flock($lh, LOCK_UN); fclose($lh); out(false, 429); }
+$recent[] = [$now, $who];
+ftruncate($lh, 0); rewind($lh); fwrite($lh, json_encode($recent)); fflush($lh); flock($lh, LOCK_UN); fclose($lh);
+
 $file = $dir . '/inquiries.json';
 $fh = @fopen($file, 'c+');
 if (!$fh) out(false, 500);
@@ -28,10 +44,6 @@ flock($fh, LOCK_EX);
 $raw = stream_get_contents($fh);
 $all = $raw ? json_decode($raw, true) : [];
 if (!is_array($all)) $all = [];
-$now = time();
-// Simple limit: at most 20 enquiries an hour in total, so a bot cannot flood the office.
-$recent = 0; foreach ($all as $r) { if (($r['t'] ?? 0) > $now - 3600) $recent++; }
-if ($recent >= 20) { flock($fh, LOCK_UN); fclose($fh); out(false, 429); }
 $f['t'] = $now;
 $f['when'] = gmdate('Y-m-d H:i', $now + 3 * 3600);
 $all[] = $f;
