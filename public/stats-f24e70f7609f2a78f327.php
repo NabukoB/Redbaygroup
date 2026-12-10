@@ -4,9 +4,9 @@ header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 $dir = __DIR__ . '/_stats';
-// The password hash is kept on the server in _stats/.passhash (blocked from the web), not in the public code.
-// The hash below is only a fallback until that file exists.
-$PASS_HASH = trim((string)@file_get_contents($dir . '/.passhash')) ?: '$2y$12$voPW6sJ6B9m9Ch2z5yW38Opjqrc1jBkRgCe06j/ncxGyZJ1VzApz.';
+// The password hash is kept on the server in _stats/.passhash (blocked from the web), never in the public code.
+// If that file is missing, nobody can sign in.
+$PASS_HASH = trim((string)@file_get_contents($dir . '/.passhash'));
 @mkdir($dir, 0755, true);
 // Secret key for the sign-in cookie. Created once on the server; it is never in the code.
 $keyFile = $dir . '/.key';
