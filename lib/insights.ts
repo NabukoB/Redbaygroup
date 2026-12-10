@@ -438,8 +438,8 @@ const baseInsights: Insight[] = [
   },
   {
     slug: "perimeter-walls-what-to-know",
-    title: "What is a perimeter wall? What to know before building",
-    description: `A perimeter wall is the wall around a plot's boundary. In Kenya it costs ${WALL_RATE_RANGE} per metre. What makes it last.`,
+    title: "Perimeter Wall: Meaning, Height and Cost in Kenya",
+    description: `A perimeter wall is the wall around your plot. The usual height is 2.4 m and it costs ${WALL_RATE_RANGE} a metre in Kenya. What makes one last.`,
     date: "2026-11-02",
     quick: `A perimeter wall (also called a boundary wall, compound wall or perimeter fence wall) is the wall around the edge of a plot. It marks your boundary, adds security and privacy, and is usually built before the house. At Redbay it costs ${WALL_RATE_RANGE} per running metre, depending on the specification.`,
     sections: [

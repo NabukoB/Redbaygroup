@@ -7,9 +7,9 @@ import type { Insight } from "./insights";
 export const moreInsights: Insight[] = [
   {
     slug: "perimeter-wall-cost-kenya",
-    title: `Perimeter wall cost Kenya: ${ksh(WALL_RATE_LOW)} to ${WALL_RATE_HIGH.toLocaleString("en-US")} per m`,
+    title: `Perimeter Wall Cost Kenya 2026: From ${ksh(WALL_RATE_LOW)} a Metre`,
     description:
-      `Perimeter wall cost in Kenya: ${WALL_RATE_RANGE} per running metre for a 2.4 m wall on a 0.8 m deep foundation, and what changes the price.`,
+      `${WALL_RATE_RANGE} a running metre for a 2.4 m wall on a 0.8 m foundation. A 50 × 100 ft plot comes to about KSh 1.1m to 1.3m. What changes the price.`,
     date: "2026-11-04",
     quick:
       "Perimeter walls are priced per running metre, not per square metre. The price depends on wall height, foundation depth, the type of walling, the gate and the ground on your plot.",
@@ -452,9 +452,9 @@ export const moreInsights: Insight[] = [
   },
   {
     slug: "types-of-iron-sheets-kenya",
-    title: "Iron Sheet Types in Kenya: Gauges and Profiles",
+    title: "Iron Sheet Types in Kenya: Gauge 28 vs 30 Explained",
     description:
-      "Iron sheets in Kenya: corrugated, box profile and tile-look sheets, what gauge 28, 30 and 32 means, coatings, and how to check sheets before you buy.",
+      "Corrugated, box profile or tile-look? What gauge 28, 30 and 32 mean, what makes a sheet last, and how to spot thin sheets before you pay.",
     date: "2026-11-25",
     quick:
       "Iron sheets in Kenya come in a few profiles (corrugated, box and tile-look) and different gauges, which describe how thick the metal is. Check the gauge, the coating and the maker's marking before you buy.",

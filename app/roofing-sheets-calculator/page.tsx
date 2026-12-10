@@ -12,9 +12,9 @@ import { site } from "@/lib/site";
 const path = "/roofing-sheets-calculator/";
 
 export const metadata = pageMeta({
-  title: "Roofing Sheets Calculator: How Many Iron Sheets?",
+  title: "Free Roofing Sheets Calculator: How Many Iron Sheets?",
   description:
-    "Work out how many iron sheets your roof needs. Enter the roof width and length, pick corrugated or box profile, and get the sheet count.",
+    "Enter your roof width and length, pick corrugated or box profile, and get the number of sheets and total metres in seconds. Sheets delivered free.",
   path,
   image: "roofing-sheets-calculator",
 });

@@ -12,9 +12,9 @@ import { projects, site } from "@/lib/site";
 const path = "/perimeter-wall-calculator/";
 
 export const metadata = pageMeta({
-  title: "Perimeter Wall Cost Calculator Kenya: Free Estimate",
+  title: "Perimeter Wall Calculator Kenya: Your Price in Seconds",
   description:
-    `Free perimeter wall cost calculator for Kenya. Enter your boundary length and get a price range in seconds, ${WALL_RATE_RANGE} per metre for a 2.4 m wall.`,
+    `Enter your boundary length and get your wall price instantly: ${WALL_RATE_RANGE} a metre for a 2.4 m wall. A 50 × 100 ft plot is about KSh 1.1m to 1.3m.`,
   path,
   image: "perimeter-wall-calculator",
 });

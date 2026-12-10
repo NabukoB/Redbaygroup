@@ -493,9 +493,9 @@ export const practicalInsights: Insight[] = [
   },
   {
     slug: "gypsum-ceiling-cost-kenya",
-    title: "Gypsum ceiling price in Kenya: KSh per square metre",
+    title: "Gypsum Ceiling Price in Kenya 2026: From KSh 900 per m²",
     description:
-      "Gypsum ceiling price in Kenya: plain flat about KSh 900 to 1,500 per m², drop or coffer 1,500 to 2,200, coves 2,200 to 3,500. Supplied and fixed.",
+      "Supplied and fixed: plain flat KSh 900 to 1,500 per m², drop or coffer 1,500 to 2,200, LED coves 2,200 to 3,500. Labour-only rates and a worked example.",
     date: "2026-11-25",
     quick:
       "A gypsum ceiling is priced per square metre, supplied and fixed. In November 2026 a plain flat ceiling is about KSh 900 to 1,500 per m², a simple drop or coffer about KSh 1,500 to 2,200, and bulkheads with LED coves KSh 2,200 to 3,500 and above.",
@@ -759,9 +759,9 @@ export const practicalInsights: Insight[] = [
   },
   {
     slug: "how-many-blocks-and-bags-of-cement-for-a-house",
-    title: "How many blocks and bags of cement for a house?",
+    title: "How Many Blocks and Bags of Cement for a House?",
     description:
-      "How to work out how many blocks, bags of cement, sand and ballast a house needs, with the simple formulas builders use and what to add for waste.",
+      "12.5 blocks per m² of wall and about 34 bags of cement for 5 m³ of concrete. The simple formulas builders use for blocks, cement, sand and ballast.",
     date: "2026-11-26",
     quick:
       "A 400 × 200 mm block covers 0.08 m² of wall, so you need about 12.5 blocks per square metre, plus about 5% for breakage. Concrete is worked out by volume, then split into cement, sand and ballast by the mix.",
