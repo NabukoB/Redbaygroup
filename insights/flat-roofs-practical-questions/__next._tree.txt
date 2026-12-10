@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/3ouoyicsxm7rk.css","style"]
+:HL["/_next/static/chunks/33gect4q4a6re.css","style"]
 :HC["/",""]
 :HL["/projects/kibwezi-maisonette/rear-plastered-800.webp","image",{"imageSrcSet":"/projects/kibwezi-maisonette/rear-plastered-800.webp 800w, /projects/kibwezi-maisonette/rear-plastered-1600.webp 1600w","imageSizes":"(min-width: 768px) 768px, 100vw"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"flat-roofs-practical-questions","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"92aTMFpLS-0FR7m-GNZrQ","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"LYVAAQ2fU8F2Uw2XfhRF5","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
