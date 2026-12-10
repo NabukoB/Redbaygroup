@@ -4,22 +4,40 @@ import { CtaPanel, Footer, Nav, PageHero, SectionHead, wrap } from "@/components
 import { JsonLd } from "@/components/json-ld";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { ksh } from "@/lib/wall";
+
+// BoQ fee per m² of floor area, all floors (set by the director, December 2026)
+const BOQ_RATE = 150;
+const examples = [
+  { what: "2 bedroom house", m2: 80 },
+  { what: "3 bedroom bungalow", m2: 120 },
+  { what: "4 bedroom maisonette", m2: 180 },
+  { what: "12-unit rental block", m2: 620 },
+];
 
 const path = "/bill-of-quantities-service/";
 
 export const metadata = pageMeta({
   title: "Bill of Quantities (BoQ) Service in Kenya",
   description:
-    "Get an itemised bill of quantities for your building drawings from Redbay, an NCA-registered contractor. Know the real cost before you build or compare quotes.",
+    "An itemised bill of quantities from your drawings, KSh 150 per m² of floor area, with labour and materials split. Know the real cost before you build.",
   path,
 });
 
 const youGet = [
-  "Every item measured from your drawings: substructure, walling, roofing, finishes, plumbing, electrical and external works",
-  "Current rates for materials and labour, item by item",
-  "Totals for each stage, so you can plan building in phases",
+  "Every item measured from your drawings: site preparation, foundations, walling, roof, doors and windows, floor slab, external works and finishes",
+  "A rate for every item, with labour and materials shown separately",
+  "Totals for each building phase, with an estimated time in weeks, so you can build in phases as money allows",
+  "A list of the main materials with quantities, in the sizes and units sold in Kenya",
   "A clear list of what is included and what is not",
   "A summary you can use to compare other builders' quotes line by line",
+];
+
+const steps = [
+  { t: "Send your drawings", d: "Architectural drawings, and structural drawings if you have them, with the site location." },
+  { t: "We confirm the fee", d: "We work out the floor area from the drawings and confirm the fee and when it will be ready." },
+  { t: "We measure and price", d: "Every item is measured from the drawings and priced at current rates for your area." },
+  { t: "You get the BoQ", d: "A PDF with a summary by phase and the full itemised bill. We go through it with you and answer questions." },
 ];
 
 const send = [
@@ -36,11 +54,19 @@ const faqs = [
   },
   {
     q: "How much does a BoQ cost?",
-    a: "It depends on the size of the building and how complete the drawings are. Send us the drawings and we will quote the fee before we start.",
+    a: `${ksh(BOQ_RATE)} per m² of floor area, counting all floors. A 120 m² bungalow is ${ksh(120 * BOQ_RATE)} and a 180 m² maisonette ${ksh(180 * BOQ_RATE)}. We confirm the floor area from your drawings before we start.`,
   },
   {
     q: "Do I have to hire you to build?",
     a: "No. The BoQ is yours to use however you choose, including to get quotes from other builders. If you do build with us, it becomes the basis of our fixed quotation.",
+  },
+  {
+    q: "Can I use the BoQ to plan funding or a loan?",
+    a: "Yes. The phase totals show how much each stage needs, so you can line up money stage by stage or share it with a lender. Our guide on using a BoQ to plan funding explains how.",
+  },
+  {
+    q: "What if my drawings change?",
+    a: "Tell us early. We update the BoQ to match the new drawings, so the figures stay true to what will be built.",
   },
   {
     q: "Can you prepare a BoQ without drawings?",
@@ -58,6 +84,11 @@ export default function BoqServicePage() {
     url: `${site.url}${path}`,
     provider: { "@id": `${site.url}/#organization` },
     areaServed: { "@type": "Country", name: "Kenya" },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "KES",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: BOQ_RATE, priceCurrency: "KES", unitText: "m² of floor area" },
+    },
   };
   const faqLd = {
     "@context": "https://schema.org",
@@ -103,7 +134,7 @@ export default function BoqServicePage() {
                 ))}
               </ul>
               <p className="mt-6 border-t border-white/10 pt-5 text-[15px] leading-relaxed text-white/70">
-                We confirm the fee before we start. The BoQ is yours to keep and use, whether or not you build with us.
+                The fee is {ksh(BOQ_RATE)} per m² of floor area, confirmed from your drawings before we start. The BoQ is yours to keep and use, whether or not you build with us.
               </p>
               <a
                 href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`}
@@ -114,6 +145,38 @@ export default function BoqServicePage() {
                 Send drawings on WhatsApp
               </a>
             </div>
+          </div>
+        </section>
+
+        <section className="border-t border-line py-24 md:py-28">
+          <div className={wrap}>
+            <SectionHead label="Price" title={`${ksh(BOQ_RATE)} per m² of floor area`} text="Counting all floors. No VAT is added. A few examples:" />
+            <ul className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {examples.map((e) => (
+                <li key={e.what} className="rounded-2xl border border-line p-6">
+                  <p className="text-sm text-slate">{e.what}, about {e.m2} m²</p>
+                  <p className="mt-2 text-2xl font-semibold tracking-tight">{ksh(e.m2 * BOQ_RATE)}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mx-auto mt-6 max-w-3xl text-center text-[15px] leading-relaxed text-slate">
+              For a building that costs millions, the BoQ is a small share of the budget, and it is the document that stops costs from being missed.
+            </p>
+          </div>
+        </section>
+
+        <section className="border-t border-line py-24 md:py-28">
+          <div className={wrap}>
+            <SectionHead label="How it works" title="From drawings to a priced BoQ" />
+            <ol className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-4">
+              {steps.map((s, i) => (
+                <li key={s.t} className="rounded-2xl bg-mist p-6">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-charcoal-deep text-sm font-semibold text-white">{i + 1}</span>
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight">{s.t}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-slate">{s.d}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -140,13 +203,19 @@ export default function BoqServicePage() {
               <Link href="/insights/does-your-quotation-include-everything/" className="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
                 Does your quotation include everything? <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <Link href="/insights/using-a-boq-to-plan-funding-kenya/" className="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
+                Using a BoQ to plan funding <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/insights/labour-cost-to-build-a-house-kenya/" className="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:underline">
+                Labour cost of building a house <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
 
         <CtaPanel
           title="Get your bill of quantities."
-          text="Send your drawings and the site location on WhatsApp. We will confirm the fee and how long it will take."
+          text={`Send your drawings and the site location on WhatsApp. ${ksh(BOQ_RATE)} per m² of floor area; we confirm the fee and when it will be ready.`}
           message={message}
           button="Send drawings on WhatsApp"
         />

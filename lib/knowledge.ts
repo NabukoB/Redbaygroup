@@ -232,7 +232,7 @@ export const topics: Topic[] = [
 
 type Help = Topic["help"][number];
 
-const boq: Help = { label: "Bill of quantities service", text: "An itemised BoQ from your drawings, with labour and materials listed separately.", href: "/bill-of-quantities-service/" };
+const boq: Help = { label: "Bill of quantities service", text: "An itemised BoQ from your drawings, with labour and materials listed separately. KSh 150 per m² of floor area.", href: "/bill-of-quantities-service/" };
 const quote: Help = { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/get-a-quote/" };
 const siteSetup: Help = { label: "Site setup", text: "Site house, toilet, CCTV and a barricade or perimeter wall, so the plot is secure before building starts.", href: "/services/site-setup/" };
 const wallCalc: Help = { label: "Perimeter wall calculator", text: "An instant estimate from your boundary length.", href: "/perimeter-wall-calculator/" };

@@ -21,7 +21,7 @@ export const metadata = pageMeta({
 const offers = [
   {
     title: "Price it first",
-    text: "Send your drawings and we prepare a bill of quantities: every item with quantities, labour and materials listed separately, and one fixed price. Use it to plan, to compare builders or to show a lender.",
+    text: "Send your drawings and we prepare a bill of quantities: every item with quantities, labour and materials listed separately, and one fixed price. Use it to plan, to compare builders or to show a lender. The fee is KSh 150 per m² of floor area.",
     href: "/bill-of-quantities-service/",
     cta: "Get a BoQ",
   },
