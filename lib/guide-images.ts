@@ -37,6 +37,9 @@ export const guideImages: Record<string, GuideImage> = {
   "rental-block-cost-and-payback-kenya": p("nanyuki-baraka-home", "finished-front", "Finished two-storey maisonette in Baraka Estate, Nanyuki, with balconies and a boundary wall"),
   "planning-a-rental-block-units-and-services-kenya": panel("file", "Planning a rental block"),
   "using-a-boq-to-plan-funding-kenya": panel("clipboard", "Planning funding with a BoQ"),
+  "hostel-construction-cost-and-planning-kenya": panel("file", "Planning a hostel"),
+  "fixed-price-or-cost-plus-building-contract-kenya": panel("stamp", "Choosing a building contract"),
+  "what-to-send-a-contractor-to-price-a-development-kenya": panel("clipboard", "What to send for a price"),
   // Foundations and structure
   "sloping-plot-retaining-walls-and-drainage-kenya": p("kakamega-bungalow", "foundation-excavation", "Site team digging foundation trenches"),
   "how-to-read-a-house-floor-plan": panel("file", "Reading a floor plan"),

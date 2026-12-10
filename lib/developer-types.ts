@@ -85,6 +85,7 @@ export const developerTypes: DeveloperType[] = [
       "Finishes and fittings quoted as separate lines, so you can adjust them to your budget",
     ],
     guides: [
+      "hostel-construction-cost-and-planning-kenya",
       "planning-a-school-building",
       "planning-a-rental-block-units-and-services-kenya",
       "using-a-boq-to-plan-funding-kenya",

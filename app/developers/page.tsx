@@ -5,7 +5,9 @@ import { CtaPanel, Footer, Nav, PageHero, SectionHead, whatsappLink, wrap } from
 import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
 import { developerTypes } from "@/lib/developer-types";
+import { ProjectCard } from "@/components/project-card";
 import { pageMeta } from "@/lib/seo";
+import { projects, site } from "@/lib/site";
 
 const path = "/developers/";
 
@@ -59,6 +61,9 @@ const guides = [
   { href: "/insights/rental-block-cost-and-payback-kenya/", name: "Rental block cost and payback in Kenya" },
   { href: "/insights/planning-a-rental-block-units-and-services-kenya/", name: "Planning a rental block: units and services" },
   { href: "/insights/using-a-boq-to-plan-funding-kenya/", name: "Using a BoQ to plan funding" },
+  { href: "/insights/what-to-send-a-contractor-to-price-a-development-kenya/", name: "What to send a contractor to price your development" },
+  { href: "/insights/fixed-price-or-cost-plus-building-contract-kenya/", name: "Fixed price or cost-plus: choosing a building contract" },
+  { href: "/insights/hostel-construction-cost-and-planning-kenya/", name: "Hostel construction cost and planning" },
   { href: "/insights/cost-of-building-a-house-per-square-metre-kenya/", name: "Cost of building per square metre in Kenya" },
   { href: "/insights/building-your-house-in-phases/", name: "Building in phases" },
   { href: "/insights/paying-your-contractor-stage-by-stage-kenya/", name: "Paying your contractor stage by stage" },
@@ -167,6 +172,20 @@ export default function DevelopersPage() {
                 ))}
               </ol>
             </div>
+          </div>
+        </section>
+
+        <section className="border-t border-line py-20 md:py-28">
+          <div className={wrap}>
+            <SectionHead label="Our work" title="Finished projects you can look at" text={`${site.nca} contractor, building in Kenya since ${site.founded}. A few of our finished jobs:`} />
+            <ul className="mt-12 grid gap-5 md:grid-cols-3">
+              {["kikuyu-house", "nanyuki-baraka-home", "merishaw-school"].map((s) => projects.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p)).map((p) => (
+                <li key={p.slug}><ProjectCard p={p} /></li>
+              ))}
+            </ul>
+            <Link href="/projects/" className="mt-8 inline-flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline">
+              See all projects <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </section>
 
