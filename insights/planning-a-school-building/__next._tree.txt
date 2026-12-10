@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/1_r47otld_k-7.css","style"]
+:HL["/_next/static/chunks/3-q8tt1gs2gd0.css","style"]
 :HC["/",""]
 :HL["/projects/merishaw-school/three-storey-block-800.webp","image",{"imageSrcSet":"/projects/merishaw-school/three-storey-block-800.webp 800w, /projects/merishaw-school/three-storey-block-1600.webp 1600w","imageSizes":"(min-width: 768px) 768px, 100vw"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"planning-a-school-building","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"gefKH4L7BwqS_SEQnD4Hw","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"8HxdZ2Bh88hrZhOKXBdtu","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

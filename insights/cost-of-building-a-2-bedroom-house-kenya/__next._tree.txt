@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/3-q8tt1gs2gd0.css","style"]
+:HC["/",""]
+:HL["/projects/tala-bungalow-shell/finished-roof-800.webp","image",{"imageSrcSet":"/projects/tala-bungalow-shell/finished-roof-800.webp 800w, /projects/tala-bungalow-shell/finished-roof-1600.webp 1600w","imageSizes":"(min-width: 768px) 768px, 100vw"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"cost-of-building-a-2-bedroom-house-kenya","s":["topics"]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
+0:{"b":"8HxdZ2Bh88hrZhOKXBdtu","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
