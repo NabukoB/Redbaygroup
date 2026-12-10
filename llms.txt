@@ -26,7 +26,7 @@
 - [For developers](https://redbaygroup.co.ke/developers/): Redbay prices, builds and manages rental blocks, hostels, schools and gated plots for small and medium developers; BoQ first, one fixed price, staged payments.
 - [Rental block calculator](https://redbaygroup.co.ke/rental-block-calculator/): guide build cost and rough payback from the number and size of units.
 - [House cost calculator](https://redbaygroup.co.ke/house-cost-calculator/): published Nairobi cost per square metre for a house.
-- [Bill of quantities service](https://redbaygroup.co.ke/bill-of-quantities-service/): itemised BoQ prepared from your drawings; fee quoted before starting.
+- [Bill of quantities service](https://redbaygroup.co.ke/bill-of-quantities-service/): itemised BoQ prepared from your drawings, with labour and materials split; KSh 150 per m² of floor area.
 - [Site supervision](https://redbaygroup.co.ke/site-supervision/): stage inspections, materials and payment checks, and photo reports for people building with their own fundi or contractor.
 - [Building inspection](https://redbaygroup.co.ke/building-inspection/): written defects report for a house or build, with priorities and rough repair costs. Not a structural certificate.
 - [Book a site visit](https://redbaygroup.co.ke/book-a-site-visit/): request a visit for a quote, supervision or inspection, by WhatsApp or enquiry form.
