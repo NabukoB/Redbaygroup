@@ -14,6 +14,12 @@ export const guideImages: Record<string, GuideImage> = {
   // Building costs and BoQs
   "cost-of-building-a-house-per-square-metre-kenya": p("nanyuki-baraka-home", "finished-front", "Finished two-storey maisonette in Baraka Estate, Nanyuki, with balconies and a boundary wall"),
   "how-to-read-a-bill-of-quantities": panel("file", "Bill of quantities"),
+  "labour-cost-to-build-a-house-kenya": p("oljororok-bungalow", "ring-beam-walling", "Ring beam formwork along the top of the walls while masons lay yellow stone cladding"),
+  "cost-of-finishing-a-house-kenya": p("tala-bungalow-shell", "plastering", "Plasterer working on the outside wall of the Tala bungalow"),
+  "foundation-and-floor-slab-cost-kenya": panel("clipboard", "Foundation and floor slab"),
+  "roofing-cost-per-square-metre-kenya": p("kakamega-bungalow", "roof-battens", "Roofing team fixing battens over the timber trusses of the bungalow"),
+  "dsq-cost-kenya": panel("file", "A DSQ beside the main house"),
+  "home-renovation-cost-kenya": panel("clipboard", "Renovating a house"),
   "cost-of-building-a-2-bedroom-house-kenya": p("tala-bungalow-shell", "finished-roof", "Bungalow in Tala, Kangundo with a grey stone-coated tile hipped roof and steel windows"),
   "cost-of-building-a-3-bedroom-bungalow-kenya": p("kakamega-bungalow", "finished-front", "Finished family bungalow in Kakamega with a dark tiled hipped roof and steel windows"),
   "cost-of-building-a-4-bedroom-maisonette-kenya": p("lukenya-four-bedroom", "finished-stone-cladding", "Four-bedroom house in Lukenya with yellow and charcoal stone cladding"),

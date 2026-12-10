@@ -4,6 +4,8 @@ import { CtaPanel, Footer, Nav, PageHero, SectionHead, wrap } from "@/components
 import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
 import { RoofingCalculator } from "@/components/roofing-calculator";
+import { roofRatePerM2 } from "@/lib/insights-rates";
+import { ksh } from "@/lib/wall";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -35,8 +37,24 @@ const faqs = [
     a: "With two slopes of 10 m by 4 m in corrugated sheet, you need 14 sheets across each slope, so 28 sheets, each 4 m long, plus a few spare.",
   },
   {
+    q: "How do I measure a sloping roof?",
+    a: "Measure along the slope, from the ridge down to the edge of the eaves, not across the floor plan. If you only have the plan, the slope is a little longer than half the building width, and more for a steep roof. Add the overhang at the eaves.",
+  },
+  {
+    q: "Does it work for a hip roof?",
+    a: "The calculator counts rectangular slopes. A hip roof has triangular ends that need cut sheets, so add about 10% for cutting, or send us the drawings and we count it properly.",
+  },
+  {
+    q: "Which gauge should I buy?",
+    a: "Gauge 28 is common for homes. Gauge 30 is thinner and cheaper, and gauge 26 is thicker for exposed or windy sites. Our iron sheets guide explains gauges and profiles.",
+  },
+  {
+    q: "What does a roof cost per m²?",
+    a: `In a recent Redbay bill of quantities, a complete roof of treated timber with gauge 28 pre-painted sheets, gutters and fascia came to about ${ksh(roofRatePerM2)} per m² of roof, supply and fix. The roofing cost guide shows the breakdown.`,
+  },
+  {
     q: "Does this include price?",
-    a: "No. Sheet prices change often with gauge, profile and finish. Send us the count and we quote the materials and labour together.",
+    a: "The count does not. Sheet prices change often with gauge, profile and finish. Send us the count and we quote the materials and labour together.",
   },
 ];
 
@@ -89,6 +107,12 @@ export default function RoofingCalculatorPage() {
                 className="mt-8 inline-flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
               >
                 Types of iron sheets explained <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/insights/roofing-cost-per-square-metre-kenya/"
+                className="mt-3 flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline-offset-4 hover:underline"
+              >
+                Roofing cost per square metre <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
             <div className="space-y-3">

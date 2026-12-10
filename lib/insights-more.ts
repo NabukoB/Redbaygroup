@@ -554,6 +554,7 @@ export const moreInsights: Insight[] = [
       { label: "How to check a building contractor", href: "/insights/how-to-check-a-building-contractor/" },
       { label: "Does your building quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Timber or steel roof trusses: how to choose", href: "/insights/timber-or-steel-roof-trusses-kenya/" },
+      { label: "Roofing cost per square metre", href: "/insights/roofing-cost-per-square-metre-kenya/" },
     ],
   },
   {

@@ -18,6 +18,7 @@ import { practicalInsights } from "./insights-practical";
 import { topicInsights } from "./insights-topics";
 import { developerInsights } from "./insights-developers";
 import { houseInsights } from "./insights-houses";
+import { rateInsights } from "./insights-rates";
 import { waterproofingInsights } from "./insights-waterproofing";
 import { moreInsights } from "./insights-more";
 
@@ -172,7 +173,7 @@ const baseInsights: Insight[] = [
     description:
       "Many Kenyan families build in stages as money allows. How to plan phases so each one is safe, protected and ready for the next.",
     date: "2026-11-02",
-    related: [{ label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }, { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }, { label: "Planning a rental block: units and services", href: "/insights/planning-a-rental-block-units-and-services-kenya/" }, { label: "Using a BoQ to plan funding for a development", href: "/insights/using-a-boq-to-plan-funding-kenya/" }],
+    related: [{ label: "Paying your contractor stage by stage", href: "/insights/paying-your-contractor-stage-by-stage-kenya/" }, { label: "How to read a house floor plan", href: "/insights/how-to-read-a-house-floor-plan/" }, { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }, { label: "Planning a rental block: units and services", href: "/insights/planning-a-rental-block-units-and-services-kenya/" }, { label: "Using a BoQ to plan funding for a development", href: "/insights/using-a-boq-to-plan-funding-kenya/" }, { label: "Cost of finishing a house", href: "/insights/cost-of-finishing-a-house-kenya/" }],
     sections: [
       {
         heading: "Why build in phases",
@@ -243,7 +244,7 @@ const baseInsights: Insight[] = [
     description:
       "Not every crack is a problem. How to tell a harmless plaster crack from a sign that something is moving, and what to do next.",
     date: "2026-11-02",
-    related: [{ label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" }, { label: "Cement, sand and ballast: what to check", href: "/insights/cement-sand-and-ballast-what-to-check/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }],
+    related: [{ label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" }, { label: "Cement, sand and ballast: what to check", href: "/insights/cement-sand-and-ballast-what-to-check/" }, { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" }, { label: "Renovating a house: what to check", href: "/insights/home-renovation-cost-kenya/" }],
     sections: [
       {
         heading: "Most cracks are cosmetic",
@@ -506,4 +507,4 @@ const baseInsights: Insight[] = [
 ];
 
 // Newest first, so the latest guides lead the list
-export const insights: Insight[] = [...houseInsights, ...developerInsights, ...topicInsights, ...waterproofingInsights, ...practicalInsights, ...energyInsights, ...moreInsights, ...baseInsights];
+export const insights: Insight[] = [...rateInsights, ...houseInsights, ...developerInsights, ...topicInsights, ...waterproofingInsights, ...practicalInsights, ...energyInsights, ...moreInsights, ...baseInsights];

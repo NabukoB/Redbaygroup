@@ -3,7 +3,15 @@ import { JsonLd } from "@/components/json-ld";
 import { Shop } from "@/components/shop";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
+import Link from "@/components/link";
 import { products } from "@/lib/products";
+import { ksh } from "@/lib/wall";
+
+// Two small tanks against one big one, from the current prices
+const prices = (litres: number) => products.filter((p) => p.litres === litres).map((p) => p.price);
+const small = prices(5000);
+const big = prices(10000);
+const pair = { size: "5,000", big: "10,000", lowTwo: 2 * Math.min(...small), highTwo: 2 * Math.max(...small), lowOne: Math.min(...big), highOne: Math.max(...big) };
 
 const path = "/shop/";
 
@@ -48,6 +56,38 @@ export default function ShopPage() {
             <Shop />
           </div>
         </section>
+        <section className="border-t border-line py-20 md:py-24" aria-labelledby="guide">
+          <div className={wrap}>
+            <h2 id="guide" className="heading text-[clamp(1.6rem,3vw,2.4rem)]">Buying a water tank: a quick guide</h2>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">Which size?</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">
+                  Work from how much water your household uses in a day and how many days you want to last without supply. A 5,000 litre tank suits a small household or a top-up tank, and 10,000 litres suits most family homes. Our <Link href="/insights/water-tank-size-for-a-home-kenya/" className="font-medium text-charcoal-deep underline underline-offset-4">water tank size guide</Link> works through it.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">One big tank or two small ones?</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">
+                  At our prices, two {pair.size} litre tanks cost {ksh(pair.lowTwo)} to {ksh(pair.highTwo)}, against {ksh(pair.lowOne)} to {ksh(pair.highOne)} for one {pair.big} litre tank. Two tanks need more space, a base for each and pipework to join them, so count those before you choose.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">Build a proper base</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">
+                  Water weighs a kilogram a litre, so a full 10,000 litre tank weighs about 10 tonnes. Set it on a level concrete or block base wider than the tank. A tank on uneven ground can crack or tip. We can build the base for you.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight">Delivery and ordering</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate">
+                  Delivery to your site is free. Add the tanks you want to your order above and send it on WhatsApp with your location. We reply to confirm stock and the delivery day. No VAT is added.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <CtaPanel title="Need something else?" text="Tell us what you need for your build and we will quote it." button="Ask on WhatsApp" message="Hello Redbay Essentials, I need a quote for: " />
       </main>
       <Footer />

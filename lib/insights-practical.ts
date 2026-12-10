@@ -57,6 +57,7 @@ export const practicalInsights: Insight[] = [
       { label: "Merishaw School, Isinya", href: "/projects/merishaw-school/" },
       { label: "Cracks in walls: when to worry", href: "/insights/cracks-in-walls-when-to-worry/" },
       { label: "Building on a sloping plot: walls and drainage", href: "/insights/sloping-plot-retaining-walls-and-drainage-kenya/" },
+      { label: "Foundation and floor slab cost", href: "/insights/foundation-and-floor-slab-cost-kenya/" },
     ],
   },
   {
@@ -120,6 +121,7 @@ export const practicalInsights: Insight[] = [
       { label: "Perimeter wall calculator", href: "/perimeter-wall-calculator/" },
       { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
       { label: "Using a BoQ to plan funding for a development", href: "/insights/using-a-boq-to-plan-funding-kenya/" },
+      { label: "Labour cost of building a house", href: "/insights/labour-cost-to-build-a-house-kenya/" },
     ],
   },
   {
@@ -485,6 +487,8 @@ export const practicalInsights: Insight[] = [
       { label: "Rental block cost and payback in Kenya", href: "/insights/rental-block-cost-and-payback-kenya/" },
       { label: "Cost of building a 3 bedroom bungalow", href: "/insights/cost-of-building-a-3-bedroom-bungalow-kenya/" },
       { label: "Cost of building a 4 bedroom maisonette", href: "/insights/cost-of-building-a-4-bedroom-maisonette-kenya/" },
+      { label: "Labour cost of building a house", href: "/insights/labour-cost-to-build-a-house-kenya/" },
+      { label: "Cost of finishing a house", href: "/insights/cost-of-finishing-a-house-kenya/" },
     ],
   },
   {
