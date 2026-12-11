@@ -37,6 +37,32 @@ function update_json($file, $change) {
   fclose($fh);
 }
 
+// Per-connection limits, so one robot cannot inflate the numbers. Keeps only a scrambled code of the connection
+// (never the IP address), and forgets it the next day. A tap counts only if the same connection opened a page at
+// least 2 seconds earlier in the last hour, and at most 2 taps and 100 page views a day count per connection.
+$keyFile = $dir . '/.key';
+if (!is_file($keyFile)) { @file_put_contents($keyFile, bin2hex(random_bytes(32)), LOCK_EX); @chmod($keyFile, 0600); }
+$who = substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), trim((string)@file_get_contents($keyFile))), 0, 16);
+$now = time();
+$allowed = false;
+$lh = @fopen($dir . '/.hitlimits', 'c+');
+if ($lh) {
+  flock($lh, LOCK_EX);
+  $lim = json_decode((string)stream_get_contents($lh), true);
+  if (!is_array($lim) || ($lim['day'] ?? '') !== $day) { $lim = ['day' => $day, 'c' => []]; }
+  $me = $lim['c'][$who] ?? [0, 0, 0]; // views, taps, time of last view
+  if ($e === 'view') {
+    $allowed = $me[0] < 100;
+    $me[0]++; $me[2] = $now;
+  } else {
+    $allowed = $me[1] < 2 && $me[2] > 0 && $now - $me[2] >= 2 && $now - $me[2] <= 3600;
+    if ($allowed) { $me[1]++; }
+  }
+  if (isset($lim['c'][$who]) || count($lim['c']) < 20000) { $lim['c'][$who] = $me; }
+  ftruncate($lh, 0); rewind($lh); fwrite($lh, json_encode($lim)); fflush($lh); flock($lh, LOCK_UN); fclose($lh);
+}
+if (!$allowed) { http_response_code(204); exit; }
+
 // Rough place and device of each arrival: the browser's time zone (for example Europe/London) and the kind of device. Nothing personal.
 if ($e === 'view' && $landing) {
   $z = $_POST['z'] ?? '';
