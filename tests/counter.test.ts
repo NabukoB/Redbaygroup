@@ -28,6 +28,13 @@ const statsPage = async (query = "") => {
   const cookie: string = (await signIn()) ?? "";
   return fetch(`${url}/${stats}${query}`, { headers: { cookie } });
 };
+// Pretend a few seconds passed since the last page view, as for a real person reading before tapping
+const later = () => {
+  const p = join(dir, "_stats", ".hitlimits");
+  const lim = JSON.parse(readFileSync(p, "utf8"));
+  for (const k of Object.keys(lim.c)) lim.c[k][2] -= 10;
+  writeFileSync(p, JSON.stringify(lim));
+};
 const today = () => Object.values(read("counts.json") ?? {})[0] as Record<string, Record<string, number>>;
 const todaySources = () => Object.values(read("sources.json") ?? {})[0] as Record<string, { visit?: number; whatsapp?: number; pages?: Record<string, number> }>;
 
@@ -85,6 +92,7 @@ describe("counter records visits", () => {
   it("counts views and taps per page", async () => {
     await hit({ e: "view", p: "/" });
     await hit({ e: "view", p: "/" });
+    later();
     await hit({ e: "whatsapp", p: "/" });
     await hit({ e: "call", p: "/contact/" });
     expect(today()).toEqual({ "/": { view: 2, whatsapp: 1 }, "/contact/": { call: 1 } });
@@ -93,6 +101,7 @@ describe("counter records visits", () => {
   it("records the source once per visit, plus the taps it led to", async () => {
     await hit({ e: "view", p: "/projects/tala-bungalow-shell/", s: "facebook", l: "1" }); // arrives
     await hit({ e: "view", p: "/projects/", s: "facebook" }); // second page, same visit
+    later();
     await hit({ e: "whatsapp", p: "/projects/", s: "facebook" });
     expect(todaySources()).toEqual({ facebook: { visit: 1, whatsapp: 1, pages: { "/projects/tala-bungalow-shell/": 1 } } });
   });
@@ -104,9 +113,42 @@ describe("counter records visits", () => {
   });
 });
 
+describe("counter ignores robots that inflate the numbers", () => {
+  it("does not count a tap with no page view before it", async () => {
+    await hit({ e: "whatsapp", p: "/" });
+    expect(read("counts.json")).toBeNull();
+  });
+
+  it("does not count a tap made less than 2 seconds after the page opened", async () => {
+    await hit({ e: "view", p: "/" });
+    await hit({ e: "whatsapp", p: "/" });
+    expect(today()).toEqual({ "/": { view: 1 } });
+  });
+
+  it("counts at most 2 taps a day from one connection", async () => {
+    await hit({ e: "view", p: "/" });
+    later();
+    for (let i = 0; i < 10; i++) await hit({ e: "whatsapp", p: "/" });
+    expect(today()["/"]).toEqual({ view: 1, whatsapp: 2 });
+  });
+
+  it("counts at most 100 page views a day from one connection", async () => {
+    for (let i = 0; i < 105; i++) await hit({ e: "view", p: "/" });
+    expect(today()["/"]).toEqual({ view: 100 });
+  });
+
+  it("keeps only a scrambled code of the connection, never the IP address", async () => {
+    await hit({ e: "view", p: "/" });
+    const raw = readFileSync(join(dir, "_stats", ".hitlimits"), "utf8");
+    expect(raw).not.toContain("127.0.0.1");
+    expect(Object.keys(JSON.parse(raw).c)[0]).toMatch(/^[0-9a-f]{16}$/);
+  });
+});
+
 describe("private stats page", () => {
   it("shows totals and sources without PHP errors", async () => {
     await hit({ e: "view", p: "/about/", s: "google", l: "1" });
+    later();
     await hit({ e: "whatsapp", p: "/about/", s: "google" });
     const html = await (await statsPage()).text();
     expect(html).not.toMatch(/Warning|Notice|Fatal|Deprecated/);
