@@ -11,7 +11,7 @@ export type Design = {
   summary: string;
   features: string[];
   photos: NonEmpty<ProjectPhoto>;
-  source?: "client" | "inspiration"; // defaults to client; inspiration = an outside design we can build a version of
+  source?: "client" | "inspiration" | "redbay"; // defaults to client; inspiration = an outside design we can build a version of; redbay = our own concept design
   size?: string; // overall size from the plans
   floors?: { heading: string; rooms: string[] }[]; // the layout, described in words (plans are not shown)
   interiorsFrom?: number; // index of the first interior render; these also show on the Interiors page as inspiration
@@ -24,6 +24,47 @@ const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
 ];
 
 export const designs: Design[] = [
+  {
+    slug: "two-bedroom-pitched-roof-bungalow",
+    name: "Two-Bedroom Pitched-Roof Bungalow",
+    style: "Single-storey starter home with a front veranda",
+    summary:
+      "A compact two-bedroom bungalow under a red hipped roof, with a master en-suite, open living and dining, and a covered front veranda. Fits a 50 × 100 plot.",
+    source: "redbay",
+    size: "About 85 m² under the roof on one floor, plus a covered front veranda of about 24 m². Measured from the concept plan; the final size follows your drawings",
+    features: [
+      "Hipped roof in red tile-profile iron sheets, with black gutters and downpipes",
+      "Cream walls on a grey plinth, sandstone cladding on the veranda columns and a feature panel by the master bedroom",
+      "Covered front veranda along the whole front, with steps up to a timber front door",
+      "Open living and dining room opening onto the veranda",
+      "Master bedroom with a built-in wardrobe and its own en-suite",
+      "Second bedroom beside a shared bathroom, with a storage room off the passage",
+      "Kitchen with a back door, plus a store and laundry room",
+      "Black-framed windows on every side; a third bedroom can be added at the back later without changing the roof line",
+    ],
+    floors: [
+      {
+        heading: "Ground floor",
+        rooms: [
+          "Front veranda across the full width, with columns and entrance steps",
+          "Living and dining room, opening off the veranda",
+          "Kitchen with fitted counters and a back door",
+          "Store and laundry room",
+          "Master bedroom with a built-in wardrobe",
+          "En-suite bathroom for the master bedroom",
+          "Bedroom 2",
+          "Shared bathroom",
+          "Passage with a storage room",
+        ],
+      },
+    ],
+    photos: shots([
+      "Front of a cream two-bedroom bungalow with a red hipped tile-profile roof, a covered veranda on columns with sandstone bases, a timber front door and black-framed windows",
+      "Side of the bungalow with the veranda corner, a sandstone feature panel, a small bathroom window and a large bedroom window under the red hipped roof",
+      "The other side of the bungalow with a small window and two large black-framed windows, grey plinth and flower beds",
+      "Concept floor plan: kitchen, store and laundry, bathroom and bedroom 2 at the back; living and dining, master bedroom with built-in wardrobe and en-suite at the front; full-width front veranda",
+    ]),
+  },
   {
     slug: "sloping-roof-three-bedroom-maisonette",
     name: "Sloping-Roof Three-Bedroom Maisonette",

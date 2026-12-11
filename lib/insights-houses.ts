@@ -97,7 +97,14 @@ export const houseInsights: Insight[] = [
       "Many people build 2 bedrooms first and add more when money allows. If that is your plan, say so before the drawings are done. The foundation, the roof line and where the new rooms join should be planned now, so the extension does not mean breaking finished work.",
       "If you may add a floor on top one day, the foundation and columns must be designed for it from the start. That costs more now, but much less than strengthening later.",
     ],
+    design: {
+      name: "Two-Bedroom Pitched-Roof Bungalow",
+      href: "/designs/two-bedroom-pitched-roof-bungalow/",
+      area: 85,
+      note: "It has a master en-suite, open living and dining, a kitchen with a store and laundry, and a covered front veranda that is not counted in that area.",
+    },
     related: [
+      { label: "Two-Bedroom Pitched-Roof Bungalow design", href: "/designs/two-bedroom-pitched-roof-bungalow/" },
       { label: "House cost calculator", href: "/house-cost-calculator/?area=80" },
       { label: "Building your house in phases", href: "/insights/building-your-house-in-phases/" },
       { label: "Adding a floor to an existing house", href: "/insights/adding-a-floor-to-an-existing-house-kenya/" },

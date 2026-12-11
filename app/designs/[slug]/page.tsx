@@ -96,7 +96,9 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
                   <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/60">
                     {d.source === "inspiration"
                       ? "3D render of a design we use as inspiration, not a photo of a completed building. We build a version adapted to your plot and budget."
-                      : "3D render of a client-commissioned design, not a photo of a completed building."}
+                      : d.source === "redbay"
+                        ? "3D render and concept plan of a Redbay design, not a photo of a completed building. We adapt it to your plot and budget."
+                        : "3D render of a client-commissioned design, not a photo of a completed building."}
                   </p>
                 </div>
               </Reveal>
