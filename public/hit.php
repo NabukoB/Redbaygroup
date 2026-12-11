@@ -1,4 +1,11 @@
 <?php
+// The visitor's own address. The site sits behind Hostinger's CDN, so REMOTE_ADDR is the CDN's server, shared by many
+// visitors; the CDN adds the visitor's address as the last entry of X-Forwarded-For.
+function client_addr() {
+  $xff = array_map('trim', explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')));
+  $last = end($xff);
+  return filter_var($last, FILTER_VALIDATE_IP) ? $last : (string)($_SERVER['REMOTE_ADDR'] ?? '');
+}
 // Records one event (view, whatsapp, call) for one page, per day, and where the visit came from.
 // No cookies, no IP addresses.
 header('Cache-Control: no-store');
@@ -42,7 +49,7 @@ function update_json($file, $change) {
 // least 2 seconds earlier in the last hour, and at most 2 taps and 100 page views a day count per connection.
 $keyFile = $dir . '/.key';
 if (!is_file($keyFile)) { @file_put_contents($keyFile, bin2hex(random_bytes(32)), LOCK_EX); @chmod($keyFile, 0600); }
-$who = substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), trim((string)@file_get_contents($keyFile))), 0, 16);
+$who = substr(hash_hmac('sha256', client_addr() . '|' . $ua, trim((string)@file_get_contents($keyFile))), 0, 16);
 $now = time();
 $allowed = false;
 $lh = @fopen($dir . '/.hitlimits', 'c+');
@@ -58,6 +65,8 @@ if ($lh) {
     $allowed = $me[1] < 2 && $me[2] > 0 && $now - $me[2] >= 2 && $now - $me[2] <= 3600;
     if ($allowed) { $me[1]++; }
   }
+  $lim['n'] = ($lim['n'] ?? 0) + 1; // requests today, and how many came through the CDN with the visitor's address
+  if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) { $lim['xff'] = ($lim['xff'] ?? 0) + 1; }
   if (isset($lim['c'][$who]) || count($lim['c']) < 20000) { $lim['c'][$who] = $me; }
   ftruncate($lh, 0); rewind($lh); fwrite($lh, json_encode($lim)); fflush($lh); flock($lh, LOCK_UN); fclose($lh);
 }

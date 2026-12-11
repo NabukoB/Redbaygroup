@@ -1,4 +1,11 @@
 <?php
+// The visitor's own address. The site sits behind Hostinger's CDN, so REMOTE_ADDR is the CDN's server, shared by many
+// visitors; the CDN adds the visitor's address as the last entry of X-Forwarded-For.
+function client_addr() {
+  $xff = array_map('trim', explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')));
+  $last = end($xff);
+  return filter_var($last, FILTER_VALIDATE_IP) ? $last : (string)($_SERVER['REMOTE_ADDR'] ?? '');
+}
 // Private tally page. Needs a password. Not linked anywhere; not indexed.
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
@@ -22,7 +29,7 @@ if (!$ok) {
   // Lock out guessing. 5 wrong tries in 15 minutes from one connection blocks that connection only, so a
   // stranger cannot lock the owner out. 30 wrong tries in 15 minutes from anywhere blocks everyone, as a backstop.
   // The connection is kept only as a scrambled code (not the IP address), and only for 15 minutes.
-  $who = substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), $key), 0, 16);
+  $who = substr(hash_hmac('sha256', client_addr(), $key), 0, 16);
   $failFile = $dir . '/.fails';
   $fails = array_values(array_filter((array)json_decode((string)@file_get_contents($failFile), true), fn($f) => is_array($f) && ($f[0] ?? 0) > time() - 900));
   $mine = count(array_filter($fails, fn($f) => ($f[1] ?? '') === $who));

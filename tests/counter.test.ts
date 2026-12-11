@@ -13,8 +13,8 @@ const stats = "stats-f24e70f7609f2a78f327.php";
 let dir = "";
 let php: ChildProcess;
 
-const hit = (fields: Record<string, string>, ua = phone) =>
-  fetch(`${url}/hit.php`, { method: "POST", headers: { "user-agent": ua }, body: new URLSearchParams(fields) });
+const hit = (fields: Record<string, string>, ua = phone, xff = "") =>
+  fetch(`${url}/hit.php`, { method: "POST", headers: { "user-agent": ua, ...(xff ? { "x-forwarded-for": xff } : {}) }, body: new URLSearchParams(fields) });
 const read = (file: string) => {
   const p = join(dir, "_stats", file);
   return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null;
@@ -130,6 +130,14 @@ describe("counter ignores robots that inflate the numbers", () => {
     later();
     for (let i = 0; i < 10; i++) await hit({ e: "whatsapp", p: "/" });
     expect(today()["/"]).toEqual({ view: 1, whatsapp: 2 });
+  });
+
+  it("tells visitors apart behind the CDN by the address it passes on", async () => {
+    for (const ip of ["41.90.1.1", "41.90.1.2", "41.90.1.3"]) await hit({ e: "view", p: "/" }, phone, `10.0.0.9, ${ip}`);
+    later();
+    for (const ip of ["41.90.1.1", "41.90.1.2", "41.90.1.3"]) await hit({ e: "whatsapp", p: "/" }, phone, `10.0.0.9, ${ip}`);
+    expect(today()["/"]).toEqual({ view: 3, whatsapp: 3 });
+    expect(Object.keys(JSON.parse(readFileSync(join(dir, "_stats", ".hitlimits"), "utf8")).c)).toHaveLength(3);
   });
 
   it("counts at most 100 page views a day from one connection", async () => {
