@@ -189,7 +189,7 @@ function Designs() {
         <ul className="mt-10 grid md:mt-14 grid gap-4 md:grid-cols-3">
           {designs.slice(0, 3).map((d, i) => (
             <Reveal as="li" key={d.slug} delay={i * 0.06} className="h-full">
-                <DesignCard d={d} />
+                <DesignCard d={d} isNew={i === 0} />
               </Reveal>
           ))}
         </ul>

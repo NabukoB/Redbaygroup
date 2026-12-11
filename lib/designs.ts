@@ -3,6 +3,7 @@
 // Descriptions only state what is visible in the renders or the plans.
 import type { ProjectPhoto } from "@/lib/site";
 import type { NonEmpty } from "@/lib/utils";
+import { tiers } from "@/lib/house-cost";
 
 export type Design = {
   slug: string;
@@ -15,7 +16,18 @@ export type Design = {
   size?: string; // overall size from the plans
   floors?: { heading: string; rooms: string[] }[]; // the layout, described in words (plans are not shown)
   interiorsFrom?: number; // index of the first interior render; these also show on the Interiors page as inspiration
+  bedrooms: number;
+  storeys: number;
+  area: number; // m² under the roof, rooms only (not verandas, terraces or open parking)
+  areaEstimated?: true; // area worked out from the renders, not from plans
+  finish?: "luxury"; // priced at the luxury rate; otherwise the standard rate
 };
+
+// Guide price for the building: floor area times the lowest rate of its finish (lib/house-cost.ts)
+export const designPrice = (d: Design) => d.area * (d.finish === "luxury" ? tiers[2].low : tiers[1].low);
+export const millions = (n: number) => `KSh ${(Math.round(n / 10_000) / 100).toLocaleString("en-KE")}m`;
+export const designFacts = (d: Design) =>
+  [`${d.bedrooms} bed`, d.storeys === 1 ? "Bungalow" : `${d.storeys} storeys`, `${d.area} m²`].join(" · ");
 
 // Photos are numbered 1, 2, 3... in the design's folder. Every design needs at least one.
 const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
@@ -26,6 +38,7 @@ const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
 export const designs: Design[] = [
   {
     slug: "two-bedroom-pitched-roof-bungalow",
+    bedrooms: 2, storeys: 1, area: 85,
     name: "Two-Bedroom Pitched-Roof Bungalow",
     style: "Single-storey starter home with a front veranda",
     summary:
@@ -67,6 +80,7 @@ export const designs: Design[] = [
   },
   {
     slug: "sloping-roof-three-bedroom-maisonette",
+    bedrooms: 3, storeys: 2, area: 187,
     name: "Sloping-Roof Three-Bedroom Maisonette",
     style: "Two-storey family home, master suite upstairs",
     summary:
@@ -119,6 +133,7 @@ export const designs: Design[] = [
   },
   {
     slug: "flat-roof-villa-with-pool-lounge",
+    bedrooms: 2, storeys: 1, area: 250, areaEstimated: true, finish: "luxury",
     name: "Flat-Roof Villa with Pool Lounge",
     style: "Single-storey luxury home",
     summary:
@@ -183,6 +198,7 @@ export const designs: Design[] = [
   },
   {
     slug: "three-bedroom-flat-roof-bungalow",
+    bedrooms: 3, storeys: 1, area: 110,
     name: "Three-Bedroom Flat-Roof Bungalow",
     style: "Single-storey family home",
     summary:
@@ -233,6 +249,7 @@ export const designs: Design[] = [
   },
   {
     slug: "four-bedroom-maisonette",
+    bedrooms: 4, storeys: 2, area: 210,
     name: "Modern Four-Bedroom Maisonette",
     style: "Two-storey family home",
     summary:
@@ -280,6 +297,7 @@ export const designs: Design[] = [
   },
   {
     slug: "hillside-villa",
+    bedrooms: 5, storeys: 3, area: 350, areaEstimated: true, finish: "luxury",
     name: "Hillside Villa",
     style: "Three-storey family home",
     summary:
@@ -298,6 +316,7 @@ export const designs: Design[] = [
   },
   {
     slug: "mediterranean-villa",
+    bedrooms: 4, storeys: 2, area: 260, areaEstimated: true, finish: "luxury",
     name: "Mediterranean Villa",
     style: "Two-storey villa",
     summary:
@@ -314,6 +333,7 @@ export const designs: Design[] = [
   },
   {
     slug: "stone-solar-cottage",
+    bedrooms: 3, storeys: 1, area: 110, areaEstimated: true,
     name: "Stone Cottage with Solar Roof",
     style: "Single-storey cottage",
     summary:
@@ -333,6 +353,7 @@ export const designs: Design[] = [
   },
   {
     slug: "round-house",
+    bedrooms: 4, storeys: 1, area: 150, areaEstimated: true,
     name: "The Round House",
     style: "Round bungalow",
     summary:
@@ -350,6 +371,7 @@ export const designs: Design[] = [
   },
   {
     slug: "modern-flat-roof-bungalow",
+    bedrooms: 3, storeys: 1, area: 140, areaEstimated: true,
     name: "Modern Flat-Roof Bungalow",
     style: "Single-storey modern home",
     summary:
@@ -369,6 +391,7 @@ export const designs: Design[] = [
   },
   {
     slug: "colour-block-bungalow",
+    bedrooms: 3, storeys: 1, area: 140, areaEstimated: true,
     name: "Colour-Block Bungalow",
     style: "Single-storey contemporary home",
     summary:
@@ -388,6 +411,7 @@ export const designs: Design[] = [
   },
   {
     slug: "ensuite-maisonette-roof-terrace",
+    bedrooms: 4, storeys: 2, area: 240, areaEstimated: true,
     name: "Ensuite Maisonette with Roof Terrace",
     style: "Two-storey family home",
     summary:

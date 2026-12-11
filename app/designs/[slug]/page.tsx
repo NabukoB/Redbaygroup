@@ -7,7 +7,7 @@ import { Gallery } from "@/components/gallery";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
-import { designs } from "@/lib/designs";
+import { designPrice, designs, millions } from "@/lib/designs";
 import { pageMeta } from "@/lib/seo";
 import { imgSrc, site } from "@/lib/site";
 import { neighbours } from "@/lib/utils";
@@ -66,6 +66,19 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
                 </div>
                 <h1 className="heading mt-5 text-[clamp(2.4rem,5vw,4rem)]">{d.name}</h1>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate md:text-xl">{d.summary}</p>
+                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+                  {[
+                    ["Bedrooms", String(d.bedrooms)],
+                    ["Storeys", d.storeys === 1 ? "1 (bungalow)" : String(d.storeys)],
+                    ["Size", `About ${d.area} m²${d.areaEstimated ? " (estimate)" : ""}`],
+                    ["Build from", `${millions(designPrice(d))}${d.finish === "luxury" ? ", luxury finish" : ", standard finish"}`],
+                  ].map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="text-slate">{k}</dt>
+                      <dd className="mt-0.5 font-semibold text-charcoal-deep">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button asChild>
                     <a href={whatsappLink(`Hello Redbay Group, I would like to buy the ${d.name} design. Please tell me what is included and the price.`)} target="_blank" rel="noopener noreferrer">
