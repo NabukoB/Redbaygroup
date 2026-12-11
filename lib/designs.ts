@@ -31,7 +31,7 @@ export const designs: Design[] = [
     summary:
       "A compact two-bedroom bungalow under a red hipped roof, with a master en-suite, open living and dining, and a covered front veranda. Fits a 50 × 100 plot.",
     source: "redbay",
-    size: "About 85 m² under the roof on one floor, plus a covered front veranda of about 24 m². Measured from the concept plan; the final size follows your drawings",
+    size: "About 85 m² under the roof on one floor, plus a covered front veranda of about 24 m².",
     features: [
       "Hipped roof in red tile-profile iron sheets, with black gutters and downpipes",
       "Cream walls on a grey plinth, sandstone cladding on the veranda columns and a feature panel by the master bedroom",
