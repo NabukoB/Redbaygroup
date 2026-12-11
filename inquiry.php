@@ -1,4 +1,11 @@
 <?php
+// The visitor's own address. The site sits behind Hostinger's CDN, so REMOTE_ADDR is the CDN's server, shared by many
+// visitors; the CDN adds the visitor's address as the last entry of X-Forwarded-For.
+function client_addr() {
+  $xff = array_map('trim', explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')));
+  $last = end($xff);
+  return filter_var($last, FILTER_VALIDATE_IP) ? $last : (string)($_SERVER['REMOTE_ADDR'] ?? '');
+}
 // Receives the enquiry form. Saves it privately and emails it to the office.
 // Saved in _stats/inquiries.json (blocked from the web). No IP address is stored.
 // Limits: 3 enquiries an hour from one connection, 60 an hour in total. The connection is kept only as a
@@ -25,7 +32,7 @@ $dir = __DIR__ . '/_stats';
 if (!is_dir($dir)) { @mkdir($dir, 0750, true); }
 $keyFile = $dir . '/.key';
 if (!is_file($keyFile)) { @file_put_contents($keyFile, bin2hex(random_bytes(32)), LOCK_EX); @chmod($keyFile, 0600); }
-$who = substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), trim((string)@file_get_contents($keyFile))), 0, 16);
+$who = substr(hash_hmac('sha256', client_addr(), trim((string)@file_get_contents($keyFile))), 0, 16);
 $now = time();
 // Check and record the limit first, under its own lock
 $lh = @fopen($dir . '/.limits', 'c+');
