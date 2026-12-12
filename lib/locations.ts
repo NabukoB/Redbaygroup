@@ -20,12 +20,12 @@ export const locations: Location[] = [
   {
     slug: "nairobi",
     name: "Nairobi and around",
-    title: "Building contractor in Nairobi, Kiambu and Machakos",
-    seoTitle: "Building Contractor in Nairobi, Kiambu & Machakos",
+    title: "Builders in Nairobi, Kiambu and Machakos",
+    seoTitle: "Builders in Nairobi: NCA Category 7 Contractor",
     seoDescription:
-      "NCA-registered building contractor based in Ruaraka, Nairobi. Homes, maisonettes, perimeter walls and finishes across Nairobi, Kiambu and Machakos.",
+      "Builders based in Ruaraka, Nairobi, licensed by the NCA as a Category 7 contractor. Homes, maisonettes, perimeter walls and finishes, with real projects.",
     intro:
-      "We are based in Ruaraka, Nairobi, and build homes, boundary walls and finishes across the city and the counties around it, from Kikuyu to Kamulu, Lukenya and Tala, and as far as Kibwezi in Makueni.",
+      "Redbay Construction Ltd are builders based in Ruaraka, Nairobi, registered with the National Construction Authority as a Category 7 contractor. We build homes, boundary walls and finishes across the city and the counties around it, from Kikuyu to Kamulu, Lukenya and Tala, and as far as Kibwezi in Makueni.",
     counties: ["Nairobi", "Kiambu", "Machakos", "Makueni"],
     towns: ["Ruaraka", "Karen", "Kamulu", "Ruai", "Kikuyu", "Lukenya", "Tala", "Kangundo", "Kibwezi", "Athi River", "Syokimau", "Juja", "Ruiru"],
     local: [

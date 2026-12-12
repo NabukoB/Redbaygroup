@@ -1,4 +1,12 @@
-import { WALL_RATE_HIGH, WALL_RATE_LOW, WALL_RATE_RANGE, ksh } from "./wall";
+import { PRECAST_RATE, WALL_RATE_HIGH, WALL_RATE_LOW, WALL_RATE_RANGE, ksh } from "./wall";
+import { products } from "./products";
+
+// Roofing sheet prices from the shop, so the guide always matches it
+const sheetPrice = (slug: string) => products.find((p) => p.slug === slug)!.price;
+const SHEET_FROM = Math.min(...products.filter((p) => p.category === "Roofing sheets").map((p) => p.price));
+// A 50 × 100 ft plot has about 91 m of boundary
+const PLOT_M = 91;
+const millions = (n: number) => `KSh ${(n / 1e6).toFixed(2).replace(/0$/, "")}m`;
 
 // More homeowner guides (November 2026). Facts on rules are kept general and were checked against
 // NCA, EBK and Ministry of Education sources; no prices or local statistics without a source.
@@ -7,13 +15,25 @@ import type { Insight } from "./insights";
 export const moreInsights: Insight[] = [
   {
     slug: "perimeter-wall-cost-kenya",
-    title: `Perimeter Wall Cost Kenya 2026: From ${ksh(WALL_RATE_LOW)} a Metre`,
+    title: "Perimeter Wall Cost Kenya 2026: 50 by 100 Plot Prices",
     description:
       `${WALL_RATE_RANGE} a running metre for a 2.4 m wall on a 0.8 m foundation. A 50 × 100 ft plot comes to about KSh 1.1m to 1.3m. What changes the price.`,
     date: "2026-11-04",
     quick:
-      "Perimeter walls are priced per running metre, not per square metre. The price depends on wall height, foundation depth, the type of walling, the gate and the ground on your plot.",
+      `A stone perimeter wall costs ${WALL_RATE_RANGE} a running metre in Kenya. A 50 by 100 ft plot has about ${PLOT_M} m of boundary, so the wall comes to about ${millions(PLOT_M * WALL_RATE_LOW)} to ${millions(PLOT_M * WALL_RATE_HIGH)} before the gate. A precast wall starts at ${ksh(PRECAST_RATE)} a metre, plus transport.`,
     sections: [
+      {
+        heading: "Cost of a perimeter wall for a 50 by 100 plot",
+        body: [
+          `A 50 by 100 ft plot measures about 15 m by 30 m, so the boundary is about ${PLOT_M} m long. These are Redbay's prices for a wall 2.4 m high on a 0.8 m foundation, before the gate:`,
+        ],
+        list: [
+          `Stone wall at ${ksh(WALL_RATE_LOW)} a metre: about ${ksh(PLOT_M * WALL_RATE_LOW)}`,
+          `Stone wall at ${ksh(WALL_RATE_HIGH)} a metre: about ${ksh(PLOT_M * WALL_RATE_HIGH)}`,
+          `Precast wall at ${ksh(PRECAST_RATE)} a metre: about ${ksh(PLOT_M * PRECAST_RATE)}, plus transport`,
+          "Leave out the gate opening, usually 4 to 5 m, and the wall gets a little cheaper",
+        ],
+      },
       {
         heading: "Walls are priced per running metre",
         body: [
@@ -453,9 +473,9 @@ export const moreInsights: Insight[] = [
   },
   {
     slug: "types-of-iron-sheets-kenya",
-    title: "Iron Sheet Types in Kenya: Gauge 28 vs 30 Explained",
+    title: `Iron Sheet Types and Prices Kenya 2026: From ${ksh(SHEET_FROM)}`,
     description:
-      "Corrugated, box profile or tile-look? What gauge 28, 30 and 32 mean, what makes a sheet last, and how to spot thin sheets before you pay.",
+      `Gauge 30 sheets from ${ksh(SHEET_FROM)} a metre, tile profiles in gauge 28 about ${ksh(sheetPrice("europe-tile-g28"))}. Corrugated, box or tile-look, what gauge means and how to spot thin sheets.`,
     date: "2026-11-25",
     quick:
       "Iron sheets in Kenya come in a few profiles (corrugated, box and tile-look) and different gauges, which describe how thick the metal is. Check the gauge, the coating and the maker's marking before you buy.",
@@ -526,6 +546,18 @@ export const moreInsights: Insight[] = [
           "Divide the roof width by the effective cover width to count sheets",
           "Order the right lengths, so you do not cut and waste sheets on site",
           "Add ridge caps and flashings, which are sold separately",
+        ],
+      },
+      {
+        heading: "Iron sheet prices at Redbay",
+        body: [
+          "Roofing sheets are sold by the running metre, cut to the length of your roof. These are Redbay's prices, delivered, with no VAT added:",
+        ],
+        list: [
+          `Corrugated, glossy, gauge 30: ${ksh(sheetPrice("corrugated-glossy-g30"))} a metre`,
+          `Box profile, glossy, gauge 30: ${ksh(sheetPrice("box-profile-glossy-g30"))} a metre`,
+          `Box profile, matte: ${ksh(sheetPrice("box-profile-matte-g30"))} a metre in gauge 30, ${ksh(sheetPrice("box-profile-matte-g28"))} in gauge 28`,
+          `Tile profiles (Europe, Jenga, Classic Brit): ${ksh(sheetPrice("europe-tile-g30"))} a metre in gauge 30, ${ksh(sheetPrice("europe-tile-g28"))} in gauge 28`,
         ],
       },
       {
