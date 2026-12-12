@@ -205,7 +205,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <SectionHead
                 label="Prices"
                 title="Price your waterproofing in seconds"
-                text="APP membrane from KSh 4,800 a 10 m² roll and cementitious kits at KSh 5,000, installed from KSh 200 per m². Enter your area for the rolls or kits you need and an estimate, then get a free quote."
+                text="APP membrane from KSh 6,000 a 10 m² roll and cementitious kits at KSh 6,250, installed from KSh 200 per m². Enter your area for the rolls or kits you need and an estimate, then get a free quote."
               />
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link href="/waterproofing-calculator/" className="inline-flex h-12 items-center rounded-full bg-red px-6 font-semibold text-white hover:bg-red/90">Waterproofing calculator</Link>

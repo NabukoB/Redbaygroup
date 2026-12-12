@@ -222,17 +222,17 @@ import { waterproofingEstimate } from "@/lib/waterproofing-calc";
 describe("waterproofing calculator", () => {
   it("counts APP rolls, primer drums and gas for 40 m²", () => {
     const e = waterproofingEstimate("40", "app3");
-    expect(e.lines.map((l) => [l.qty, l.total])).toEqual([[5, 24_000], [1, 3_500], [1, 3_150]]);
-    expect([e.materials, e.labour, e.total]).toEqual([30_650, 12_000, 42_650]);
+    expect(e.lines.map((l) => [l.qty, l.total])).toEqual([[5, 30_000], [1, 4_400], [1, 3_150]]);
+    expect([e.materials, e.labour, e.total]).toEqual([37_550, 12_000, 49_550]);
   });
   it("prices 5 mm membrane at the 5 mm roll price", () => {
-    expect(waterproofingEstimate("85", "app5").lines[0]).toMatchObject({ qty: 10, total: 55_000 });
+    expect(waterproofingEstimate("85", "app5").lines[0]).toMatchObject({ qty: 10, total: 69_000 });
     expect(waterproofingEstimate("90", "app5").lines[2]).toMatchObject({ qty: 2, total: 6_300 });
   });
   it("counts cementitious kits and charges KSh 200 per m² to install", () => {
     const e = waterproofingEstimate("12", "cementitious");
     expect(e.lines).toHaveLength(1);
-    expect(e.lines[0]).toMatchObject({ qty: 2, total: 10_000 });
+    expect(e.lines[0]).toMatchObject({ qty: 2, total: 12_500 });
     expect(e.labour).toBe(2_400);
   });
   it("treats blanks and nonsense as nothing", () => {
