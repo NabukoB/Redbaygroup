@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/3g83fiwvejrhy.css","style"]
+:HL["/_next/static/chunks/3-9br28-ismak.css","style"]
 :HC["/",""]
 :HL["/projects/nanyuki-baraka-home/finished-front-800.webp","image",{"imageSrcSet":"/projects/nanyuki-baraka-home/finished-front-800.webp 800w, /projects/nanyuki-baraka-home/finished-front-1600.webp 1600w","imageSizes":"(min-width: 768px) 768px, 100vw"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"rental-block-cost-and-payback-kenya","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"O1LgtKEOB4GHBZW67IUUR","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"slsA3QjUynFBZuxBfChkF","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
