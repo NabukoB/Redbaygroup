@@ -108,7 +108,7 @@ export default function ShopPage() {
               <div>
                 <h3 className="text-lg font-semibold tracking-tight">Which waterproofing?</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate">
-                  APP torch-on membrane suits flat roofs, terraces, roof slabs and foundations: 5 mm where it stays exposed, 3 mm where screed, tiles or soil cover it. Prime the slab first. Cementitious coating suits bathrooms, showers, balconies under tiles, water tanks and basement walls, in two coats. Our <Link href="/waterproofing-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">waterproofing calculator</Link> works out the rolls, drums or kits for your area, with installation priced.
+                  APP torch-on membrane suits flat roofs, terraces, roof slabs and foundations: 5 mm where it stays exposed, 3.5 mm where screed, tiles or soil cover it. Prime the slab first. Cementitious coating suits bathrooms, showers, balconies under tiles, water tanks and basement walls, in two coats. Our <Link href="/waterproofing-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4">waterproofing calculator</Link> works out the rolls, drums or kits for your area, with installation priced.
                 </p>
               </div>
               <div>

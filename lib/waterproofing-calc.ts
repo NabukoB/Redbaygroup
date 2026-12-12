@@ -20,7 +20,7 @@ export const INSTALL_CEMENTITIOUS = 200;
 export const MAX_AREA = 5000;
 
 export const systems = [
-  { id: "app3", label: "APP membrane, 3 mm", use: "Under screed, tiles or soil: roof slabs, foundations, balconies to be tiled" },
+  { id: "app35", label: "APP membrane, 3.5 mm", use: "Under screed, tiles or soil: roof slabs, foundations, balconies to be tiled" },
   { id: "app5", label: "APP membrane, 5 mm", use: "Exposed flat roofs and terraces in sun and foot traffic" },
   { id: "cementitious", label: "Cementitious coating", use: "Bathrooms, showers, water tanks, basement walls and planters" },
 ] as const;
@@ -36,10 +36,10 @@ export function waterproofingEstimate(typed: string, system: SystemId) {
       const kits = Math.ceil(area / KIT_COVER_M2);
       lines.push({ item: "Cementitious waterproofing, 25 kg kit", qty: kits, unit: kits === 1 ? "kit" : "kits", each: price("sika-cementitious-kit"), total: kits * price("sika-cementitious-kit") });
     } else {
-      const slug = system === "app3" ? "app-membrane-3mm" : "app-membrane-5mm";
+      const slug = system === "app35" ? "app-membrane-3-5mm" : "app-membrane-5mm";
       const rolls = Math.ceil(area / ROLL_COVER_M2);
       const drums = Math.ceil((area * PRIMER_L_PER_M2) / PRIMER_DRUM_L);
-      lines.push({ item: `APP membrane, ${system === "app3" ? "3" : "5"} mm, 1 × 10 m roll`, qty: rolls, unit: rolls === 1 ? "roll" : "rolls", each: price(slug), total: rolls * price(slug) });
+      lines.push({ item: `APP membrane, ${system === "app35" ? "3.5" : "5"} mm, 1 × 10 m roll`, qty: rolls, unit: rolls === 1 ? "roll" : "rolls", each: price(slug), total: rolls * price(slug) });
       const gas = Math.ceil(rolls / ROLLS_PER_GAS);
       lines.push({ item: "Bitumen primer, 20 litres", qty: drums, unit: drums === 1 ? "drum" : "drums", each: price("bitumen-primer-20l"), total: drums * price("bitumen-primer-20l") });
       lines.push({ item: "Torch gas, 13 kg cylinder", qty: gas, unit: gas === 1 ? "cylinder" : "cylinders", each: GAS_13KG, total: gas * GAS_13KG });

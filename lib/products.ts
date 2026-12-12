@@ -51,14 +51,14 @@ const fence = (slug: string, name: string, detail: string, costs: number[], bran
 // Short name shown on a product card, under the brand
 export function productTitle(p: Product) {
   if (p.litres) return `${p.litres.toLocaleString("en-KE")} litre water tank`;
-  return p.group ? p.name.replace(/, gauge \d+$/, "").replace(/, \d+ ft high$/, "").replace(/, \d+ mm thick$/, "") : p.name;
+  return p.group ? p.name.replace(/, gauge \d+$/, "").replace(/, \d+ ft high$/, "").replace(/, [\d.]+ mm thick$/, "") : p.name;
 }
 
 export const productsUpdated = "December 2026";
 
 export const products: Product[] = [
   // Waterproofing, Redbay prices (December 2026)
-  { slug: "app-membrane-3mm", category: "Waterproofing", brand: "APP membrane", name: "APP torch-on membrane, 1 × 10 m roll, 3 mm thick", litres: 0, price: 6000, unit: "roll", unitLabel: "per 10 m² roll", group: "app-membrane", option: "3 mm", detail: "Bitumen membrane, torched on. 3 mm for roofs, slabs and foundations that get covered by screed, tiles or soil. Torch gas: a 13 kg cylinder lays about 10 rolls", image: "/shop/app-membrane.svg" },
+  { slug: "app-membrane-3-5mm", category: "Waterproofing", brand: "APP membrane", name: "APP torch-on membrane, 1 × 10 m roll, 3.5 mm thick", litres: 0, price: 6000, unit: "roll", unitLabel: "per 10 m² roll", group: "app-membrane", option: "3.5 mm", detail: "Bitumen membrane, torched on. 3.5 mm for roofs, slabs and foundations that get covered by screed, tiles or soil. Torch gas: a 13 kg cylinder lays about 10 rolls", image: "/shop/app-membrane.svg" },
   { slug: "app-membrane-5mm", category: "Waterproofing", brand: "APP membrane", name: "APP torch-on membrane, 1 × 10 m roll, 5 mm thick", litres: 0, price: 6900, unit: "roll", unitLabel: "per 10 m² roll", group: "app-membrane", option: "5 mm", detail: "Bitumen membrane, torched on. 5 mm for flat roofs and terraces left exposed to sun and foot traffic. Torch gas: a 13 kg cylinder lays about 10 rolls", image: "/shop/app-membrane.svg" },
   { slug: "bitumen-primer-20l", category: "Waterproofing", brand: "Primer", name: "Bitumen primer, 20 litres", litres: 0, price: 4400, unitLabel: "per 20 L drum", detail: "Brushed on the clean, dry slab before the membrane goes down. One drum primes about 65 m²", image: "/shop/primer-drum.svg" },
   { slug: "sika-cementitious-kit", category: "Waterproofing", brand: "Sika", name: "Sika cementitious waterproofing, 25 kg kit", litres: 0, price: 6250, unitLabel: "per 25 kg kit", detail: "Powder and liquid mixed and brushed on in two coats. For bathrooms, balconies, water tanks and basement walls. One kit covers about 6.5 m²", image: "/shop/cementitious-kit.svg" },

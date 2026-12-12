@@ -8,7 +8,7 @@ import { MAX_AREA, systems, waterproofingEstimate, type SystemId } from "@/lib/w
 // Area and system in, rolls / drums / kits and an estimate out, then a free quote on WhatsApp.
 export function WaterproofingCalculator() {
   const [area, setArea] = useState("40");
-  const [system, setSystem] = useState<SystemId>("app3");
+  const [system, setSystem] = useState<SystemId>("app35");
   const e = waterproofingEstimate(area, system);
   const chosen = systems.find((s) => s.id === system)!;
   const message = `Hello Redbay Group, I used your waterproofing calculator: about ${e.area} m² with ${chosen.label}. Materials ${ksh(e.materials)} (${e.lines.map((l) => `${l.qty} ${l.unit}`).join(", ")}), installation ${ksh(e.labour)}, total ${ksh(e.total)}. Please send a free quote. My site is in: `;

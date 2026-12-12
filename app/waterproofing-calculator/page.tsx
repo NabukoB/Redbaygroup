@@ -31,7 +31,7 @@ const included = [
 const faqs = [
   {
     q: "Which waterproofing should I choose?",
-    a: "Use APP torch-on membrane for flat roofs, terraces, roof slabs and foundations. Take 5 mm if it stays exposed to sun and foot traffic, and 3 mm if it will be covered by screed, tiles or soil. Use cementitious coating for bathrooms, showers, balconies under tiles, water tanks and basement walls.",
+    a: "Use APP torch-on membrane for flat roofs, terraces, roof slabs and foundations. Take 5 mm if it stays exposed to sun and foot traffic, and 3.5 mm if it will be covered by screed, tiles or soil. Use cementitious coating for bathrooms, showers, balconies under tiles, water tanks and basement walls.",
   },
   {
     q: "How many APP rolls for a 50 m² roof?",
