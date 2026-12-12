@@ -861,9 +861,9 @@ export const moreInsights: Insight[] = [
   },
   {
     slug: "precast-house-construction-kenya",
-    title: "Precast Houses in Kenya: Cost, Speed and What to Check",
+    title: "Precast Houses in Kenya: Prices and What to Check",
     description:
-      "Precast houses and perimeter walls in Kenya: what a quote covers and leaves out, reported costs, how fast the shell goes up, and how Redbay builds them.",
+      "Precast houses and perimeter walls in Kenya: average prices for panels, posts and slabs, what a quote covers and leaves out, and how Redbay builds them.",
     date: "2026-12-12",
     quick:
       "Yes, you can build with precast in Kenya, and Redbay builds precast houses and precast perimeter walls. The walls, slabs and beams are made in a factory and joined on your site, so the shell can go up in days. Some precast firms build the whole house, others only supply the parts, so check exactly what a quote covers before you compare prices.",
@@ -878,7 +878,7 @@ export const moreInsights: Insight[] = [
       {
         heading: "Why everyone is asking about it",
         body: [
-          "The method became widely known when the house for the family of the late marathon runner Kelvin Kiptum went up in about seven days in February 2024, as reported by Kenyans.co.ke. Precast factories now post their houses online, and one widely shared example is Floor Decor Kenya, which was reported in 2024 to deliver a three-bedroom, two-bathroom shell in 12 days for about KSh 950,000.",
+          "The method became widely known when the house for the family of the late marathon runner Kelvin Kiptum went up in about seven days in February 2024. Since then precast houses have been shared widely online, with three-bedroom shells advertised as going up in under two weeks.",
           "Speed is the real selling point. A stone or block shell takes weeks of walling, curing and propping. Precast walls go up in days because the concrete has already cured in the factory.",
         ],
       },
@@ -901,10 +901,26 @@ export const moreInsights: Insight[] = [
         ],
       },
       {
-        heading: "What a precast house costs",
+        heading: "Average prices for precast materials",
         body: [
-          "Published figures are mostly for the shell. Money254 reported a 121 m² precast bungalow shell at about KSh 1.5 million, with about KSh 1 million more for the inside finishes. The Floor Decor figure above is also a shell price.",
-          "The saving is in the walls and the time. The roof, doors, windows, wiring, plumbing and finishes cost about the same whichever walls you use. So compare like with like: take the factory quote for the panels, add a priced list of everything around them, and put that total next to a stone or block price for the same plan.",
+          "These are typical supply prices from Kenyan precast suppliers' published lists in 2025 and 2026. They change with the supplier, the size and the distance from the factory, so use them to plan and get a current quote before you buy.",
+        ],
+        list: [
+          "Wall panel, about 0.6 m wide and 2 to 3 m high: KSh 1,800 to 3,000 each, depending on height and thickness",
+          "Wall panels by area: about KSh 2,000 to 3,500 per m² of wall",
+          "Concrete posts (H-columns) that hold the panels: KSh 1,500 to 5,500 each, depending on height",
+          "Precast perimeter wall, panels and posts put up: about KSh 2,700 to 4,000 a metre for a standard height, before transport and any razor wire",
+          "Labour to put up a precast fence only: about KSh 500 to 2,000 a metre, depending on the region",
+          "Beam-and-block floor or roof slab (precast T-beams with blocks between them): about KSh 2,800 to 4,500 per m²",
+          "Transport: about KSh 15,000 to 35,000 a lorry load (about 24 panels) around Nairobi and the coast, and more for far counties",
+          "Walls for a two-bedroom house: about 80 panels, roughly KSh 180,000 to 210,000 for the panels and posts alone",
+        ],
+      },
+      {
+        heading: "What a whole precast house costs",
+        body: [
+          "Advertised precast prices are mostly for the shell: foundation, walls and sometimes the roof. A simple two-bedroom shell is commonly priced at under KSh 1 million, and a three-bedroom bungalow shell at around KSh 1 to 1.5 million, before finishes.",
+          "Finishes add a large share on top: on a modest house, often about two-thirds of the shell price again. The saving is in the walls and the time. The roof, doors, windows, wiring, plumbing and finishes cost about the same whichever walls you use. So compare like with like: take the factory quote for the panels, add a priced list of everything around them, and put that total next to a stone or block price for the same plan.",
           "We price both for you from the same drawings, so you can see the real difference before you choose.",
         ],
       },
