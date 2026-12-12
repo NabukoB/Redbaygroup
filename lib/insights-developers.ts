@@ -223,6 +223,7 @@ export const developerInsights: Insight[] = [
       },
     ],
     related: [
+      { label: "Precast houses in Kenya", href: "/insights/precast-house-construction-kenya/" },
       { label: "Hostels and student housing", href: "/developers/hostels-and-student-housing/" },
       { label: "Rental block calculator", href: "/rental-block-calculator/" },
       { label: "Planning a rental block: units and services", href: "/insights/planning-a-rental-block-units-and-services-kenya/" },

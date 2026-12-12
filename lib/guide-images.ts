@@ -63,6 +63,7 @@ export const guideImages: Record<string, GuideImage> = {
   "perimeter-walls-what-to-know": p("nanyuki-perimeter-wall", "finished-wall", "Finished perimeter wall in Nanyuki"),
   "adding-a-floor-to-an-existing-house-kenya": p("kibwezi-maisonette", "two-storey-shell", "Two-storey shell after the formwork was struck, with the first-floor walls complete"),
   // Materials compared
+  "precast-house-construction-kenya": panel("clipboard", "Building with precast"),
   "machine-cut-stone-vs-blocks": p("nanyuki-baraka-home", "walling", "Machine-cut stone walling at ground floor with slab formwork in place"),
   "types-of-iron-sheets-kenya": p("tala-bungalow-shell", "finished-roof", "Bungalow in Tala with a grey stone-coated tile hipped roof"),
   "septic-tank-or-biodigester": panel("tank", "Septic tank or biodigester"),

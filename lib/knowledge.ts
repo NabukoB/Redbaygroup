@@ -113,7 +113,7 @@ export const topics: Topic[] = [
     title: "Construction materials compared",
     seoTitle: "Construction Materials Compared in Kenya",
     seoDescription:
-      "Construction materials compared for Kenya: machine-cut stone against blocks, iron sheet types, and septic tanks against biodigesters.",
+      "Construction materials compared for Kenya: machine-cut stone against blocks, precast houses, iron sheet types, and septic tanks against biodigesters.",
     intro:
       "Side-by-side comparisons of the materials and systems homeowners ask about most, so you can choose on facts rather than on the loudest salesperson.",
     guides: [
@@ -122,6 +122,7 @@ export const topics: Topic[] = [
       "septic-tank-or-biodigester",
       "cement-sand-and-ballast-what-to-check",
       "timber-or-steel-roof-trusses-kenya",
+      "precast-house-construction-kenya",
     ],
     help: [
       { label: "Bill of quantities service", text: "Materials priced with quantities, so supplier quotes compare fairly.", href: "/bill-of-quantities-service/" },
@@ -271,6 +272,7 @@ export const guideHelp: Record<string, Help[]> = {
   "paying-your-contractor-stage-by-stage-kenya": [checklist, boq, pm],
   "site-supervision-mistakes-homeowners-make": [pm, audits, checklist],
   "gypsum-ceiling-cost-kenya": [interiors, quote],
+  "precast-house-construction-kenya": [boq, quote, drawings, houseCalc],
   "gypsum-ceilings-where-they-work": [interiors, quote],
   "how-to-read-a-bill-of-quantities": [boq, checklist],
   "does-your-quotation-include-everything": [boq, checklist, audits],

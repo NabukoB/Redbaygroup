@@ -678,6 +678,7 @@ export const moreInsights: Insight[] = [
       },
     ],
     related: [
+      { label: "Precast houses in Kenya", href: "/insights/precast-house-construction-kenya/" },
       { label: "Stone and block two-storey home, Kamulu", href: "/projects/kamulu-roofing-shell/" },
       { label: "Two-storey house shell, Kikuyu", href: "/projects/kikuyu-house/" },
       { label: "Perimeter wall in Kikuyu", href: "/projects/kikuyu-perimeter-wall/" },
@@ -855,6 +856,104 @@ export const moreInsights: Insight[] = [
       { label: "Redbay Energy: solar and wind", href: "/companies/energy/" },
       { label: "Net metering in Kenya", href: "/insights/net-metering-kenya/" },
       { label: "Solar power for schools", href: "/insights/solar-for-schools-kenya/" },
+    ],
+  },
+  {
+    slug: "precast-house-construction-kenya",
+    title: "Precast Houses in Kenya: Cost, Speed and What to Check",
+    description:
+      "Precast houses in Kenya: what the factory supplies, what it leaves out, reported costs, how fast the shell goes up, and how we build the rest of the house.",
+    date: "2026-12-12",
+    quick:
+      "Yes, you can build with precast in Kenya, and Redbay builds them. The walls, slabs and beams are made in a factory and joined on your site, so the shell can go up in days. The factory price usually covers the panels only. Someone still has to prepare the site, lay the foundation, assemble, roof, wire, plumb and finish the house. That is the part we build.",
+    sections: [
+      {
+        heading: "What a precast house is",
+        body: [
+          "A precast house is built from concrete parts made in a factory instead of walls laid stone by stone on site. Wall panels arrive with the door and window openings already formed, and often with pipes for the wiring cast in. A lorry delivers them, a crew lifts them into place, and the joints are fixed and sealed.",
+          "The same idea covers precast columns, beams, floor slabs and foundation beams. A related system uses polystyrene (EPS) panels with a steel mesh, sprayed with concrete on site.",
+        ],
+      },
+      {
+        heading: "Why everyone is asking about it",
+        body: [
+          "The method became widely known when the house for the family of the late marathon runner Kelvin Kiptum went up in about seven days in February 2024, as reported by Kenyans.co.ke. Precast factories now post their houses online, and one widely shared example is Floor Decor Kenya, which was reported in 2024 to deliver a three-bedroom, two-bathroom shell in 12 days for about KSh 950,000.",
+          "Speed is the real selling point. A stone or block shell takes weeks of walling, curing and propping. Precast walls go up in days because the concrete has already cured in the factory.",
+        ],
+      },
+      {
+        heading: "What the factory price covers, and what it does not",
+        body: [
+          "Read a precast quote carefully. Floor Decor Kenya itself explains that it makes the house parts in its factory to the agreed quotation and your approved drawings, and that its scope ends at the factory. That is normal for precast makers. The rest of the house is a separate job.",
+          "Check who pays for each of these. On many precast jobs they are not in the panel price:",
+        ],
+        list: [
+          "Clearing the site, setting out and levelling",
+          "The foundation or ground slab, unless you buy a precast foundation",
+          "Transport, offloading and any crane hire",
+          "The crew that assembles and seals the panels",
+          "The roof: trusses, iron sheets, gutters and fascia",
+          "Doors, windows and burglar proofing",
+          "Plumbing, wiring, ceilings, tiles and paint",
+          "Water tank, septic tank or soak pit, and the outside works",
+          "Drawings, county approval, the engineer's sign-off and site supervision",
+        ],
+      },
+      {
+        heading: "What a precast house costs",
+        body: [
+          "Published figures are mostly for the shell. Money254 reported a 121 m² precast bungalow shell at about KSh 1.5 million, with about KSh 1 million more for the inside finishes. The Floor Decor figure above is also a shell price.",
+          "The saving is in the walls and the time. The roof, doors, windows, wiring, plumbing and finishes cost about the same whichever walls you use. So compare like with like: take the factory quote for the panels, add a priced list of everything around them, and put that total next to a stone or block price for the same plan.",
+          "We price both for you from the same drawings, so you can see the real difference before you choose.",
+        ],
+      },
+      {
+        heading: "When precast makes sense, and when it does not",
+        body: ["Precast suits some jobs better than others."],
+        list: [
+          "Good fit: several identical units, such as rentals, hostels or an estate, where the same panels repeat",
+          "Good fit: a tight deadline, or a site where walling labour, stone or water are hard to get",
+          "Good fit: a simple, regular plan on a level plot",
+          "Think twice: a one-off design with many angles, curves or changes of level",
+          "Think twice: a steep plot that needs retaining walls, or a road a loaded lorry cannot reach",
+          "Think twice: plans to add a floor later. Most panel bungalows are not designed to carry one unless the engineer allows for it from the start",
+          "Check first: if you are using a mortgage or construction loan, ask your bank and valuer before you commit. Lenders and insurers in Kenya are still cautious about some alternative building methods",
+        ],
+      },
+      {
+        heading: "What to check before you pay a deposit",
+        body: ["Before you pay anyone for precast parts, make sure you have answers to these:"],
+        list: [
+          "Approved drawings that show the precast system, not a stone design with precast added later",
+          "A structural engineer's sign-off for the panels, the joints and the foundation",
+          "A factory quote that lists every panel, beam and slab, with the openings in the right places",
+          "In writing, who transports, offloads, assembles and seals the joints",
+          "How the joints are waterproofed, so rain does not get in where panels meet",
+          "Where the pipes for sockets, switches and plumbing are cast in, because they are hard to move later",
+          "That a delivery lorry, and a crane if needed, can reach and turn on your plot",
+          "Your bank's and insurer's written acceptance if you are borrowing",
+        ],
+      },
+      {
+        heading: "How Redbay builds a precast house",
+        body: [
+          "We build everything around the panels, working with the precast factory you choose. If you have not chosen one yet, we help you compare quotes.",
+        ],
+        list: [
+          "Site visit: we check access, levels and the soil before anything is ordered",
+          "A priced bill of quantities for everything around the panels, and a stone or block price for the same plan if you want to compare",
+          "Foundation or ground slab built to the factory's setting-out",
+          "Receiving and checking the panels, then assembly and joint sealing with the factory crew",
+          "Roof, doors and windows, plumbing, wiring, ceilings and finishes",
+          "Water tank, septic tank and outside works, with site supervision throughout",
+        ],
+      },
+    ],
+    related: [
+      { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
+      { label: "Machine-cut stone vs blocks", href: "/insights/machine-cut-stone-vs-blocks/" },
+      { label: "Does your quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
+      { label: "Bill of quantities service", href: "/bill-of-quantities-service/" },
     ],
   },
 ];
