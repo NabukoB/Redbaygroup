@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/3-9br28-ismak.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"slsA3QjUynFBZuxBfChkF","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"hDg4VpR2Iict0wOebzE7X","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
