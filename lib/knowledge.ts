@@ -78,6 +78,7 @@ export const topics: Topic[] = [
     ],
     help: [
       { label: "Waterproofing service", text: "Flat roofs, bathrooms, balconies, tanks and basements, found and fixed.", href: "/services/waterproofing/" },
+      { label: "Waterproofing calculator", text: "Rolls, primer or kits for your area, with materials and installation priced.", href: "/waterproofing-calculator/" },
       { label: "Roofing service", text: "New roofs and repairs, from iron sheets to flat roofs.", href: "/services/roofing/" },
       { label: "Roofing sheets calculator", text: "How many iron sheets your roof needs.", href: "/roofing-sheets-calculator/" },
     ],

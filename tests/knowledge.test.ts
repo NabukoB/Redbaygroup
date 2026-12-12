@@ -9,7 +9,7 @@ import { companies } from "@/lib/site";
 
 const known = new Set([
   "/", "/projects/", "/designs/", "/services/", "/get-a-quote/", "/bill-of-quantities-service/", "/site-supervision/", "/building-inspection/", "/book-a-site-visit/",
-  "/house-cost-calculator/", "/developers/", "/rental-block-calculator/", "/building-with-a-construction-loan/", "/developers/rental-blocks/", "/developers/hostels-and-student-housing/", "/developers/schools-and-institutions/", "/developers/gated-plots-and-site-works/", "/build-in-kenya-from-abroad/", "/hybrid-solar-wind-systems/", "/building-materials-calculator/", "/capability-statement/", "/privacy/", "/contractor-checklist/", "/perimeter-wall-calculator/", "/roofing-sheets-calculator/", "/shop/",
+  "/house-cost-calculator/", "/developers/", "/rental-block-calculator/", "/building-with-a-construction-loan/", "/developers/rental-blocks/", "/developers/hostels-and-student-housing/", "/developers/schools-and-institutions/", "/developers/gated-plots-and-site-works/", "/build-in-kenya-from-abroad/", "/hybrid-solar-wind-systems/", "/building-materials-calculator/", "/capability-statement/", "/privacy/", "/contractor-checklist/", "/perimeter-wall-calculator/", "/roofing-sheets-calculator/", "/waterproofing-calculator/", "/shop/",
   ...services.map((s) => `/services/${s.slug}/`),
   ...companies.map((c) => `/companies/${c.slug}/`),
 ]);
@@ -45,7 +45,7 @@ describe("knowledge hub", () => {
   });
   it("has a share image for every guide, topic and page that names one", () => {
     const names = [
-      "hub", "contractor-checklist", "roofing-sheets-calculator", "house-cost-calculator", "perimeter-wall-calculator", "build-in-kenya-from-abroad", "hybrid-solar-wind-systems", "building-materials-calculator", "capability-statement", "site-supervision", "building-inspection", "book-a-site-visit",
+      "hub", "contractor-checklist", "roofing-sheets-calculator", "waterproofing-calculator", "house-cost-calculator", "perimeter-wall-calculator", "build-in-kenya-from-abroad", "hybrid-solar-wind-systems", "building-materials-calculator", "capability-statement", "site-supervision", "building-inspection", "book-a-site-visit",
       ...topics.map((t) => `t-${t.slug}`),
       ...insights.map((i) => `g-${i.slug}`),
     ];

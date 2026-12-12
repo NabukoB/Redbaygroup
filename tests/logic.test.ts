@@ -217,3 +217,24 @@ describe("site visit form message", () => {
     }
   });
 });
+
+import { waterproofingEstimate } from "@/lib/waterproofing-calc";
+describe("waterproofing calculator", () => {
+  it("counts APP rolls and primer drums for 40 m²", () => {
+    const e = waterproofingEstimate("40", "app3");
+    expect(e.lines.map((l) => [l.qty, l.total])).toEqual([[5, 30_000], [1, 4_000]]);
+    expect([e.materials, e.labour, e.total]).toEqual([34_000, 12_000, 46_000]);
+  });
+  it("prices 5 mm membrane at the 5 mm roll price", () => {
+    expect(waterproofingEstimate("85", "app5").lines[0]).toMatchObject({ qty: 10, total: 70_000 });
+  });
+  it("counts cementitious kits and charges KSh 200 per m² to install", () => {
+    const e = waterproofingEstimate("12", "cementitious");
+    expect(e.lines).toHaveLength(1);
+    expect(e.lines[0]).toMatchObject({ qty: 2, total: 11_000 });
+    expect(e.labour).toBe(2_400);
+  });
+  it("treats blanks and nonsense as nothing", () => {
+    for (const t of ["", "abc", "-5"]) expect(waterproofingEstimate(t, "app3")).toMatchObject({ area: 0, total: 0, lines: [] });
+  });
+});

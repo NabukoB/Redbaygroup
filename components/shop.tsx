@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 import { ksh } from "@/lib/wall";
 
 const categories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
-const addOns = ["Base for the tank", "Tank and tap installation", "Plumbing", "Roof fixing by our team", "Ridge caps and flashings", "Chain link fence put up by our team (treated poles in concrete, barbed wire)"];
+const addOns = ["Base for the tank", "Tank and tap installation", "Plumbing", "Roof fixing by our team", "Ridge caps and flashings", "Chain link fence put up by our team (treated poles in concrete, barbed wire)", "Waterproofing installed by our team"];
 const slugify = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const perMetre = (p: Product) => p.unit === "metre";
 const MAX_METRES = 5000;

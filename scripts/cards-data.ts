@@ -5,6 +5,7 @@ import { topicOf, topics } from "../lib/knowledge";
 const cards = [
   { file: "hub", kicker: "Redbay Group", title: "Construction Knowledge Hub" },
   { file: "roofing-sheets-calculator", kicker: "Calculator", title: "How many iron sheets does your roof need?" },
+  { file: "waterproofing-calculator", kicker: "Calculator", title: "How much waterproofing do you need?" },
   { file: "house-cost-calculator", kicker: "Calculator", title: "What does it cost to build your house?" },
   { file: "perimeter-wall-calculator", kicker: "Calculator", title: "What will your perimeter wall cost?" },
   { file: "capability-statement", kicker: "For institutions", title: "Redbay capability statement" },

@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/shop/", 0.9, changed("app/shop/page.tsx", "components/shop.tsx", "lib/products.ts")),
     page("/perimeter-wall-calculator/", 0.9, changed("app/perimeter-wall-calculator/page.tsx", "lib/wall.ts")),
     page("/roofing-sheets-calculator/", 0.8, changed("app/roofing-sheets-calculator/page.tsx", "lib/roofing-calc.ts")),
+    page("/waterproofing-calculator/", 0.8, changed("app/waterproofing-calculator/page.tsx", "lib/waterproofing-calc.ts")),
     page("/privacy/", 0.3, changed("app/privacy/page.tsx")),
     page("/capability-statement/", 0.7, changed("app/capability-statement/page.tsx")),
     page("/building-materials-calculator/", 0.8, changed("app/building-materials-calculator/page.tsx")),

@@ -199,6 +199,22 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </section>
         )}
 
+        {s.slug === "waterproofing" && (
+          <section className="border-t border-line py-20">
+            <div className={`${wrap} text-center`}>
+              <SectionHead
+                label="Prices"
+                title="Price your waterproofing in seconds"
+                text="APP membrane from KSh 6,000 a 10 m² roll and cementitious kits at KSh 5,500, installed from KSh 200 per m². Enter your area for the rolls or kits you need and an estimate, then get a free quote."
+              />
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href="/waterproofing-calculator/" className="inline-flex h-12 items-center rounded-full bg-red px-6 font-semibold text-white hover:bg-red/90">Waterproofing calculator</Link>
+                <Link href="/shop/?c=waterproofing" className="inline-flex h-12 items-center rounded-full bg-mist px-6 font-semibold text-charcoal-deep hover:bg-line">Buy materials</Link>
+              </div>
+            </div>
+          </section>
+        )}
+
         <CtaPanel
           title={`Need ${s.name.toLowerCase()}?`}
           text="Send the location, photos if you have them, and a rough size. We will tell you what is needed and give you a fixed quote."
