@@ -922,8 +922,8 @@ export const moreInsights: Insight[] = [
           "Our prices for building with precast, with the panels, posts, labour and supervision included. Transport is extra, because it depends on how far your site is from the factory. No VAT is added.",
         ],
         list: [
-          "Precast perimeter wall, 2.4 m high, put up: from KSh 8,500 a metre",
-          "A 50 × 100 ft plot (about 88 m of wall after the gate): about KSh 750,000, against about KSh 1.1 to 1.28 million for the same wall in stone",
+          "Precast perimeter wall, 2.4 m high, put up: from KSh 8,600 a metre",
+          "A 50 × 100 ft plot (about 88 m of wall after the gate): about KSh 760,000, against about KSh 1.1 to 1.28 million for the same wall in stone",
           "Precast house shell with a suspended floor (T-beams and infills), walls and roof: from KSh 16,500 per m² of floor",
           "Shell with windows and a steel door: from KSh 18,500 per m²",
           "Complete house to our standard finish: from KSh 42,000 per m², against KSh 45,000 to 50,000 in stone",

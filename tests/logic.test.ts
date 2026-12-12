@@ -45,9 +45,9 @@ describe("where a visit came from", () => {
     expect(visit({ referrer: "https://google.example.com/" })).toBe("other-site");
   });
 
-  it("prices a precast wall at KSh 8,500 a metre, with transport counted in lorries", () => {
-    expect([PRECAST_RATE, PRECAST_LORRY]).toEqual([8500, 16500]);
-    expect(precastEstimate("88")).toMatchObject({ metres: 88, price: 748_000, lorries: 2, transport: 33_000 });
+  it("prices a precast wall at KSh 8,600 a metre, with transport counted in lorries", () => {
+    expect([PRECAST_RATE, PRECAST_LORRY]).toEqual([8600, 16500]);
+    expect(precastEstimate("88")).toMatchObject({ metres: 88, price: 756_800, lorries: 2, transport: 33_000 });
     expect(precastEstimate("45")).toMatchObject({ lorries: 1 });
     expect(precastEstimate("")).toMatchObject({ price: 0, lorries: 0, transport: 0 });
   });

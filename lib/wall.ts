@@ -24,7 +24,7 @@ export function wallEstimate(typed: string) {
 
 // Precast perimeter wall, 2.4 m high: posts in concrete footings with panels between them.
 // KSh a running metre put up, transport extra (Redbay cost ÷ 0.8, December 2026)
-export const PRECAST_RATE = 8500;
+export const PRECAST_RATE = 8600;
 // One lorry carries panels and posts for about 45 m of wall; KSh a lorry within Nairobi
 export const PRECAST_METRES_PER_LORRY = 45;
 export const PRECAST_LORRY = 16500;
