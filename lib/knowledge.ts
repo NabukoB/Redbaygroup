@@ -272,7 +272,7 @@ export const guideHelp: Record<string, Help[]> = {
   "paying-your-contractor-stage-by-stage-kenya": [checklist, boq, pm],
   "site-supervision-mistakes-homeowners-make": [pm, audits, checklist],
   "gypsum-ceiling-cost-kenya": [interiors, quote],
-  "precast-house-construction-kenya": [boq, quote, drawings, houseCalc],
+  "precast-house-construction-kenya": [boq, quote, houseCalc, { label: "Perimeter wall calculator", text: "An instant estimate from your boundary length.", href: "/perimeter-wall-calculator/" }],
   "gypsum-ceilings-where-they-work": [interiors, quote],
   "how-to-read-a-bill-of-quantities": [boq, checklist],
   "does-your-quotation-include-everything": [boq, checklist, audits],

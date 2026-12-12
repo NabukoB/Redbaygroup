@@ -99,6 +99,7 @@ export const moreInsights: Insight[] = [
       },
     ],
     related: [
+      { label: "Precast houses and perimeter walls", href: "/insights/precast-house-construction-kenya/" },
       { label: "Perimeter wall calculator: get an instant estimate", href: "/perimeter-wall-calculator/" },
       { label: "Finished perimeter wall and gate, Nanyuki", href: "/projects/nanyuki-perimeter-wall/" },
       { label: "Perimeter wall in Karen", href: "/projects/karen-perimeter-wall/" },
@@ -862,10 +863,10 @@ export const moreInsights: Insight[] = [
     slug: "precast-house-construction-kenya",
     title: "Precast Houses in Kenya: Cost, Speed and What to Check",
     description:
-      "Precast houses in Kenya: what the factory supplies, what it leaves out, reported costs, how fast the shell goes up, and how we build the rest of the house.",
+      "Precast houses and perimeter walls in Kenya: what a quote covers and leaves out, reported costs, how fast the shell goes up, and how Redbay builds them.",
     date: "2026-12-12",
     quick:
-      "Yes, you can build with precast in Kenya, and Redbay builds them. The walls, slabs and beams are made in a factory and joined on your site, so the shell can go up in days. The factory price usually covers the panels only. Someone still has to prepare the site, lay the foundation, assemble, roof, wire, plumb and finish the house. That is the part we build.",
+      "Yes, you can build with precast in Kenya, and Redbay builds precast houses and precast perimeter walls. The walls, slabs and beams are made in a factory and joined on your site, so the shell can go up in days. Some precast firms build the whole house, others only supply the parts, so check exactly what a quote covers before you compare prices.",
     sections: [
       {
         heading: "What a precast house is",
@@ -884,8 +885,8 @@ export const moreInsights: Insight[] = [
       {
         heading: "What the factory price covers, and what it does not",
         body: [
-          "Read a precast quote carefully. Floor Decor Kenya itself explains that it makes the house parts in its factory to the agreed quotation and your approved drawings, and that its scope ends at the factory. That is normal for precast makers. The rest of the house is a separate job.",
-          "Check who pays for each of these. On many precast jobs they are not in the panel price:",
+          "Read a precast quote carefully. Some precast firms build the whole house. Others, or the same firm on a supply-only quote, make the parts to your approved drawings and leave the rest of the house to you and your contractor. A low price often means a supply-only or shell-only quote.",
+          "Check who pays for each of these. On a supply-only or shell-only quote they are usually not in the price:",
         ],
         list: [
           "Clearing the site, setting out and levelling",
@@ -935,9 +936,16 @@ export const moreInsights: Insight[] = [
         ],
       },
       {
+        heading: "Precast perimeter walls",
+        body: [
+          "Precast also works for boundary walls. Concrete posts are set in concrete footings and precast panels slide in between them, so a long wall goes up much faster than stone and needs no plaster on the panels.",
+          "Check the panel height and thickness, how deep the posts go, and whether the top is finished with a coping or razor wire. On soft or sloping ground the posts need deeper footings. We build both precast and stone perimeter walls and can price them side by side for your boundary.",
+        ],
+      },
+      {
         heading: "How Redbay builds a precast house",
         body: [
-          "We build everything around the panels, working with the precast factory you choose. If you have not chosen one yet, we help you compare quotes.",
+          "We build the whole precast house, or build everything around the panels if you have already bought them from a factory. If you have not chosen a supplier yet, we help you compare quotes.",
         ],
         list: [
           "Site visit: we check access, levels and the soil before anything is ordered",
@@ -952,6 +960,7 @@ export const moreInsights: Insight[] = [
     related: [
       { label: "Cost of building a house per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
       { label: "Machine-cut stone vs blocks", href: "/insights/machine-cut-stone-vs-blocks/" },
+      { label: "Perimeter wall cost in Kenya", href: "/insights/perimeter-wall-cost-kenya/" },
       { label: "Does your quotation include everything?", href: "/insights/does-your-quotation-include-everything/" },
       { label: "Bill of quantities service", href: "/bill-of-quantities-service/" },
     ],
