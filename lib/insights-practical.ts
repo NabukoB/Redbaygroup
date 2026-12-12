@@ -759,13 +759,20 @@ export const practicalInsights: Insight[] = [
   },
   {
     slug: "how-many-blocks-and-bags-of-cement-for-a-house",
-    title: "How Many Blocks and Bags of Cement for a House?",
+    title: "How Many Blocks Does a Bag of Cement Lay? House Guide",
     description:
-      "12.5 blocks per m² of wall and about 34 bags of cement for 5 m³ of concrete. The simple formulas builders use for blocks, cement, sand and ballast.",
+      "One 50 kg bag of cement lays about 50 to 65 blocks. A wall needs 12.5 blocks per m², and 5 m³ of concrete about 34 bags. The simple formulas.",
     date: "2026-11-26",
     quick:
-      "A 400 × 200 mm block covers 0.08 m² of wall, so you need about 12.5 blocks per square metre, plus about 5% for breakage. Concrete is worked out by volume, then split into cement, sand and ballast by the mix.",
+      "One 50 kg bag of cement lays about 50 to 65 blocks of 400 × 200 mm, depending on the mortar mix and wall thickness. A wall needs about 12.5 blocks per square metre, plus about 5% for breakage. Concrete is worked out by volume, then split into cement, sand and ballast by the mix.",
     sections: [
+      {
+        heading: "How many blocks one bag of cement lays",
+        body: [
+          "One 50 kg bag of cement lays about 50 to 65 blocks of 400 × 200 mm. Mortar uses roughly 0.03 cubic metres per square metre of a 200 mm wall, including waste. A 1 : 4 mortar mix gets about 50 to 55 blocks from a bag, and a weaker 1 : 6 mix about 60 to 65. Thinner 150 mm walls use less mortar, so a bag goes a little further.",
+          "So 1,000 blocks need about 15 to 20 bags of cement for laying, plus sand at roughly four to six times the cement by volume. This is for laying only: plaster, screed and concrete need their own cement, worked out below.",
+        ],
+      },
       {
         heading: "Start with the wall area",
         body: [
