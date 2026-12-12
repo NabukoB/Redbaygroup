@@ -4,7 +4,7 @@ import { CtaPanel, Footer, Nav, PageHero, SectionHead, wrap } from "@/components
 import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
 import { WaterproofingCalculator } from "@/components/waterproofing-calculator";
-import { INSTALL_APP, INSTALL_CEMENTITIOUS, KIT_COVER_M2, ROLL_COVER_M2 } from "@/lib/waterproofing-calc";
+import { INSTALL_APP, ROLLS_PER_GAS, INSTALL_CEMENTITIOUS, KIT_COVER_M2, ROLL_COVER_M2 } from "@/lib/waterproofing-calc";
 import { ksh } from "@/lib/wall";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -21,6 +21,7 @@ export const metadata = pageMeta({
 
 const included = [
   `APP membrane rolls are 1 m by 10 m. After the side and end overlaps, we count about ${ROLL_COVER_M2} m² of cover per roll`,
+  `Gas to torch the membrane: one 13 kg cylinder lays about ${ROLLS_PER_GAS} rolls`,
   "Bitumen primer at about 0.3 litres per m², so one 20 litre drum primes about 65 m²",
   `Cementitious waterproofing goes on in two coats, about 3.5 kg per m², so one 25 kg kit covers about ${KIT_COVER_M2} m²`,
   `Installation at ${ksh(INSTALL_APP)} per m² for APP membrane and ${ksh(INSTALL_CEMENTITIOUS)} per m² for cementitious coating`,
