@@ -21,3 +21,16 @@ export function wallEstimate(typed: string) {
   const metres = Math.min(Math.max(Number(typed) || 0, 0), MAX_METRES);
   return { metres, low: metres * WALL_RATE_LOW, high: metres * WALL_RATE_HIGH, tooLong: Number(typed) > MAX_METRES };
 }
+
+// Precast perimeter wall, 2.4 m high: posts in concrete footings with panels between them.
+// KSh a running metre put up, transport extra (Redbay cost ÷ 0.8, December 2026)
+export const PRECAST_RATE = 8500;
+// One lorry carries panels and posts for about 45 m of wall; KSh a lorry within Nairobi
+export const PRECAST_METRES_PER_LORRY = 45;
+export const PRECAST_LORRY = 16500;
+
+export function precastEstimate(typed: string) {
+  const { metres, tooLong } = wallEstimate(typed);
+  const lorries = metres > 0 ? Math.ceil(metres / PRECAST_METRES_PER_LORRY) : 0;
+  return { metres, price: metres * PRECAST_RATE, lorries, transport: lorries * PRECAST_LORRY, tooLong };
+}

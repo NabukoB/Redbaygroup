@@ -71,7 +71,7 @@ export default function WallCalculatorPage() {
           crumbs={[{ name: "Perimeter wall calculator", path }]}
           label="Calculator"
           title="What will your perimeter wall cost?"
-          intro="Enter the length of your boundary for an instant perimeter wall estimate, then send it to us for an exact quote."
+          intro="Enter the length of your boundary for an instant stone or precast perimeter wall estimate, then send it to us for an exact quote."
         >
           <WallCalculator />
         </PageHero>

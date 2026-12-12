@@ -4,7 +4,7 @@ import { buildQuote, type QuoteAnswers } from "@/lib/quote";
 import { buildVisit } from "@/lib/site-visit";
 import { neighbours } from "@/lib/utils";
 import { detectSource, isSource } from "@/lib/visit-source";
-import { MAX_METRES, WALL_RATE_HIGH, WALL_RATE_LOW, ksh, plots, wallEstimate } from "@/lib/wall";
+import { MAX_METRES, PRECAST_LORRY, PRECAST_RATE, WALL_RATE_HIGH, WALL_RATE_LOW, ksh, plots, precastEstimate, wallEstimate } from "@/lib/wall";
 import { sheetEstimate } from "@/lib/roofing-calc";
 import { houseEstimate } from "@/lib/house-cost";
 
@@ -43,6 +43,13 @@ describe("where a visit came from", () => {
   it("does not mistake look-alike sites for Facebook or Google", () => {
     expect(visit({ referrer: "https://notfacebook.com/" })).toBe("other-site");
     expect(visit({ referrer: "https://google.example.com/" })).toBe("other-site");
+  });
+
+  it("prices a precast wall at KSh 8,500 a metre, with transport counted in lorries", () => {
+    expect([PRECAST_RATE, PRECAST_LORRY]).toEqual([8500, 16500]);
+    expect(precastEstimate("88")).toMatchObject({ metres: 88, price: 748_000, lorries: 2, transport: 33_000 });
+    expect(precastEstimate("45")).toMatchObject({ lorries: 1 });
+    expect(precastEstimate("")).toMatchObject({ price: 0, lorries: 0, transport: 0 });
   });
 
   it("only trusts stored values that are real sources", () => {

@@ -917,6 +917,20 @@ export const moreInsights: Insight[] = [
         ],
       },
       {
+        heading: "Redbay precast prices",
+        body: [
+          "Our prices for building with precast, with the panels, posts, labour and supervision included. Transport is extra, because it depends on how far your site is from the factory. No VAT is added.",
+        ],
+        list: [
+          "Precast perimeter wall, 2.4 m high, put up: from KSh 8,500 a metre",
+          "A 50 × 100 ft plot (about 88 m of wall after the gate): about KSh 750,000, against about KSh 1.1 to 1.28 million for the same wall in stone",
+          "Precast house shell with a suspended floor (T-beams and infills), walls and roof: from KSh 16,500 per m² of floor",
+          "Shell with windows and a steel door: from KSh 18,500 per m²",
+          "Complete house to our standard finish: from KSh 42,000 per m², against KSh 45,000 to 50,000 in stone",
+          "Transport: about KSh 16,500 a lorry within Nairobi. A three-bedroom house or a 50 × 100 wall takes about two lorries",
+        ],
+      },
+      {
         heading: "What a whole precast house costs",
         body: [
           "Advertised precast prices are mostly for the shell: foundation, walls and sometimes the roof. A simple two-bedroom shell is commonly priced at under KSh 1 million, and a three-bedroom bungalow shell at around KSh 1 to 1.5 million, before finishes.",
@@ -955,7 +969,7 @@ export const moreInsights: Insight[] = [
         heading: "Precast perimeter walls",
         body: [
           "Precast also works for boundary walls. Concrete posts are set in concrete footings and precast panels slide in between them, so a long wall goes up much faster than stone and needs no plaster on the panels.",
-          "Check the panel height and thickness, how deep the posts go, and whether the top is finished with a coping or razor wire. On soft or sloping ground the posts need deeper footings. We build both precast and stone perimeter walls and can price them side by side for your boundary.",
+          "Check the panel height and thickness, how deep the posts go, and whether the top is finished with a coping or razor wire. On soft or sloping ground the posts need deeper footings. We build both precast and stone perimeter walls and can price them side by side for your boundary. Try both in our perimeter wall calculator.",
         ],
       },
       {
