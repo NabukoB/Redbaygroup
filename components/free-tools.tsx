@@ -10,6 +10,7 @@ const tools: readonly Tool[] = [
   { href: "/perimeter-wall-calculator/", name: "Perimeter wall calculator", text: "Wall cost from your boundary length.", figure: `${WALL_RATE_RANGE} per metre` },
   { href: "/roofing-sheets-calculator/", name: "Roofing sheets calculator", text: "How many sheets your roof needs." },
   { href: "/waterproofing-calculator/", name: "Waterproofing calculator", text: "Rolls, primer or kits, with the cost." },
+  { href: "/solar-calculator/", name: "Solar calculator", text: "The system size for your bill or appliances." },
   { href: "/building-materials-calculator/", name: "Building materials calculator", text: "Blocks, cement, sand and ballast." },
   { href: "/contractor-checklist/", name: "Contractor checklist", text: "One page to check before you sign." },
   { href: "/hybrid-solar-wind-systems/", name: "Does wind make sense at your site?", text: "A five-question solar and wind check." },

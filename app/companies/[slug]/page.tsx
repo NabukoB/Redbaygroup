@@ -13,7 +13,8 @@ import { insights } from "@/lib/insights";
 import { productTitle, products, productsUpdated } from "@/lib/products";
 import { pageMeta } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
-import { companies, site } from "@/lib/site";
+import { companies, energySteps, projects, site } from "@/lib/site";
+import { packages } from "@/lib/solar";
 import { ksh } from "@/lib/wall";
 
 export const dynamicParams = false;
@@ -114,6 +115,56 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
               </div>
             </div>
           </section>
+        ) : c.division === "Energy" ? (
+          <section id="packages" className="bg-mist py-24 md:py-28">
+            <div className={wrap}>
+              <SectionHead
+                label="Solar packages"
+                title="1, 3 and 5 kW solar systems"
+                text="Each package is sized to how much power you use. We confirm the parts and send a free quote after checking your site."
+              />
+              <ul className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
+                {packages.map((pk) => (
+                  <li key={pk.kw} className="flex flex-col rounded-3xl border border-line bg-white p-7">
+                    <span className="text-sm font-medium text-red">Up to about {pk.upTo} units a day</span>
+                    <h3 className="mt-2 text-2xl font-semibold tracking-tight">{pk.name}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-slate">{pk.forWhom}</p>
+                    <ul className="mt-5 space-y-1.5 text-[15px] text-charcoal">
+                      <li>{pk.panels} solar panels of 550 W</li>
+                      <li>{pk.inverter}</li>
+                      <li>{pk.battery} kWh lithium battery</li>
+                    </ul>
+                    <p className="mt-5 text-sm font-medium text-charcoal-deep">Runs</p>
+                    <ul className="mt-2 space-y-1.5 text-[15px] text-slate">
+                      {pk.runs.map((r) => (
+                        <li key={r} className="flex gap-2">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red" aria-hidden="true" />
+                          {r}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-7">
+                    <a
+                      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello Redbay Group, I would like a free quote for the ${pk.name} solar package. My site is in: `)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-12 w-full items-center justify-center rounded-full bg-charcoal-deep px-6 font-semibold text-white transition-colors hover:bg-red"
+                    >
+                      Get a quote
+                    </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mx-auto mt-8 max-w-2xl text-center text-[15px] leading-relaxed text-slate">
+                Not sure which one?{" "}
+                <Link href="/solar-calculator/" className="font-medium text-charcoal-deep underline underline-offset-4 hover:text-red">
+                  Work it out from your Kenya Power bill
+                </Link>
+                . Bigger systems for schools and businesses are designed to order.
+              </p>
+            </div>
+          </section>
         ) : (
           <ProjectsFor
             division={c.division}
@@ -175,16 +226,24 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
             </div>
           </section>
         )}
+        {c.division === "Energy" && projects.some((p) => p.division === "Energy") && <ProjectsFor division="Energy" title="Energy projects" />}
         {c.slug === "energy" && (
           <section className="border-t border-line py-16">
-            <div className={`${wrap} text-center`}>
+            <div className={`${wrap} flex flex-col items-center gap-4 text-center`}>
+              <Link href="/solar-calculator/" className="inline-flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline underline-offset-4 hover:text-red">
+                What size solar system do you need? Try the solar calculator <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               <Link href="/hybrid-solar-wind-systems/" className="inline-flex items-center gap-1.5 text-lg font-medium text-charcoal-deep underline underline-offset-4 hover:text-red">
                 Does wind make sense at your site? Try the hybrid system check <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </section>
         )}
-        <StepsSection />
+        {c.division === "Energy" ? (
+          <StepsSection title="How a solar job runs" text="You know the system size and the quote before any work starts." items={energySteps} />
+        ) : (
+          <StepsSection />
+        )}
         <OtherCompanies current={c.slug} />
         <CtaPanel message={`Hello Redbay Group, I would like to talk about a ${c.division.toLowerCase()} project.`} />
       </main>

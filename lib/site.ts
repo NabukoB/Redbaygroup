@@ -110,15 +110,16 @@ export const companies: Company[] = [
     division: "Energy",
     line: "Powering a sustainable future.",
     text: "Delivering solar and wind energy solutions for homes, institutions and developments.",
-    seoTitle: "Solar and Wind Energy Solutions in Kenya",
+    seoTitle: "Solar Packages in Kenya: 1, 3 and 5 kW Systems",
     seoDescription:
-      "Redbay Energy delivers solar and wind energy solutions in Kenya, including Elege vertical-axis wind turbines, for homes, schools, institutions and developments.",
+      "Solar packages for Kenyan homes and schools: 1, 3 and 5 kW with panels, hybrid inverter and lithium battery, plus Elege wind turbines. Free quote on WhatsApp.",
     intro:
-      "Reliable power matters for homes and schools alike. We plan and install solar and wind systems sized to how much power a building actually uses.",
+      "Reliable power matters for homes and schools alike. We plan solar and wind systems sized to how much power a building actually uses, from a 1 kW starter system to power for a whole school.",
     services: [
-      { name: "Wind turbines", text: "Elege vertical-axis wind turbines, which work in wind from any direction." },
-      { name: "Solar power", text: "Solar systems for homes, schools and institutions." },
-      { name: "Power for new builds", text: "Planning renewable power into a building from the start." },
+      { name: "Solar for homes", text: "1, 3 and 5 kW systems with panels, a hybrid inverter and lithium batteries, sized to your bill or appliances." },
+      { name: "Solar for schools and institutions", text: "Day and boarding loads, water pumping and backup, planned so the system can grow in phases." },
+      { name: "Wind turbines", text: "Elege vertical-axis wind turbines, which work in wind from any direction. Paired with solar for steadier power." },
+      { name: "Power for new builds", text: "Wiring, roof space and battery room planned into the building from the start, so solar is cheaper to add." },
     ],
   },
   {
@@ -732,6 +733,15 @@ export const steps = [
   { name: "Build and supervise", text: "Our team and trusted tradespeople build, with supervision on site." },
   { name: "Inspection and handover", text: "We walk through the finished work with you and fix what needs fixing." },
 ];
+
+// How an energy job runs
+export const energySteps = [
+  { name: "Your power use", text: "We look at your bills or list your appliances, and agree what must keep running in a blackout." },
+  { name: "Site check", text: "We check the roof, shade, direction and, for wind, how exposed the site is." },
+  { name: "Design and quote", text: "Panel, inverter and battery sizes, with materials and labour priced separately." },
+  { name: "Installation", text: "Fitted, earthed and wired with breakers on every circuit, by an EPRA-licensed solar technician." },
+  { name: "Testing and handover", text: "We test the system with you, show you the app or display, and explain basic care." },
+] as const;
 
 export const faqs = [
   {

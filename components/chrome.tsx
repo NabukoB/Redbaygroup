@@ -159,6 +159,7 @@ export function Footer() {
               <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/contractor-checklist/">Contractor checklist</Link></li>
               <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/roofing-sheets-calculator/">Roofing sheets calculator</Link></li>
               <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/waterproofing-calculator/">Waterproofing calculator</Link></li>
+              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/solar-calculator/">Solar calculator</Link></li>
               <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/developers/">For developers</Link></li>
               <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/rental-block-calculator/">Rental block calculator</Link></li>
               <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/building-with-a-construction-loan/">Building with a loan or mortgage</Link></li>

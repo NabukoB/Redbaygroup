@@ -6,13 +6,13 @@ import { Reveal } from "@/components/reveal";
 import { companies, projects, site, steps, type Division } from "@/lib/site";
 
 // The five real steps of a job, numbered because they are a sequence
-export function StepsSection({ title = "How a project runs", text }: { title?: string; text?: string }) {
+export function StepsSection({ title = "How a project runs", text, items = steps }: { title?: string; text?: string; items?: readonly { name: string; text: string }[] }) {
   return (
     <section className="border-t border-line py-24 md:py-28">
       <div className={wrap}>
         <SectionHead label="Our process" title={title} text={text ?? "You know the price, the scope and the timeline before any work starts."} />
         <ol className="mt-14 grid gap-4 md:grid-cols-5">
-          {steps.map((s, i) => (
+          {items.map((s, i) => (
             <Reveal as="li" key={s.name} delay={i * 0.05} className="h-full rounded-2xl bg-mist p-6">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-charcoal-deep text-sm font-semibold text-white">
                   {i + 1}

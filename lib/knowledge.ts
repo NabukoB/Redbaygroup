@@ -224,6 +224,7 @@ export const topics: Topic[] = [
       "water-tank-size-for-a-home-kenya",
     ],
     help: [
+      { label: "Solar calculator", text: "The system size for your Kenya Power bill or appliances: 1, 3 or 5 kW.", href: "/solar-calculator/" },
       { label: "Does wind make sense at your site?", text: "A five-question check, then a site assessment by Redbay Energy.", href: "/hybrid-solar-wind-systems/" },
       { label: "Redbay Energy", text: "Solar and wind systems for homes and schools.", href: "/companies/energy/" },
       { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/get-a-quote/" },

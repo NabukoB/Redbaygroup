@@ -48,6 +48,7 @@ export function GET() {
     `- [Contractor checklist](${u("/contractor-checklist/")}): 10 questions to ask before hiring a building contractor, with a PDF.`,
     `- [Roofing sheets calculator](${u("/roofing-sheets-calculator/")}): how many iron sheets a roof needs.`,
     `- [Waterproofing calculator](${u("/waterproofing-calculator/")}): APP membrane rolls, primer or cementitious kits for an area, with materials and installation priced. Free quotes.`,
+    `- [Solar calculator](${u("/solar-calculator/")}): the solar system size (1, 3 or 5 kW packages) for a Kenya Power bill or a list of appliances. Free quotes.`,
     `- [For developers](${u("/developers/")}): Redbay prices, builds and manages rental blocks, hostels, schools and gated plots for small and medium developers; BoQ first, one fixed price, staged payments.`,
     `- [Rental block calculator](${u("/rental-block-calculator/")}): guide build cost and rough payback from the number and size of units.`,
     `- [Building with a construction loan or mortgage](${u("/building-with-a-construction-loan/")}): what Kenyan banks ask for before funding a build, how stage payments work, and a bank-ready checklist (PDF).`,

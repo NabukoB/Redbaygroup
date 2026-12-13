@@ -239,3 +239,31 @@ describe("waterproofing calculator", () => {
     for (const t of ["", "abc", "-5"]) expect(waterproofingEstimate(t, "app35")).toMatchObject({ area: 0, total: 0, lines: [] });
   });
 });
+
+import { packages, solarSize, unitsFromAppliances, unitsFromBill } from "@/lib/solar";
+describe("solar calculator", () => {
+  it("turns a KSh 6,000 bill into about 7 units a day and the 3 kW package", () => {
+    const u = unitsFromBill("6000");
+    expect(u.monthly).toBe(214);
+    const s = solarSize(u.daily);
+    expect(s.daily).toBe(7.1);
+    expect(s.kw).toBe(1.6);
+    expect(s.panels).toBe(3);
+    expect(s.pkg?.kw).toBe(3);
+  });
+  it("picks 1 kW for a small bill and a custom design for a big one", () => {
+    expect(solarSize(unitsFromBill("2000").daily).pkg?.kw).toBe(1);
+    expect(solarSize(unitsFromBill("15000").daily).pkg?.kw).toBe(5);
+    const big = solarSize(unitsFromBill("40000").daily);
+    expect(big.pkg).toBeUndefined();
+    expect(big.custom).toBe(true);
+  });
+  it("adds up appliances and ignores blanks", () => {
+    // 6 bulbs (0.3) + TV (0.5) + fridge (about 1) = 1.8 units
+    expect(unitsFromAppliances({ bulb: "6", tv: "1", fridge: "1", pump: "", iron: "x" })).toBeCloseTo(1.808, 3);
+    expect(solarSize(0)).toMatchObject({ panels: 0, pkg: undefined, custom: false });
+  });
+  it("each package can supply what it promises on an average day", () => {
+    for (const p of packages) expect(p.panels * 0.55 * 4.5).toBeGreaterThanOrEqual(p.upTo);
+  });
+});
