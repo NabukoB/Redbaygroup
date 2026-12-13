@@ -15,7 +15,8 @@ const sections = [
     heading: "What we count when you visit",
     body: [
       "We keep simple totals to learn which pages help people. We count page views, taps on our WhatsApp and call buttons, how a visit arrived (for example from Google, Facebook or a direct link), whether it was a phone or a computer, and a rough country taken from your browser's time zone.",
-      "These are stored as daily totals. They are not linked to your name, phone number or email, and our counter does not store your IP address. This site does not use advertising cookies or tracking pixels.",
+      "Most of this is stored as daily totals. We also keep the order of pages opened in one visit, under a scrambled code made from your connection and browser that changes every day, so a visit cannot be followed from one day to the next. We keep these visit paths for 60 days.",
+      "None of this is linked to your name, phone number or email, and our counter does not store your IP address. This site does not use advertising cookies or tracking pixels.",
     ],
   },
   {
@@ -56,7 +57,7 @@ export default function PrivacyPage() {
           crumbs={[{ name: "Privacy", path }]}
           label="Privacy"
           title="What this website records"
-          intro="In plain words: we count visits in totals, we do not use advertising trackers, and we only keep what you choose to send us."
+          intro="In plain words: we count visits and the pages each visit opens, without names or IP addresses, we do not use advertising trackers, and we only keep what you choose to send us."
         />
         <section className="pb-24">
           <div className={`${wrap} max-w-3xl`}>

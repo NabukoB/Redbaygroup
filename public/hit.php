@@ -49,7 +49,8 @@ function update_json($file, $change) {
 // least 2 seconds earlier in the last hour, and at most 2 taps and 100 page views a day count per connection.
 $keyFile = $dir . '/.key';
 if (!is_file($keyFile)) { @file_put_contents($keyFile, bin2hex(random_bytes(32)), LOCK_EX); @chmod($keyFile, 0600); }
-$who = substr(hash_hmac('sha256', client_addr() . '|' . $ua, trim((string)@file_get_contents($keyFile))), 0, 16);
+$secret = trim((string)@file_get_contents($keyFile));
+$who = substr(hash_hmac('sha256', client_addr() . '|' . $ua, $secret), 0, 16);
 $now = time();
 $allowed = false;
 $lh = @fopen($dir . '/.hitlimits', 'c+');
@@ -72,11 +73,26 @@ if ($lh) {
 }
 if (!$allowed) { http_response_code(204); exit; }
 
+// Visitor paths: the pages each visitor opened today, in order, and any taps. The visitor is a short code that
+// changes every day, so nobody can be followed from one day to the next. No IP address, no name, no cookie.
+// Kept for 60 days.
+$dev = preg_match('/ipad|tablet/', $ua) ? 'tablet' : (preg_match('/mobi|android|iphone/', $ua) ? 'mobile' : 'desktop');
+$vid = substr(hash_hmac('sha256', $who . '|' . $day, $secret), 0, 8);
+update_json($dir . '/paths.json', function ($data) use ($day, $vid, $p, $e, $s, $landing, $dev, $now) {
+  if (!isset($data[$day][$vid])) {
+    if (count($data[$day] ?? []) >= 3000) { return $data; }
+    $data[$day][$vid] = ['d' => $dev, 'v' => []];
+  }
+  if ($landing && $s !== '' && !isset($data[$day][$vid]['s'])) { $data[$day][$vid]['s'] = $s; }
+  if (count($data[$day][$vid]['v']) < 60) { $data[$day][$vid]['v'][] = [gmdate('H:i', $now + 3 * 3600), $p, $e]; }
+  if (count($data) > 60) { ksort($data); $data = array_slice($data, -60, null, true); }
+  return $data;
+});
+
 // Rough place and device of each arrival: the browser's time zone (for example Europe/London) and the kind of device. Nothing personal.
 if ($e === 'view' && $landing) {
   $z = $_POST['z'] ?? '';
   if (!preg_match('#^[A-Za-z]+(/[A-Za-z_+-]+){1,2}$#', $z) || strlen($z) > 40) { $z = 'Unknown'; }
-  $dev = preg_match('/ipad|tablet/', $ua) ? 'tablet' : (preg_match('/mobi|android|iphone/', $ua) ? 'mobile' : 'desktop');
   update_json($dir . '/place.json', function ($data) use ($day, $z, $dev) {
     if (isset($data[$day]['tz'][$z]) || count($data[$day]['tz'] ?? []) < 60) { $data[$day]['tz'][$z] = ($data[$day]['tz'][$z] ?? 0) + 1; }
     $data[$day]['dev'][$dev] = ($data[$day]['dev'][$dev] ?? 0) + 1;

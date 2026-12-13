@@ -217,6 +217,44 @@ describe("private stats page", () => {
   });
 });
 
+describe("visitor paths", () => {
+  it("records each visitor's pages in order, with taps, under a daily code", async () => {
+    await hit({ e: "view", p: "/designs/", s: "google", l: "1" });
+    await hit({ e: "view", p: "/designs/round-house/", s: "google" });
+    await hit({ e: "view", p: "/about/", s: "google" });
+    later();
+    await hit({ e: "whatsapp", p: "/about/", s: "google" });
+    await hit({ e: "view", p: "/", s: "direct", l: "1" }, "Mozilla/5.0 (Windows NT 10.0) Chrome/130.0"); // someone else
+    const day = Object.values(read("paths.json") ?? {})[0] as Record<string, { s?: string; d: string; v: [string, string, string][] }>;
+    const all = Object.entries(day);
+    expect(all).toHaveLength(2);
+    const [code, me] = all.find(([, v]) => v.v.length === 4)!;
+    expect(code).toMatch(/^[0-9a-f]{8}$/);
+    expect(me.s).toBe("google");
+    expect(me.d).toBe("mobile");
+    expect(me.v.map((x) => [x[1], x[2]])).toEqual([["/designs/", "view"], ["/designs/round-house/", "view"], ["/about/", "view"], ["/about/", "whatsapp"]]);
+    expect(me.v[0]?.[0]).toMatch(/^\d\d:\d\d$/);
+    expect(readFileSync(join(dir, "_stats", "paths.json"), "utf8")).not.toContain("127.0.0.1");
+  });
+  it("leaves out taps the robot limits refuse", async () => {
+    await hit({ e: "view", p: "/", s: "direct", l: "1" });
+    await hit({ e: "whatsapp", p: "/" }); // too fast: refused
+    const day = Object.values(read("paths.json") ?? {})[0] as Record<string, { v: [string, string, string][] }>;
+    expect(Object.values(day)[0]?.v.map((x) => x[2])).toEqual(["view"]);
+  });
+  it("shows visitors with 3 or more pages or a tap on the stats page", async () => {
+    await hit({ e: "view", p: "/designs/", s: "facebook", l: "1" });
+    await hit({ e: "view", p: "/designs/hillside-villa/", s: "facebook" });
+    await hit({ e: "view", p: "/contact/", s: "facebook" });
+    await hit({ e: "view", p: "/", s: "direct", l: "1" }, "Mozilla/5.0 (Windows NT 10.0) Chrome/130.0"); // one page only: hidden
+    const html = await (await statsPage()).text();
+    expect(html).not.toMatch(/Warning|Notice|Fatal|Deprecated/);
+    expect(html).toContain("Visitor paths");
+    expect(html).toContain("/designs/ → /designs/hillside-villa/ → /contact/");
+    expect(html).toContain("the 1 visitors who opened 3 or more pages or tapped, out of 2");
+  });
+});
+
 describe("counter records where visitors are and their device", () => {
   it("records the time zone and device once per arrival", async () => {
     await hit({ e: "view", p: "/", s: "direct", l: "1", z: "Europe/London" });

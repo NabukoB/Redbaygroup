@@ -113,8 +113,27 @@ $h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES);
 $inq = @json_decode(@file_get_contents(__DIR__ . '/_stats/inquiries.json'), true);
 if (is_array($inq) && count($inq)) { echo '<h2>Enquiries from the form (latest first)</h2><table><tr><th>When</th><th>Project</th><th>Site</th><th>Contact</th><th>Details</th></tr>'; foreach (array_slice(array_reverse($inq), 0, 30) as $r) { echo '<tr><td>' . htmlspecialchars($r['when'] ?? '') . '</td><td>' . htmlspecialchars($r['type'] ?? '') . '</td><td>' . htmlspecialchars($r['location'] ?? '') . '</td><td>' . htmlspecialchars(trim(($r['name'] ?? '') . ' ' . ($r['phone'] ?? '') . ' ' . ($r['email'] ?? ''))) . '</td><td>' . htmlspecialchars(mb_substr($r['details'] ?? '', 0, 200)) . '</td></tr>'; } echo '</table>'; }
 ?>
+<?php
+// Visitor paths: what each visitor opened, in order (recorded from 13 Dec 2026). Last 7 days at most, newest first.
+$pathData = json_decode(@file_get_contents(__DIR__ . '/_stats/paths.json') ?: '[]', true) ?: [];
+krsort($pathData);
+$pathFrom = max($from, gmdate('Y-m-d', time() + 3 * 3600 - 6 * 86400));
+$visitors = [];
+foreach ($pathData as $day => $byV) {
+  if ($day < $pathFrom) continue;
+  foreach ($byV as $v) { if (is_array($v) && !empty($v['v'])) { $v['day'] = $day; $visitors[] = $v; } }
+}
+usort($visitors, fn($a, $b) => strcmp($b['day'] . end($b['v'])[0], $a['day'] . end($a['v'])[0]));
+$deep = array_values(array_filter($visitors, fn($v) => count(array_filter($v['v'], fn($x) => $x[2] === 'view')) >= 3 || count(array_filter($v['v'], fn($x) => $x[2] !== 'view'))));
+?>
+<h2>Visitor paths</h2>
+<?php if (!$visitors): ?><p>No paths yet. Recording started on 13 Dec 2026.</p><?php else: ?>
+<p style="color:#6b6e72;font-size:14px">Each visitor's pages in order, for the last 7 days at most. Shown: the <?= count($deep) ?> visitors who opened 3 or more pages or tapped, out of <?= count($visitors) ?>. A visitor is a code that changes every day, so the same person on two days shows as two visitors.</p>
+<table><tr><th>When</th><th>Came from</th><th>Pages, in order</th></tr>
+<?php foreach (array_slice($deep, 0, 100) as $v): $views = count(array_filter($v['v'], fn($x) => $x[2] === 'view')); ?><tr><td style="white-space:nowrap;vertical-align:top"><?= $h($v['day']) ?><br><?= $h($v['v'][0][0]) ?>–<?= $h(end($v['v'])[0]) ?><br><span style="color:#6b6e72;font-size:13px"><?= $h(ucfirst($v['d'] ?? '')) ?>, <?= $views ?> pages</span></td><td style="vertical-align:top"><?= $h($names[$v['s'] ?? ''] ?? 'Unknown') ?></td><td style="font-size:14px"><?php foreach ($v['v'] as $i => $x): ?><?= $i ? ' → ' : '' ?><?php if ($x[2] === 'view'): ?><?= $h($x[1]) ?><?php else: ?><b style="color:#0a7d34"><?= $x[2] === 'call' ? 'CALL' : 'WHATSAPP' ?> TAP</b><?php endif; ?><?php endforeach; ?></td></tr><?php endforeach; ?>
+</table><?php endif; ?>
 <h2>By page</h2><table><tr><th>Page</th><th class="n">Views</th><th class="n">WhatsApp</th><th class="n">Calls</th></tr>
 <?php foreach ($pages as $p => $c): ?><tr><td><a href="<?= $h($p) ?>"><?= $h($p) ?></a></td><td class="n"><?= (int)($c['view'] ?? 0) ?></td><td class="n"><?= (int)($c['whatsapp'] ?? 0) ?></td><td class="n"><?= (int)($c['call'] ?? 0) ?></td></tr><?php endforeach; ?>
 </table><h2>By day</h2><table><tr><th>Day</th><th class="n">Views</th><th class="n">WhatsApp</th><th class="n">Calls</th></tr>
 <?php foreach ($byDay as $d => $c): ?><tr><td><?= $h($d) ?></td><td class="n"><?= (int)($c['view'] ?? 0) ?></td><td class="n"><?= (int)($c['whatsapp'] ?? 0) ?></td><td class="n"><?= (int)($c['call'] ?? 0) ?></td></tr><?php endforeach; ?>
-</table><p style="color:#6b6e72;font-size:14px">Counts only: no cookies, no IP addresses. Taps are counted when someone presses a WhatsApp or Call button; not every tap becomes a message.</p></body></html>
+</table><p style="color:#6b6e72;font-size:14px">No cookies, no IP addresses, no names. Taps are counted when someone presses a WhatsApp or Call button; not every tap becomes a message.</p></body></html>
