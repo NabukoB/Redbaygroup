@@ -66,6 +66,20 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                   {p.quick}
                 </p>
               )}
+              {/cost|price|how-many|budget/.test(p.slug) && (
+                <p className="mt-4 text-[17px] leading-relaxed text-charcoal">
+                  Want this priced for your plot?{" "}
+                  <a
+                    href={whatsappLink(`Hello Redbay Group, I read your guide "${p.title}" and would like it priced for my plot. My site is in: `)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-red underline underline-offset-4 hover:text-red/80"
+                  >
+                    Send your plan or a few photos on WhatsApp for a free quote
+                  </a>
+                  .
+                </p>
+              )}
               <p className="mt-6 text-sm text-slate">
                 By {site.name} · <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" })}</time>
               </p>
