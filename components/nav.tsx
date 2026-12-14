@@ -28,7 +28,7 @@ type Group = { id: string; label: string; href: string; match: string[]; items: 
 // so they stay as direct links; the rest sit in two dropdowns.
 const build: Group = {
   id: "build-menu",
-  label: "What we build",
+  label: "Services",
   href: "/services/",
   match: ["/services", "/companies", "/developers", "/bill-of-quantities-service", "/site-supervision", "/building-inspection"],
   items: [
@@ -39,7 +39,7 @@ const build: Group = {
 };
 const tools: Group = {
   id: "tools-menu",
-  label: "Prices and guides",
+  label: "Guides",
   href: "/insights/",
   match: ["/insights", "-calculator", "/contractor-checklist", "/hybrid-solar-wind-systems"],
   items: [
@@ -58,10 +58,12 @@ const links = [
   { href: "/projects/", label: "Projects" },
   { href: "/designs/", label: "Designs" },
   { href: "/shop/", label: "Shop" },
-  { href: "/about/", label: "About" },
   // Plain "Contact" too: someone looking for the phone number or email will not think to press "Get a quote"
   { href: "/contact/", label: "Contact" },
 ];
+// About gets few visits, so on computers it sits in the footer; the phone menu still lists it
+const phoneOnly = [{ href: "/about/", label: "About" }];
+const localPhone = site.phone.replace(/^\+254\s?/, "0");
 
 export function Nav() {
   const pathname = usePathname();
@@ -106,7 +108,7 @@ export function Nav() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-7 text-[15px] text-slate lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-8 text-[15px] text-slate lg:flex" aria-label="Main">
           <Dropdown group={build} open={dropOpen === build.id} setOpen={(v) => setDropOpen(v ? build.id : null)} active={inGroup(build)} />
           {links.slice(0, 2).map((l) => (
             <Link key={l.href} className={linkCls(l.href)} href={l.href}>
@@ -122,6 +124,16 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* The number, for people who just want to call. Shown on wide screens (computers), where it opens
+              the contact page with every way to reach us; phones get the red call button instead. */}
+          <Link
+            href="/contact/"
+            className="mr-3 hidden items-center gap-2 text-[15px] font-semibold text-charcoal-deep hover:text-red min-[1180px]:flex"
+            aria-label={`Contact Redbay Group: ${site.phone}`}
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            {localPhone}
+          </Link>
           <a
             href={`tel:${site.phone.replace(/\s/g, "")}`}
             className="flex h-10 w-10 items-center justify-center rounded-md bg-red text-white sm:hidden"
@@ -130,7 +142,7 @@ export function Nav() {
             <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
           </a>
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/contact/">Get a quote</Link>
+            <Link href="/contact/#quote">Get a quote</Link>
           </Button>
           <button
             type="button"
@@ -158,7 +170,7 @@ export function Nav() {
           >
             <div className={`${wrap} max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain py-3 pb-24`}>
               <ul className="divide-y divide-line pb-2">
-                {links.map((l) => (
+                {[...links.slice(0, 3), ...phoneOnly, ...links.slice(3)].map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} onClick={() => setMenuOpen(false)} className="block px-1 py-3 text-lg font-medium">
                       {l.label}
@@ -181,7 +193,7 @@ export function Nav() {
                 </div>
               ))}
               <Button asChild className="mt-3 w-full">
-                <Link href="/contact/" onClick={() => setMenuOpen(false)}>Get a quote</Link>
+                <Link href="/contact/#quote" onClick={() => setMenuOpen(false)}>Get a quote</Link>
               </Button>
             </div>
           </motion.nav>

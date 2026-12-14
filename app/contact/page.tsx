@@ -29,6 +29,7 @@ const starts = [
 export default function ContactPage() {
   const tel = `tel:${site.phone.replace(/\s/g, "")}`;
   const channels = [
+    { icon: Phone, label: "Call us", value: site.phone, href: tel },
     {
       icon: Mail,
       label: "Email",
@@ -51,45 +52,47 @@ export default function ContactPage() {
         <JsonLd data={faqLd} />
         <PageHero
           crumbs={[{ name: "Contact", path: "/contact/" }]}
-          label="Start a project"
+          label="Contact"
           title="Get a Building Quote in Kenya"
-          intro="WhatsApp or call us, or leave a message below. Send your drawings, the site location and a few photos, and we come back with an itemised quote."
+          intro="Call, WhatsApp or email us. For a quote, send your drawings, the site location and a few photos on WhatsApp or through the form, and we come back with an itemised quote."
         >
-          <div className="grid gap-3 sm:grid-cols-2 lg:mt-14">
-            <a
-              href={whatsappLink("Hello Redbay Group, I would like a quote. My project is: ")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-wa px-6 text-lg font-semibold text-white transition-colors hover:bg-[#166534]"
-            >
-              <MessageCircle className="h-6 w-6" aria-hidden="true" />
-              WhatsApp us
-            </a>
-            <a
-              href={tel}
-              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-charcoal-deep px-6 text-lg font-semibold text-white transition-colors hover:bg-red"
-            >
-              <Phone className="h-6 w-6" aria-hidden="true" />
-              Call {site.phone}
-            </a>
-            <div className="hidden items-center gap-5 rounded-2xl border border-line p-5 sm:col-span-2 lg:flex">
+          <div id="quote" className="scroll-mt-24 rounded-3xl bg-mist p-5 md:p-6 lg:mt-14">
+            <h2 className="text-lg font-semibold tracking-tight text-charcoal-deep">Get a quote: pick one</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <a
+                href={whatsappLink("Hello Redbay Group, I would like a quote. My project is: ")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col justify-center rounded-2xl bg-wa px-5 py-4 text-white transition-colors hover:bg-[#166534]"
+              >
+                <span className="flex items-center gap-2.5 text-lg font-semibold">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  On WhatsApp
+                </span>
+                <span className="mt-1 text-sm text-white/80">Send your plan or site photos. The quickest way.</span>
+              </a>
+              <a href="#message" className="flex flex-col justify-center rounded-2xl bg-red px-5 py-4 text-white transition-colors hover:bg-[#b51015]">
+                <span className="flex items-center gap-2.5 text-lg font-semibold">
+                  <ClipboardList className="h-5 w-5" aria-hidden="true" />
+                  Fill in the form
+                </span>
+                <span className="mt-1 text-sm text-white/80">Four quick details. We call you back.</span>
+              </a>
+            </div>
+            <div className="mt-3 hidden items-center gap-4 rounded-2xl bg-white p-4 lg:flex">
               {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
-              <img src="/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Redbay Group" width={112} height={112} className="h-28 w-28 shrink-0" />
+              <img src="/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Redbay Group" width={96} height={96} className="h-24 w-24 shrink-0" />
               <p className="text-[15px] leading-relaxed text-slate">
                 <span className="block font-semibold text-charcoal-deep">On a computer?</span>
                 Scan this with your phone camera to chat on WhatsApp, or use the green button to open WhatsApp Web.
               </p>
             </div>
-            <a href="#message" className="flex h-14 items-center justify-center gap-2 rounded-2xl border border-line px-6 font-semibold text-charcoal-deep transition-colors hover:bg-mist sm:col-span-2">
-              <Mail className="h-5 w-5" aria-hidden="true" />
-              Leave a message instead
-            </a>
           </div>
         </PageHero>
 
         <section className="pb-24">
           <div className={wrap}>
-            <ul className="grid gap-3 sm:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {channels.map((c, i) => {
                 const inner = (
                   <span className="flex items-center gap-4">
@@ -157,9 +160,9 @@ export default function ContactPage() {
           <div className={`${wrap} grid gap-12 lg:grid-cols-12`}>
             <div className="lg:col-span-5">
               <SectionHead
-                label="Leave a message"
-                title="Leave us a message."
-                text="Four quick details and we call you back during working hours."
+                label="Quote form"
+                title="Get a quote by form."
+                text="Four quick details and we call you back during working hours. Or send it on WhatsApp with your answers filled in."
                 center={false}
               />
             </div>
