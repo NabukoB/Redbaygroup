@@ -1,8 +1,9 @@
 // Solar sizing for homes and small institutions in Kenya. Sizes only, no prices: every package is quoted after a site check.
 
 // Rough all-in cost of one Kenya Power unit (kWh) for a home using over 100 units a month: the DC-3 base rate
-// (about KSh 18.6) plus fuel, forex and inflation charges, levies and 16% VAT. Bills vary month to month.
-export const TARIFF = 28;
+// (KSh 19.02 from July 2026) plus fuel and forex charges (about KSh 4.70 in August 2026), inflation adjustment,
+// levies and 16% VAT. Bills vary month to month.
+export const TARIFF = 29;
 // Units (kWh) one kW of panels gives on an average Kenyan day, after heat, dust, wiring and inverter losses
 export const KWH_PER_KWP = 4.5;
 export const PANEL_W = 550;

@@ -368,7 +368,7 @@ export const energyInsights: Insight[] = [
       {
         heading: "Roof space",
         body: [
-          `A ${PANEL_W} W panel is about 2.3 m by 1.1 m. Six panels need about 16 m² of roof facing north, east or west, without shade from trees, a water tank or a neighbour's building. Shade on part of one panel cuts the output of the whole row.`,
+          `A ${PANEL_W} W panel is about 2.3 m by 1.1 m. Six panels need about 16 m² of roof. Kenya sits on the equator, so the direction the roof faces matters far less than shade: keep the panels clear of trees, water tanks and neighbouring buildings, because shade on one panel can pull down the output of the whole row.`,
         ],
       },
       {
@@ -439,7 +439,8 @@ export const energyInsights: Insight[] = [
           "A pump made for solar, either a DC pump or an AC pump with a solar pump inverter",
           "Dry-run protection and a float switch in the tank, so the pump stops when the water is low or the tank is full",
           "Water quality: salty or sandy water wears pumps faster, so ask for a pump rated for it",
-          "A permit from the Water Resources Authority for the borehole, and a secure frame for the panels",
+          "Paperwork: drilling a borehole needs authorisation from the Water Resources Authority first, and drilling without it is an offence. Farms and institutions also need a NEMA environmental assessment, and a water use permit follows once the borehole is in use",
+          "A secure, anti-theft frame for the panels",
         ],
       },
     ],

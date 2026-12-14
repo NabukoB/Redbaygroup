@@ -244,10 +244,10 @@ import { packages, solarSize, unitsFromAppliances, unitsFromBill } from "@/lib/s
 describe("solar calculator", () => {
   it("turns a KSh 6,000 bill into about 7 units a day and the 3 kW package", () => {
     const u = unitsFromBill("6000");
-    expect(u.monthly).toBe(214);
+    expect(u.monthly).toBe(207);
     const s = solarSize(u.daily);
-    expect(s.daily).toBe(7.1);
-    expect(s.kw).toBe(1.6);
+    expect(s.daily).toBe(6.9);
+    expect(s.kw).toBe(1.5);
     expect(s.panels).toBe(3);
     expect(s.pkg?.kw).toBe(3);
   });
