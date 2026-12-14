@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/2iuffjm5-u45x.css","style"]
+:HL["/_next/static/chunks/2wjjt88a80iv5.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"diani-maisonette","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":131136,"c":"$Q2"}]]
-0:{"b":"IgJHhKRlfGkwDa8ynKMNa","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"RhHk6p2AgodDgoNs108qu","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
