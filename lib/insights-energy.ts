@@ -20,13 +20,13 @@ export const energyInsights: Insight[] = [
       "Net metering in Kenya under the 2024 rules and EPRA's 2026 update: 4 kW and 10 kW home limits, half-unit credits, how to apply and what it is worth.",
     date: "2026-12-14",
     quick:
-      "Net metering lets a Kenya Power customer with solar or wind send spare power to the grid. Each unit you send earns credit worth half a unit, which comes off later bills. Homes can connect up to 4 kW on single-phase power or 10 kW on three-phase, and you must apply to Kenya Power and sign an agreement first: since EPRA's September 2026 notice, power sent to the grid without approval is treated as dumping and charged.",
+      "Net metering lets a Kenya Power customer with solar or wind send spare power to the grid. Each unit you send earns credit worth half a unit, which comes off later bills. Homes can connect up to 4 kW on single-phase power or 10 kW on three-phase, and you must apply to Kenya Power and sign an agreement first: under an EPRA notice reported in September 2026, power sent to the grid without approval is treated as dumping and charged.",
     sections: [
       {
         heading: "What net metering is",
         body: [
           "Net metering lets a home, school or business with its own solar panels, wind turbine or small hydro send spare power to the Kenya Power grid. A two-way meter records the power you take from the grid and the power you send to it, and what you send earns credit on your bill.",
-          "It runs under the Energy (Net-Metering) Regulations, 2024, which came into force in 2024. Kenya Power (or another licensed retailer) runs it, and EPRA, the energy regulator, oversees it.",
+          "It runs under the Energy (Net-Metering) Regulations, 2024 (Legal Notice 104 of 2024). Kenya Power, or another licensed retailer, runs it, and EPRA, the energy regulator, oversees it. Any renewable system under 1 MW can qualify.",
         ],
       },
       {
@@ -35,9 +35,9 @@ export const energyInsights: Insight[] = [
         list: [
           "Homes on single-phase power: up to 4 kW",
           "Homes on three-phase power: up to 10 kW",
-          "Businesses and institutions: up to 1 MW, and no more than their recent maximum demand",
+          "Businesses and institutions: up to 1 MW, and no more than the highest demand on their bills in the past 12 months",
           "Systems over 10 kW need a feasibility study by an engineer with the application",
-          "The national programme started with a total of 100 MW, given out first come, first served",
+          "The whole country is capped at 100 MW for the first five years, with places given first come, first served",
         ],
       },
       {
@@ -71,15 +71,15 @@ export const energyInsights: Insight[] = [
         list: [
           "Apply to Kenya Power with your system details: size, panels, inverter and where it connects",
           "Kenya Power checks how the system will affect its network and may inspect the site",
-          "Once approved, sign the net-metering agreement, which runs for five years and can be renewed, and pay the approved fees",
-          "Install and commission the two-way meter within six months of approval, at your own cost",
-          "Have the system installed by an EPRA-licensed solar technician, with an inverter that disconnects automatically when the grid goes off, so no power flows back to lines being repaired",
+          "Kenya Power must give its decision within 60 days. Once approved, pay the non-refundable deposit and fees approved by EPRA, and sign the net-metering agreement, which runs for five years and can be renewed",
+          "Install and commission the two-way meter within six months of signing, at your own cost, or the application is cancelled",
+          "Have the system installed by a person licensed by EPRA for that work, with a lockable switch Kenya Power can reach, or an inverter that shuts down by itself when the grid goes off, so no power flows back into lines being repaired",
         ],
       },
       {
         heading: "The 2026 rule on unapproved export",
         body: [
-          "In a Gazette Notice of 18 September 2026, EPRA said power pushed into the Kenya Power network without approval or a net-metering agreement counts as dumping and is charged at the applicable base tariff. Reports say the rule applies from 1 July 2025, though how it will be enforced had not been made public by late 2026.",
+          "News reports of an EPRA Gazette Notice dated 18 September 2026 say that power pushed into the Kenya Power network without approval or a net-metering agreement now counts as dumping and is charged at the applicable base tariff, backdated to 1 July 2025. How it will be enforced had not been made public by late 2026.",
           "If your grid-tied inverter can send power to the grid and you have no agreement, either apply for net metering or set the inverter to zero export so it never feeds the grid.",
         ],
       },
