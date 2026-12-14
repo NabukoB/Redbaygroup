@@ -15,55 +15,90 @@ const pumpKw = Math.round((pumpKwh / KWH_PER_KWP) * 1.3 * 10) / 10; // 30% margi
 export const energyInsights: Insight[] = [
   {
     slug: "net-metering-kenya",
-    title: "Net metering in Kenya: credit for your solar power",
+    title: "Net Metering Kenya 2026: How It Works and How to Apply",
     description:
-      "How net metering works in Kenya under the 2024 rules: who qualifies, the 4 kW and 10 kW home limits, how credits work, and how to apply to Kenya Power.",
-    date: "2026-11-04",
+      "Net metering in Kenya under the 2024 rules and EPRA's 2026 update: 4 kW and 10 kW home limits, half-unit credits, how to apply and what it is worth.",
+    date: "2026-12-14",
+    quick:
+      "Net metering lets a Kenya Power customer with solar or wind send spare power to the grid. Each unit you send earns credit worth half a unit, which comes off later bills. Homes can connect up to 4 kW on single-phase power or 10 kW on three-phase, and you must apply to Kenya Power and sign an agreement first: since EPRA's September 2026 notice, power sent to the grid without approval is treated as dumping and charged.",
     sections: [
       {
         heading: "What net metering is",
         body: [
-          "Net metering lets a home, school or business with its own solar panels or wind turbine send spare power to the Kenya Power grid. A two-way meter records power coming in and power going out, and the power you send out earns credit on your bill.",
-          "It came into force under the Energy (Net-Metering) Regulations, 2024.",
+          "Net metering lets a home, school or business with its own solar panels, wind turbine or small hydro send spare power to the Kenya Power grid. A two-way meter records the power you take from the grid and the power you send to it, and what you send earns credit on your bill.",
+          "It runs under the Energy (Net-Metering) Regulations, 2024, which came into force in 2024. Kenya Power (or another licensed retailer) runs it, and EPRA, the energy regulator, oversees it.",
         ],
       },
       {
         heading: "Who can use it",
-        body: ["You can apply if you are a grid-connected Kenya Power customer who owns the system. The main limits are:"],
+        body: ["You must be a grid-connected customer who owns the system. The size limits are:"],
         list: [
-          "Homes on single-phase power: systems up to 4 kW",
-          "Homes on three-phase power: systems up to 10 kW",
-          "Commercial and institutional customers: up to 1 MW, and no more than your past maximum demand",
-          "Solar, wind and small hydro all qualify",
+          "Homes on single-phase power: up to 4 kW",
+          "Homes on three-phase power: up to 10 kW",
+          "Businesses and institutions: up to 1 MW, and no more than their recent maximum demand",
+          "Systems over 10 kW need a feasibility study by an engineer with the application",
+          "The national programme started with a total of 100 MW, given out first come, first served",
         ],
       },
       {
         heading: "How the credit works",
         body: [
-          "You pay only for the difference between the power you take from the grid and the power you send back. Each unit you export earns credit worth half a unit at your normal tariff.",
-          "Unused credit rolls over to the next bill, but it expires at the end of Kenya Power's financial year on 30 June. There is no cash payout, so net metering rewards a system sized to your own use, not an oversized one.",
+          "You pay for the power you take from the grid, less your credit. Each unit (kWh) you send out earns credit worth half a unit: send 100 units and you get 50 units of credit. The credit is not paid in cash.",
+          "Unused credit carries over to the next bill, but anything left at the end of Kenya Power's financial year on 30 June is lost. So net metering rewards a system sized to your own use, not one built to sell power.",
         ],
       },
       {
-        heading: "How to apply",
+        heading: "What it is worth: a worked example",
+        body: [
+          `A ${packages[1]!.kw} kW system gives about ${Math.round(packages[1]!.kw * KWH_PER_KWP)} units on an average day. Say the house uses 6 of them while the sun is up, and the other ${Math.round(packages[1]!.kw * KWH_PER_KWP) - 6} go to the grid because nobody is home.`,
+          `That is about ${(Math.round(packages[1]!.kw * KWH_PER_KWP) - 6) * 30} units a month sent out, earning ${((Math.round(packages[1]!.kw * KWH_PER_KWP) - 6) * 30) / 2} units of credit. At about KSh ${TARIFF} a unit, that credit is worth about KSh ${(((Math.round(packages[1]!.kw * KWH_PER_KWP) - 6) * 30) / 2 * TARIFF).toLocaleString("en-KE")} a month off later bills.`,
+          "Storing the same power in a battery and using it in the evening is worth the full unit, not half. That is why a home that uses most of its power after dark usually gets more from a battery, while a home that is empty by day, or a business with steady daytime use, gets more from net metering.",
+        ],
+      },
+      {
+        heading: "Which system suits net metering",
         body: [],
         list: [
-          "Apply to Kenya Power with your system details",
-          "Once approved, sign the net-metering agreement, which runs for five years",
-          "Install the approved two-way smart meter within six months, at your own cost",
-          "Use a licensed solar installer, so the system meets the connection standards",
+          `The ${packages[0]!.kw} kW and ${packages[1]!.kw} kW packages fit within the 4 kW single-phase limit`,
+          `The ${packages[2]!.kw} kW package needs three-phase power to be connected for net metering`,
+          "A hybrid inverter with a battery can still be net-metered, as long as the inverter is approved for grid connection",
+          "Wind and solar-wind hybrid systems qualify too, within the same limits",
         ],
       },
       {
-        heading: "Is it worth it?",
+        heading: "How to apply to Kenya Power",
+        body: [],
+        list: [
+          "Apply to Kenya Power with your system details: size, panels, inverter and where it connects",
+          "Kenya Power checks how the system will affect its network and may inspect the site",
+          "Once approved, sign the net-metering agreement, which runs for five years and can be renewed, and pay the approved fees",
+          "Install and commission the two-way meter within six months of approval, at your own cost",
+          "Have the system installed by an EPRA-licensed solar technician, with an inverter that disconnects automatically when the grid goes off, so no power flows back to lines being repaired",
+        ],
+      },
+      {
+        heading: "The 2026 rule on unapproved export",
         body: [
-          "Net metering helps most when your panels produce more than you use during the day, for example a home that is empty at midday. A school that uses most of its power during lessons will use nearly all of its own solar directly, so net metering adds less. Either way, size the system to what you actually use first.",
+          "In a Gazette Notice of 18 September 2026, EPRA said power pushed into the Kenya Power network without approval or a net-metering agreement counts as dumping and is charged at the applicable base tariff. Reports say the rule applies from 1 July 2025, though how it will be enforced had not been made public by late 2026.",
+          "If your grid-tied inverter can send power to the grid and you have no agreement, either apply for net metering or set the inverter to zero export so it never feeds the grid.",
+        ],
+      },
+      {
+        heading: "Questions people ask",
+        body: [],
+        list: [
+          "Can I be paid cash for power I send out? No. You only get credit against later bills",
+          "What happens to my credit on 30 June? Any credit left is lost, so size the system to your own use",
+          "Does it work with prepaid (token) meters? Net metering needs a two-way meter. Ask Kenya Power how credit will show on your account before you install",
+          "Can I install now and apply later? You can install, but do not export until the agreement is signed. Use zero-export mode until then",
         ],
       },
     ],
     related: [
+      { label: "Solar calculator", href: "/solar-calculator/" },
+      { label: "How many solar panels for a 3 bedroom house", href: "/insights/how-many-solar-panels-for-a-house-kenya/" },
+      { label: "1, 3 and 5 kW solar packages", href: "/companies/energy/#packages" },
       { label: "Solar power for homes and schools", href: "/insights/solar-power-for-homes-and-schools/" },
-      { label: "Redbay Energy: solar and wind", href: "/companies/energy/" },
     ],
   },
   {
