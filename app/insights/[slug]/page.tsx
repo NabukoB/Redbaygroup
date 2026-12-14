@@ -66,7 +66,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                   {p.quick}
                 </p>
               )}
-              {/cost|price|how-many|budget/.test(p.slug) && (
+              {/cost|price|how-many|budget/.test(p.slug) && !/solar/.test(p.slug) && (
                 <p className="mt-4 text-[17px] leading-relaxed text-charcoal">
                   Want this priced for your plot?{" "}
                   <a

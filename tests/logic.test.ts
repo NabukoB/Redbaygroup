@@ -267,3 +267,16 @@ describe("solar calculator", () => {
     for (const p of packages) expect(p.panels * 0.55 * 4.5).toBeGreaterThanOrEqual(p.upTo);
   });
 });
+
+import { cementFor, roofFor } from "@/lib/house-quantities";
+describe("house quantities", () => {
+  it("counts iron sheets for a 3 bedroom bungalow", () => {
+    expect(roofFor(120)).toEqual({ roof: 156, sheets3m: 76, boxMetres: 162 });
+    expect(roofFor(180, 2).sheets3m).toBeLessThan(roofFor(180).sheets3m);
+  });
+  it("comes to about 3 bags of cement per m² for the whole house", () => {
+    expect(cementFor(120)).toMatchObject({ bags: 370, blocks: 2700 });
+    expect(cementFor(180, 2).bags).toBe(540);
+    for (const a of [50, 80, 120]) expect(cementFor(a).perM2).toBeCloseTo(3.09, 1);
+  });
+});

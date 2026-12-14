@@ -8,6 +8,9 @@ import { roofRatePerM2 } from "@/lib/insights-rates";
 import { ksh } from "@/lib/wall";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { ROOF_FACTOR, SHEET_M, houseSizes, roofFor } from "@/lib/house-quantities";
+
+const bungalows = houseSizes.filter((h) => h.beds <= 4).map((h) => ({ ...h, ...roofFor(h.area) }));
 
 const path = "/roofing-sheets-calculator/";
 
@@ -28,6 +31,10 @@ const included = [
 ];
 
 const faqs = [
+  {
+    q: "How many iron sheets for a 2 or 3 bedroom house?",
+    a: `For a bungalow with a simple gable roof, a 2 bedroom house of about 80 m² needs about ${bungalows[1]!.sheets3m} corrugated sheets of ${SHEET_M} m, and a 3 bedroom house of about 120 m² about ${bungalows[2]!.sheets3m}. Box profile is sold by the metre: about ${bungalows[1]!.boxMetres} m and ${bungalows[2]!.boxMetres} m. The table below gives 1 to 4 bedrooms.`,
+  },
   {
     q: "Why does the count use effective cover?",
     a: "A corrugated sheet is 865 mm wide but covers 762 mm once it overlaps its neighbour. Counting by full width gives too few sheets.",
@@ -131,6 +138,44 @@ export default function RoofingCalculatorPage() {
           </div>
         </section>
 
+
+        <section id="by-bedrooms" className="bg-mist py-24 md:py-28">
+          <div className={wrap}>
+            <SectionHead
+              label="Quick answer"
+              title="How many iron sheets for a 1, 2, 3 or 4 bedroom house?"
+              text={`For a bungalow with a simple two-slope roof. Use the calculator above with your real roof size for an exact count.`}
+            />
+            <div className="mx-auto mt-12 max-w-3xl overflow-x-auto rounded-3xl border border-line bg-white">
+              <table className="w-full text-left text-[15px]">
+                <thead className="border-b border-line text-sm text-slate">
+                  <tr>
+                    <th scope="col" className="px-5 py-4 font-medium">House</th>
+                    <th scope="col" className="hidden px-5 py-4 font-medium sm:table-cell">Roof area</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Corrugated sheets, {SHEET_M} m</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Or box profile</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bungalows.map((b) => (
+                    <tr key={b.beds} className="border-b border-line last:border-0">
+                      <th scope="row" className="px-5 py-4 font-semibold text-charcoal-deep">
+                        {b.beds} bedroom{b.beds > 1 ? "s" : ""}
+                        <span className="block whitespace-nowrap text-sm font-normal text-slate">about {b.area} m²</span>
+                      </th>
+                      <td className="hidden whitespace-nowrap px-5 py-4 sm:table-cell">about {b.roof} m²</td>
+                      <td className="px-5 py-4 font-semibold">about {b.sheets3m}</td>
+                      <td className="whitespace-nowrap px-5 py-4 font-semibold">about {b.boxMetres} m</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mx-auto mt-6 max-w-3xl text-[15px] leading-relaxed text-slate">
+              The roof is taken as about {ROOF_FACTOR} times the floor area, for a 20 to 25° slope and a 600 mm overhang, with 5% spare. A hip roof, a steeper pitch or a bigger overhang needs more. A maisonette only needs a roof over its ground floor, so it needs fewer sheets than a bungalow with the same number of bedrooms.
+            </p>
+          </div>
+        </section>
 
         <div className="pb-12">
           <div className={wrap}>

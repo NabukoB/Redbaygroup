@@ -29,6 +29,10 @@ export const millions = (n: number) => `KSh ${(Math.round(n / 10_000) / 100).toL
 export const designFacts = (d: Design) =>
   [`${d.bedrooms} bed`, d.storeys === 1 ? "Bungalow" : `${d.storeys} storeys`, `${d.area} m²`].join(" · ");
 
+// Photo descriptions with the bedroom count and size added, so image search and AI answers can match "4 bedroom round house" and similar
+export const designPhotos = (d: Design): NonEmpty<ProjectPhoto> =>
+  d.photos.map((ph) => ({ ...ph, alt: `${ph.alt} (${d.name}: ${d.bedrooms}-bedroom ${d.storeys === 1 ? "bungalow" : `${d.storeys}-storey house`} design, about ${d.area} m²)` })) as unknown as NonEmpty<ProjectPhoto>;
+
 // Photos are numbered 1, 2, 3... in the design's folder. Every design needs at least one.
 const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
   { file: "1", alt: first },

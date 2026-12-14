@@ -1,6 +1,7 @@
 // Practical building guides (November 2026). General advice only: no prices, distances or
 // regulatory figures without a source. Each guide links to real Redbay work.
 import type { Insight } from "./insights";
+import { cementFor, houseSizes, sizeLabel } from "./house-quantities";
 
 export const practicalInsights: Insight[] = [
   {
@@ -813,6 +814,22 @@ export const practicalInsights: Insight[] = [
           "Reinforcement steel, which comes from the structural drawings",
           "Formwork, binding wire, damp-proof membrane and curing materials",
           "Water and delivery to the site",
+        ],
+      },
+      {
+        heading: "How many bags of cement for a 2, 3, 4 or 5 bedroom house",
+        body: [
+          "For the whole house, from the footings to the plaster and floor screed, a simple block house uses about 3 bags of cement per square metre of floor. That gives:",
+        ],
+        list: houseSizes.map((h) => {
+          const c = cementFor(h.area, h.storeys);
+          return `${sizeLabel(h)}: about ${c.bags.toLocaleString("en-KE")} bags of cement (roughly ${(Math.round((c.bags * 0.9) / 10) * 10).toLocaleString("en-KE")} to ${(Math.round((c.bags * 1.2) / 10) * 10).toLocaleString("en-KE")}) and about ${c.blocks.toLocaleString("en-KE")} blocks for the walls above the foundation`;
+        }),
+      },
+      {
+        heading: "What moves the cement count",
+        body: [
+          "These counts assume strip footings, a ground slab, block walls 2.8 m high, a ring beam, plaster on both sides and a floor screed, with 4 and 5 bedroom houses built as maisonettes with one concrete upper floor. Deep or raft foundations, stone walls with thick joints, a concrete roof or extra columns all add cement. A bill of quantities from your drawings gives the real number.",
         ],
       },
       {

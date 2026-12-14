@@ -1,5 +1,6 @@
 import { PRECAST_RATE, WALL_RATE_HIGH, WALL_RATE_LOW, WALL_RATE_RANGE, ksh } from "./wall";
 import { products } from "./products";
+import { houseSizes, roofFor } from "./house-quantities";
 
 // Roofing sheet prices from the shop, so the guide always matches it
 const sheetPrice = (slug: string) => products.find((p) => p.slug === slug)!.price;
@@ -559,6 +560,15 @@ export const moreInsights: Insight[] = [
           `Box profile, matte: ${ksh(sheetPrice("box-profile-matte-g30"))} a metre in gauge 30, ${ksh(sheetPrice("box-profile-matte-g28"))} in gauge 28`,
           `Tile profiles (Europe, Jenga, Classic Brit): ${ksh(sheetPrice("europe-tile-g30"))} a metre in gauge 30, ${ksh(sheetPrice("europe-tile-g28"))} in gauge 28`,
         ],
+      },
+      {
+        heading: "How many iron sheets for a house",
+        body: [
+          `For a bungalow with a simple two-slope roof, counting 3 m corrugated sheets with 5% spare:`,
+        ],
+        list: houseSizes
+          .filter((h) => h.beds <= 4)
+          .map((h) => `${h.beds} bedroom${h.beds > 1 ? "s" : ""} (about ${h.area} m²): about ${roofFor(h.area).sheets3m} sheets, or about ${roofFor(h.area).boxMetres} m of box profile`),
       },
       {
         heading: "How to check sheets before you buy",

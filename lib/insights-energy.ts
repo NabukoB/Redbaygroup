@@ -2,6 +2,15 @@
 // and reports on the 2018 revocation of the Solar Water Heating Regulations. No output figures
 // for specific turbines or panels: those depend on the site and the product.
 import type { Insight } from "./insights";
+import { KWH_PER_KWP, PANEL_W, TARIFF, packages, solarSize, unitsFromBill } from "./solar";
+
+const bills = [3000, 6000, 10000, 15000].map((b) => ({ b, ...solarSize(unitsFromBill(String(b)).daily) }));
+// Energy to lift water: 1 kWh lifts about 367 m³ by 1 m. Pumps turn about 45% of their power into lift.
+const LIFT = 367;
+const PUMP_EFF = 0.45;
+const pumpExample = { m3: 5, head: 80 };
+const pumpKwh = (pumpExample.m3 * pumpExample.head) / LIFT / PUMP_EFF;
+const pumpKw = Math.round((pumpKwh / KWH_PER_KWP) * 1.3 * 10) / 10; // 30% margin for cloudy days and dusty panels
 
 export const energyInsights: Insight[] = [
   {
@@ -289,6 +298,121 @@ export const energyInsights: Insight[] = [
       { label: "Merishaw School, Isinya", href: "/projects/merishaw-school/" },
       { label: "Planning a school building", href: "/insights/planning-a-school-building/" },
       { label: "Redbay Energy: solar and wind", href: "/companies/energy/" },
+    ],
+  },
+  {
+    slug: "how-many-solar-panels-for-a-house-kenya",
+    title: "How Many Solar Panels for a 3 Bedroom House in Kenya?",
+    description:
+      `A 3 bedroom house in Kenya usually needs 3 to 6 solar panels of ${PANEL_W} W, depending on the bill. How to work it out from your Kenya Power bill, with examples.`,
+    date: "2026-12-14",
+    quick:
+      `Divide your monthly Kenya Power bill by about KSh ${TARIFF} to get units, then by 30 for a day. Each ${PANEL_W} W panel gives about ${Math.round(PANEL_W / 1000 * KWH_PER_KWP * 10) / 10} units a day. A 3 bedroom home with a KSh 6,000 bill uses about ${bills[1]!.daily} units a day and needs about ${bills[1]!.panels} panels; most families fit a 3 kW system of 6 panels so there is room to grow.`,
+    sections: [
+      {
+        heading: "Start from your power use, not the number of bedrooms",
+        body: [
+          "Two 3 bedroom houses can use very different amounts of power. One with a gas cooker and LED lights may use 4 units a day; another with an electric water heater, a freezer and a borehole pump may use 15. So the bill is a better guide than the bedroom count.",
+          `A Kenya Power unit is 1 kWh. Once fuel charges, levies and VAT are added, a home pays about KSh ${TARIFF} a unit, so the bill divided by ${TARIFF} gives the units for the month.`,
+        ],
+      },
+      {
+        heading: "From units to panels",
+        body: [
+          `In Kenya, 1 kW of panels gives about ${KWH_PER_KWP} units on an average day once heat, dust and wiring losses are counted. A ${PANEL_W} W panel, the common size for homes, gives about ${Math.round(PANEL_W / 1000 * KWH_PER_KWP * 10) / 10} units a day. Divide your daily units by that to get the panels:`,
+        ],
+        list: bills.map((x) => `KSh ${x.b.toLocaleString("en-KE")} a month: about ${x.daily} units a day, about ${x.kw} kW, ${x.panels} panels${x.pkg ? ` (the ${x.pkg.kw} kW package covers it)` : ""}`),
+      },
+      {
+        heading: "Batteries for evenings and blackouts",
+        body: [
+          "Panels only work in daylight. Power for the evening, the night and blackouts comes from a battery. A family that uses most of its power after dark needs a bigger battery, not more panels. Lithium batteries last longer and can be used more deeply than the older lead-acid type.",
+          `As a guide, our packages pair ${packages.map((p) => `${p.kw} kW with ${p.battery} kWh`).join(", ")} of lithium battery.`,
+        ],
+      },
+      {
+        heading: "Roof space",
+        body: [
+          `A ${PANEL_W} W panel is about 2.3 m by 1.1 m. Six panels need about 16 m² of roof facing north, east or west, without shade from trees, a water tank or a neighbour's building. Shade on part of one panel cuts the output of the whole row.`,
+        ],
+      },
+      {
+        heading: "Big loads change the size",
+        body: ["These appliances use far more than lights and a TV, so list them before sizing:"],
+        list: [
+          "Instant showers and electric water heaters: a solar water heater is cheaper",
+          "Electric cookers and ovens: gas or a planned induction circuit is usually better",
+          "Borehole and booster pumps: often best on their own solar pump",
+          "Irons, kettles and washing machines: fine on a larger inverter, used in daylight",
+        ],
+      },
+      {
+        heading: "Who should install it",
+        body: [
+          "Kenyan rules require solar systems to be installed by a solar technician licensed by EPRA, the energy regulator. Ask the installer for the licence, a written list of parts with brands and warranties, and a test of the system before you pay the final amount.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Solar calculator", href: "/solar-calculator/" },
+      { label: "1, 3 and 5 kW solar packages", href: "/companies/energy/#packages" },
+      { label: "Net metering in Kenya", href: "/insights/net-metering-kenya/" },
+      { label: "Solar water heaters", href: "/insights/solar-water-heaters-kenya/" },
+    ],
+  },
+  {
+    slug: "solar-borehole-pump-kenya",
+    title: "Solar Borehole Pumps in Kenya: Sizing and What to Check",
+    description:
+      "How to size a solar borehole pump in Kenya from the water you need and the depth, why a tank beats a battery, and what to check before you buy.",
+    date: "2026-12-14",
+    quick:
+      `A solar pump is sized from two numbers: how much water you need a day and the total height it is lifted. Pumping ${pumpExample.m3} m³ a day from ${pumpExample.head} m needs about ${Math.round(pumpKwh * 10) / 10} units a day, or about ${pumpKw} kW of panels. The pump fills a raised tank by day, and the tank stores the water, so no battery is needed.`,
+    sections: [
+      {
+        heading: "Why solar suits a borehole",
+        body: [
+          "A borehole pump is one of the biggest loads on a home, farm or school. On Kenya Power it can make up a large part of the bill, and on a generator it burns fuel every day. A solar pump runs on daylight, which is when the sun is there anyway, and fills a tank that serves the house day and night.",
+        ],
+      },
+      {
+        heading: "The two numbers that size the pump",
+        body: [],
+        list: [
+          "Water a day: a family of five may use 500 to 1,000 litres, more with a garden, livestock or tenants. Schools and farms should count per learner, per animal and per hectare",
+          "Total lift (head): the depth to the water when pumping, plus the height of the tank, plus friction in the pipe. The yield test report from the driller gives the pumping water level",
+        ],
+      },
+      {
+        heading: "A worked example",
+        body: [
+          `It takes about 1 unit (kWh) to lift ${LIFT} m³ of water by 1 m. Pumps and their controllers turn roughly ${Math.round(PUMP_EFF * 100)}% of the power into lift. So ${pumpExample.m3} m³ a day from a total head of ${pumpExample.head} m needs ${pumpExample.m3} × ${pumpExample.head} ÷ ${LIFT} ÷ ${PUMP_EFF} = about ${Math.round(pumpKwh * 10) / 10} units a day.`,
+          `With 1 kW of panels giving about ${KWH_PER_KWP} units a day, and 30% extra for cloudy days and dust, that is about ${pumpKw} kW of panels. The pump supplier then picks a pump whose curve delivers that flow at that head in about 5 to 6 hours of good sun.`,
+        ],
+      },
+      {
+        heading: "Let the tank be the battery",
+        body: [
+          "Storing water is far cheaper than storing power. Size the tank for one to three days of use, raise it so water reaches the house by gravity, and the pump only needs to run when the sun is up. Batteries are only worth it when water must be pumped at night.",
+        ],
+      },
+      {
+        heading: "What to check before you buy",
+        body: [],
+        list: [
+          "The borehole's safe yield from the test report: never pump more than the borehole can give",
+          "A pump made for solar, either a DC pump or an AC pump with a solar pump inverter",
+          "Dry-run protection and a float switch in the tank, so the pump stops when the water is low or the tank is full",
+          "Water quality: salty or sandy water wears pumps faster, so ask for a pump rated for it",
+          "A permit from the Water Resources Authority for the borehole, and a secure frame for the panels",
+        ],
+      },
+    ],
+    related: [
+      { label: "Solar calculator", href: "/solar-calculator/" },
+      { label: "Water tank size for a home", href: "/insights/water-tank-size-for-a-home-kenya/" },
+      { label: "Solar for schools", href: "/insights/solar-for-schools-kenya/" },
+      { label: "Redbay Energy", href: "/companies/energy/" },
     ],
   },
 ];

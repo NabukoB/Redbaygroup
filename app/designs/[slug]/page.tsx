@@ -7,7 +7,7 @@ import { Gallery } from "@/components/gallery";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
-import { designPrice, designs, millions } from "@/lib/designs";
+import { designPhotos, designPrice, designs, millions } from "@/lib/designs";
 import { pageMeta } from "@/lib/seo";
 import { imgSrc, site } from "@/lib/site";
 import { neighbours } from "@/lib/utils";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/designs/[slug]">)
   const cover = `${site.url}${imgSrc(`/designs/${d.slug}`, "1", 1600)}`;
   return {
     ...meta,
-    openGraph: { ...meta.openGraph, images: [{ url: cover, alt: d.photos[0].alt }] },
+    openGraph: { ...meta.openGraph, images: [{ url: cover, alt: designPhotos(d)[0].alt }] },
     twitter: { ...meta.twitter, images: [cover] },
   };
 }
@@ -47,7 +47,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
     genre: "Architectural concept design",
     url: `${site.url}${base}/`,
     publisher: { "@id": `${site.url}/#organization` },
-    image: d.photos.map((ph) => ({ "@type": "ImageObject", contentUrl: `${site.url}${imgSrc(base, ph.file, 1600)}`, caption: ph.alt })),
+    image: designPhotos(d).map((ph) => ({ "@type": "ImageObject", contentUrl: `${site.url}${imgSrc(base, ph.file, 1600)}`, caption: ph.alt })),
   };
 
   return (
@@ -122,7 +122,7 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
         <section className="pb-20">
           <div className={wrap}>
             <h2 className="sr-only">Views of the design</h2>
-            <Gallery base={base} photos={d.photos} />
+            <Gallery base={base} photos={designPhotos(d)} />
           </div>
         </section>
 

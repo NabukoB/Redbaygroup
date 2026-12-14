@@ -194,6 +194,36 @@ export const houseInsights: Insight[] = [
       { label: "Home designs", href: "/designs/" },
       { label: "Ensuite Maisonette with Roof Terrace design", href: "/designs/ensuite-maisonette-roof-terrace/" },
       { label: "Cost of building per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
+      { label: "Cost of building a 6 bedroom house or mansion", href: "/insights/cost-of-building-a-6-bedroom-house-kenya/" },
+    ],
+  }),
+  make({
+    slug: "cost-of-building-a-6-bedroom-house-kenya",
+    title: "Cost of Building a 6 Bedroom House or Mansion in Kenya",
+    description:
+      "What a 6 bedroom house or mansion costs to build in Kenya at Redbay's guide rates, from standard to luxury finish, and what makes a big house cost more.",
+    what: "a 6 bedroom house",
+    area: 320,
+    sizeNote:
+      "We use 320 m² as a common size for a 6 bedroom house, usually a maisonette with every bedroom ensuite. What people call a mansion is often 400 m² or more, with a cinema or gym room, a guest wing and wide terraces. Measure the floor area on your plan and use your own figure.",
+    typeHeading: "What makes a mansion cost more",
+    typeBody: [
+      "Above about 300 m², most owners choose a luxury finish, and the finish moves the price far more than the number of rooms. The cost climbs with:",
+    ],
+    typeList: [
+      "Double-height living rooms and wide glass, which need steel or deeper beams",
+      "A concrete flat roof or roof terrace instead of a sheet roof",
+      "Imported fittings, natural stone, timber floors and feature lighting",
+      "A lift, a swimming pool, gate automation and a full security system",
+      "A staff quarter or guest wing, which is priced as a separate building",
+      "Bigger solar, water storage and backup power for a large household",
+    ],
+    related: [
+      { label: "House cost calculator", href: "/house-cost-calculator/?area=320" },
+      { label: "Hillside Villa design", href: "/designs/hillside-villa/" },
+      { label: "Mediterranean Villa design", href: "/designs/mediterranean-villa/" },
+      { label: "Cost of building a 5 bedroom house", href: "/insights/cost-of-building-a-5-bedroom-house-kenya/" },
+      { label: "Cost of building per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },
     ],
   }),
 ];

@@ -1,6 +1,6 @@
 import Link from "@/components/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { designFacts, designPrice, millions, type Design } from "@/lib/designs";
+import { designFacts, designPhotos, designPrice, millions, type Design } from "@/lib/designs";
 import { imgSrc, site } from "@/lib/site";
 
 const whatsappLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -9,7 +9,7 @@ const whatsappLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${en
 // and a WhatsApp button to ask about it without opening the page first.
 export function DesignCard({ d, isNew = false }: { d: Design; isNew?: boolean }) {
   const base = `/designs/${d.slug}`;
-  const cover = d.photos[0];
+  const cover = designPhotos(d)[0];
   const price = millions(designPrice(d));
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white">

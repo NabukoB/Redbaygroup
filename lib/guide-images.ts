@@ -22,6 +22,7 @@ export const guideImages: Record<string, GuideImage> = {
   "home-renovation-cost-kenya": panel("clipboard", "Renovating a house"),
   "cost-of-building-a-2-bedroom-house-kenya": p("tala-bungalow-shell", "finished-roof", "Bungalow in Tala, Kangundo with a grey stone-coated tile hipped roof and steel windows"),
   "cost-of-building-a-3-bedroom-bungalow-kenya": p("kakamega-bungalow", "finished-front", "Finished family bungalow in Kakamega with a dark tiled hipped roof and steel windows"),
+  "cost-of-building-a-6-bedroom-house-kenya": d("hillside-villa", "1", "Hillside Villa design: a three-storey house on a sloping plot with balconies on every floor"),
   "cost-of-building-a-4-bedroom-maisonette-kenya": p("lukenya-four-bedroom", "finished-stone-cladding", "Four-bedroom house in Lukenya with yellow and charcoal stone cladding"),
   "cost-of-building-a-5-bedroom-house-kenya": p("diani-maisonette", "front-pergolas", "Coastal maisonette in Diani with coral stone cladding and a glass balcony"),
   "does-your-quotation-include-everything": panel("clipboard", "Quotation checklist"),
@@ -84,6 +85,8 @@ export const guideImages: Record<string, GuideImage> = {
   // Solar, water and energy
   "solar-power-for-homes-and-schools": panel("sun", "Solar power"),
   "net-metering-kenya": panel("plug", "Net metering"),
+  "how-many-solar-panels-for-a-house-kenya": panel("sun", "Solar panels for a home"),
+  "solar-borehole-pump-kenya": panel("droplets", "Solar borehole pump"),
   "solar-for-schools-kenya": panel("sun", "Solar for schools"),
   "solar-water-heaters-kenya": panel("thermometer", "Solar water heaters"),
   "small-wind-turbines-kenya": panel("wind", "Small wind turbines"),
