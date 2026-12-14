@@ -280,3 +280,17 @@ describe("house quantities", () => {
     for (const a of [50, 80, 120]) expect(cementFor(a).perM2).toBeCloseTo(3.09, 1);
   });
 });
+
+import { isComputer, toWhatsAppWeb } from "@/lib/whatsapp-web";
+describe("WhatsApp on computers", () => {
+  it("sends computers to WhatsApp Web with the same number and message", () => {
+    expect(toWhatsAppWeb("https://wa.me/254725546059?text=Hello%20Redbay%2C%20a%20quote")).toBe("https://web.whatsapp.com/send?phone=254725546059&text=Hello+Redbay%2C+a+quote");
+    expect(toWhatsAppWeb("https://wa.me/254725546059")).toBe("https://web.whatsapp.com/send?phone=254725546059");
+    expect(toWhatsAppWeb("tel:+254725546059")).toBe("tel:+254725546059");
+  });
+  it("only treats a computer as a computer", () => {
+    expect(isComputer("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0", false)).toBe(true);
+    expect(isComputer("Mozilla/5.0 (Linux; Android 14; Pixel 7) Mobile Safari", true)).toBe(false);
+    expect(isComputer("Mozilla/5.0 (iPad; CPU OS 17_0)", true)).toBe(false);
+  });
+});

@@ -64,6 +64,14 @@ export default function ContactPage() {
               <Phone className="h-6 w-6" aria-hidden="true" />
               Call {site.phone}
             </a>
+            <div className="hidden items-center gap-5 rounded-2xl border border-line p-5 sm:col-span-2 lg:flex">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+              <img src="/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Redbay Group" width={112} height={112} className="h-28 w-28 shrink-0" />
+              <p className="text-[15px] leading-relaxed text-slate">
+                <span className="block font-semibold text-charcoal-deep">On a computer?</span>
+                Scan this with your phone camera to chat on WhatsApp, or use the green button to open WhatsApp Web.
+              </p>
+            </div>
             <a href="#message" className="flex h-14 items-center justify-center gap-2 rounded-2xl border border-line px-6 font-semibold text-charcoal-deep transition-colors hover:bg-mist sm:col-span-2">
               <Mail className="h-5 w-5" aria-hidden="true" />
               Leave a message instead

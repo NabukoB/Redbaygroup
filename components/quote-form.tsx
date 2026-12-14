@@ -4,6 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { send } from "@/components/tracker";
 import { buildQuote } from "@/lib/quote";
+import { whatsappFor } from "@/lib/whatsapp-web";
 import { site } from "@/lib/site";
 
 // Short quote form. Two ways to send: open WhatsApp with the answers written out,
@@ -105,7 +106,7 @@ export function QuoteForm({ simple = false }: { simple?: boolean }) {
     if (location.hostname === "redbaygroup.co.ke")
       send("whatsapp", location.pathname);
     window.open(
-      `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(result.message)}`,
+      whatsappFor(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(result.message)}`),
       "_blank",
       "noopener",
     );

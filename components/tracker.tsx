@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { NOTRACK_KEY, ownVisitsIgnored } from "@/lib/own-visits";
+import { whatsappFor } from "@/lib/whatsapp-web";
 import { detectSource, isSource, type Source } from "@/lib/visit-source";
 
 // Counts page views and WhatsApp/phone taps on our own server (hit.php).
@@ -80,9 +81,13 @@ export function Tracker() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a");
-      if (!a || location.hostname !== "redbaygroup.co.ke") return;
-      if (a.href.startsWith("https://wa.me/")) send("whatsapp", location.pathname);
-      else if (a.href.startsWith("tel:")) send("call", location.pathname);
+      if (!a) return;
+      const wa = a.href.startsWith("https://wa.me/");
+      if (location.hostname === "redbaygroup.co.ke") {
+        if (wa) send("whatsapp", location.pathname);
+        else if (a.href.startsWith("tel:")) send("call", location.pathname);
+      }
+      if (wa) a.href = whatsappFor(a.href); // computers go straight to WhatsApp Web
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
