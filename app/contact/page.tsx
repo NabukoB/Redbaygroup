@@ -123,13 +123,13 @@ export default function ContactPage() {
             <div className="lg:col-span-5">
               <SectionHead
                 label="Leave a message"
-                title="Tell us about your project."
-                text="Fill this in and send it to us on WhatsApp, or as a message if you prefer. We reply during working hours."
+                title="Leave us a message."
+                text="Four quick details and we call you back during working hours."
                 center={false}
               />
             </div>
             <div className="lg:col-span-7">
-              <QuoteForm />
+              <QuoteForm simple />
             </div>
           </div>
         </section>
