@@ -59,6 +59,8 @@ const links = [
   { href: "/designs/", label: "Designs" },
   { href: "/shop/", label: "Shop" },
   { href: "/about/", label: "About" },
+  // Plain "Contact" too: someone looking for the phone number or email will not think to press "Get a quote"
+  { href: "/contact/", label: "Contact" },
 ];
 
 export function Nav() {
