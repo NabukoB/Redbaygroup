@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageCircle } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { send } from "@/components/tracker";
 import { buildQuote } from "@/lib/quote";
@@ -281,25 +282,41 @@ export function QuoteForm({ simple = false }: { simple?: boolean }) {
       )}
       {simple ? (
         <>
-          <button
-            type="submit"
-            disabled={busy}
-            onClick={() => (mode.current = "enquiry")}
-            className="mt-8 inline-flex h-14 w-full items-center justify-center rounded-full bg-red px-8 text-base font-semibold text-white transition-colors hover:bg-red/90 disabled:opacity-60 sm:w-auto"
-          >
-            {busy ? "Sending…" : "Send message"}
-          </button>
-          <p className="mt-4 text-sm leading-relaxed text-slate">
-            We call you back during working hours. Your details are used only to
-            reply, never sold.{" "}
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <button
+              type="submit"
+              disabled={busy}
+              onClick={() => (mode.current = "enquiry")}
+              className="inline-flex h-14 w-full items-center justify-center rounded-full bg-red px-8 text-base font-semibold text-white transition-colors hover:bg-red/90 disabled:opacity-60"
+            >
+              {busy ? "Sending…" : "Send message"}
+            </button>
             <button
               type="submit"
               onClick={() => (mode.current = "whatsapp")}
-              className="font-medium text-charcoal-deep underline underline-offset-4 hover:text-red"
+              className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 text-base font-semibold text-white transition-colors hover:bg-[#1ebe5b]"
             >
-              Send it on WhatsApp instead
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              Send on WhatsApp
             </button>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-slate">
+            Send message: we call you back during working hours. Send on
+            WhatsApp: opens WhatsApp with your answers filled in, so you can add
+            photos or drawings.
           </p>
+          <a
+            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Redbay Group, I would like to ask about a project.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 flex items-center justify-center gap-2 rounded-2xl border border-line bg-white px-5 py-4 text-[15px] font-semibold text-charcoal-deep transition-colors hover:border-[#25D366]"
+          >
+            <MessageCircle
+              className="h-5 w-5 text-[#25D366]"
+              aria-hidden="true"
+            />
+            Skip the form: open WhatsApp now
+          </a>
         </>
       ) : (
         <>
