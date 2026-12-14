@@ -8,13 +8,13 @@ f:"/_next/static/chunks/1ua2kfq9s-me6.js"
 c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Ld","p":false,"v":null}}]]
 a:[["children",{"s":{"n":"slug","t":"d","k":"cost-of-building-a-3-bedroom-bungalow-kenya","s":["topics"]},"h":66048,"d":{"r":"$Lb","p":false,"v":"$9"},"c":"$Qc"}]]
 7:[["children",{"s":"insights","h":131584,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
-0:{"P":null,"c":["","insights","cost-of-building-a-3-bedroom-bungalow-kenya",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0bx6jbv190r7z.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1ua2kfq9s-me6.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3448fkh50bxvg.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en-KE","className":"h-full","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$11",["$L12"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"QQO0Xmj4VaGlKptWiBw6-"}
+0:{"P":null,"c":["","insights","cost-of-building-a-3-bedroom-bungalow-kenya",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0bx6jbv190r7z.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1ua2kfq9s-me6.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3448fkh50bxvg.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en-KE","className":"h-full","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6"]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Le","p":false,"v":null}},"m":"$undefined","G":["$11",["$L12"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"m0Nxxr5k0xyngVr8L2c_O"}
 13:I[89254,["$f","$10"],"NavProgress"]
 14:I[35259,["$f","$10"],"MotionProvider"]
 15:I[39756,["$f","$10"],"default"]
 16:I[37457,["$f","$10"],"default"]
 17:"/_next/static/chunks/31cflanb3i3q3.js"
-18:"/_next/static/chunks/1jbt9vw9-wawr.js"
+18:"/_next/static/chunks/1jxjchbof3ejn.js"
 19:I[47401,["$f","$10","$17","$18"],"Nav"]
 1a:I[22016,["$f","$10","$17","$18"],""]
 20:I[46993,["$f","$10"],"WhatsAppFloat"]
@@ -31,7 +31,7 @@ a:[["children",{"s":{"n":"slug","t":"d","k":"cost-of-building-a-3-bedroom-bungal
 6:["$","$L21",null,{}]
 8:["$","$1","c",{"children":[null,["$","$L15",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L16",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
 b:["$","$1","c",{"children":[null,["$","$L15",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L16",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-d:["$","$1","c",{"children":["$L22",[["$","script","script-0",{"src":"/_next/static/chunks/31cflanb3i3q3.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1jbt9vw9-wawr.js","async":true,"nonce":"$undefined"}]],["$","$L23",null,{"children":["$","$24",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]]}]
+d:["$","$1","c",{"children":["$L22",[["$","script","script-0",{"src":"/_next/static/chunks/31cflanb3i3q3.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/1jxjchbof3ejn.js","async":true,"nonce":"$undefined"}]],["$","$L23",null,{"children":["$","$24",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]]}]
 e:["$","$1","h",{"children":[null,["$","$L27",null,{"children":"$L28"}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$24",null,{"name":"Next.Metadata","children":"$L2b"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
 12:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0bx6jbv190r7z.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 9:C
