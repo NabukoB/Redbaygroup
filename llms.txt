@@ -35,7 +35,6 @@
 - [Site supervision](https://redbaygroup.co.ke/site-supervision/): stage inspections, materials and payment checks, and photo reports for people building with their own fundi or contractor.
 - [Building inspection](https://redbaygroup.co.ke/building-inspection/): written defects report for a house or build, with priorities and rough repair costs. Not a structural certificate.
 - [Book a site visit](https://redbaygroup.co.ke/book-a-site-visit/): request a visit for a quote, supervision or inspection, by WhatsApp or enquiry form.
-- [Get a quote](https://redbaygroup.co.ke/get-a-quote/): short form that opens WhatsApp with project details, or sends an enquiry.
 
 ## Specialised services
 
@@ -53,7 +52,7 @@
 - [Redbay Schools](https://redbaygroup.co.ke/companies/schools/): Developing functional, inspiring and adaptable educational infrastructure for schools and learning institutions.
 - [Redbay Interiors](https://redbaygroup.co.ke/companies/interiors/): Transforming spaces through thoughtful design, quality finishes and functional interior solutions.
 - [Redbay Energy](https://redbaygroup.co.ke/companies/energy/): Delivering solar and wind energy solutions for homes, institutions and developments.
-- [Redbay Essentials](https://redbaygroup.co.ke/companies/essentials/): Quality building materials for homes and projects: water storage tanks, roofing sheets and chain link fencing.
+- [Redbay Essentials](https://redbaygroup.co.ke/shop/): Quality building materials for homes and projects: water storage tanks, roofing sheets and chain link fencing.
 
 ## Areas served
 
