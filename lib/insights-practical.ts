@@ -1039,7 +1039,7 @@ export const practicalInsights: Insight[] = [
     related: [
       { label: "Water tank shop", href: "/shop/" },
       { label: "Rainwater harvesting for homes", href: "/insights/rainwater-harvesting-for-homes/" },
-      { label: "Get a quote", href: "/get-a-quote/" },
+      { label: "Get a quote", href: "/contact/" },
       { label: "Water tank waterproofing", href: "/insights/water-tank-waterproofing/" },
       { label: "Solar water heaters in Kenya", href: "/insights/solar-water-heaters-kenya/" },
     ],

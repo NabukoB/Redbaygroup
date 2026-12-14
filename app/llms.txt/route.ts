@@ -57,7 +57,6 @@ export function GET() {
     `- [Site supervision](${u("/site-supervision/")}): stage inspections, materials and payment checks, and photo reports for people building with their own fundi or contractor.`,
     `- [Building inspection](${u("/building-inspection/")}): written defects report for a house or build, with priorities and rough repair costs. Not a structural certificate.`,
     `- [Book a site visit](${u("/book-a-site-visit/")}): request a visit for a quote, supervision or inspection, by WhatsApp or enquiry form.`,
-    `- [Get a quote](${u("/get-a-quote/")}): short form that opens WhatsApp with project details, or sends an enquiry.`,
     "",
     "## Specialised services",
     "",

@@ -275,7 +275,7 @@ export const topicInsights: Insight[] = [
     related: [
       { label: "Roofing options in Kenya", href: "/insights/roofing-options-kenya/" },
       { label: "Types of iron sheets in Kenya", href: "/insights/types-of-iron-sheets-kenya/" },
-      { label: "Get a quote", href: "/get-a-quote/" },
+      { label: "Get a quote", href: "/contact/" },
       { label: "Roofing mistakes in Kenya", href: "/insights/roofing-mistakes-kenya/" },
     ],
   },

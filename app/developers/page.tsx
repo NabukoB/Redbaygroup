@@ -28,7 +28,7 @@ const offers = [
   {
     title: "Build it",
     text: "Redbay builds the development from foundation to finishes under one contract, with payments tied to finished stages.",
-    href: "/get-a-quote/",
+    href: "/contact/",
     cta: "Get a quote",
   },
   {

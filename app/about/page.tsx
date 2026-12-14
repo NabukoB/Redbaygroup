@@ -1,9 +1,8 @@
 import { CredentialsPanel, OtherCompanies, StepsSection } from "@/components/blocks";
-import { BuildSteps } from "@/components/build-steps";
 import { Badge, CtaPanel, Footer, Nav, PageHero, SectionHead, wrap } from "@/components/chrome";
 import { Reveal } from "@/components/reveal";
 import { pageMeta } from "@/lib/seo";
-import { approach, areas, mission, site, values, vision } from "@/lib/site";
+import { areas, mission, site, values, vision } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "About Us: Kenyan Building Contractors Since 2019",
@@ -82,17 +81,6 @@ export default function AboutPage() {
                 </ul>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="border-t border-line py-24 md:py-28">
-          <div className={wrap}>
-            <SectionHead
-              label="Our approach"
-              title="Quality in every detail."
-              text="Good development starts with sound planning and is defined by the quality of its execution."
-            />
-            <BuildSteps items={approach} />
           </div>
         </section>
 

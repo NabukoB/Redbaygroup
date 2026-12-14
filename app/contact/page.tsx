@@ -1,4 +1,5 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, ThumbsUp } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, ClipboardList, Mail, MapPin, MessageCircle, Phone, SearchCheck, ThumbsUp } from "lucide-react";
+import Link from "@/components/link";
 import { Footer, Nav, PageHero, SectionHead, whatsappLink, wrap } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteForm } from "@/components/quote-form";
@@ -17,6 +18,13 @@ const faqLd = {
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
+
+// The other ways to start, which used to be scattered across separate pages in the menu
+const starts = [
+  { href: "/book-a-site-visit/", icon: CalendarCheck, name: "Book a site visit", text: "Tell us where the site is and what you need. We reply to agree the day and time." },
+  { href: "/bill-of-quantities-service/", icon: ClipboardList, name: "Order a bill of quantities", text: "An itemised BoQ from your drawings at KSh 150 per m² of floor area, ready in 72 hours for a home." },
+  { href: "/building-inspection/", icon: SearchCheck, name: "Get a building inspection", text: "Cracks, leaks or buying a house? A written report of what is wrong and what to fix first." },
+];
 
 export default function ContactPage() {
   const tel = `tel:${site.phone.replace(/\s/g, "")}`;
@@ -111,6 +119,25 @@ export default function ContactPage() {
                     </Reveal>
                 );
               })}
+            </ul>
+            <h2 className="mt-12 text-xl font-semibold tracking-tight">Other ways to start</h2>
+            <ul className="mt-4 grid gap-3 md:grid-cols-3">
+              {starts.map((s) => (
+                <li key={s.href} className="h-full">
+                  <Link href={s.href} className="group flex h-full gap-4 rounded-2xl border border-line p-5 transition-colors hover:bg-mist">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red">
+                      <s.icon className="h-5 w-5 text-white" strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2 font-semibold tracking-tight">
+                        {s.name}
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-slate transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                      <span className="mt-1 block text-[15px] leading-relaxed text-slate">{s.text}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
             <div className="mt-8 rounded-3xl border border-line p-6 md:p-8">
               <h2 className="text-xl font-semibold tracking-tight">Opening hours</h2>

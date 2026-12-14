@@ -21,54 +21,73 @@ function Logo() {
   );
 }
 
+type Item = { href: string; name: string; line: string };
+type Group = { id: string; label: string; href: string; match: string[]; items: Item[] };
+
+// The menu, grouped by what a visitor came for. Designs and Projects are the busiest pages,
+// so they stay as direct links; the rest sit in two dropdowns.
+const build: Group = {
+  id: "build-menu",
+  label: "What we build",
+  href: "/services/",
+  match: ["/services", "/companies", "/developers", "/bill-of-quantities-service", "/site-supervision", "/building-inspection"],
+  items: [
+    ...companies.filter((c) => c.slug !== "essentials").map((c) => ({ href: `/companies/${c.slug}/`, name: c.name.replace("Redbay ", ""), line: c.line })),
+    { href: "/services/", name: "Specialised services", line: "Drawings, BoQs, roofing, waterproofing, supervision." },
+    { href: "/developers/", name: "For developers", line: "Rental blocks, hostels and gated plots." },
+  ],
+};
+const tools: Group = {
+  id: "tools-menu",
+  label: "Prices and guides",
+  href: "/insights/",
+  match: ["/insights", "-calculator", "/contractor-checklist", "/hybrid-solar-wind-systems"],
+  items: [
+    { href: "/perimeter-wall-calculator/", name: "Perimeter wall calculator", line: "Wall cost from your boundary length." },
+    { href: "/house-cost-calculator/", name: "House cost calculator", line: "A guide price from your floor area." },
+    { href: "/roofing-sheets-calculator/", name: "Roofing sheets calculator", line: "How many sheets your roof needs." },
+    { href: "/building-materials-calculator/", name: "Building materials calculator", line: "Blocks, cement, sand and ballast." },
+    { href: "/waterproofing-calculator/", name: "Waterproofing calculator", line: "Rolls, primer or kits, with the cost." },
+    { href: "/solar-calculator/", name: "Solar calculator", line: "The system size for your bill." },
+    { href: "/rental-block-calculator/", name: "Rental block calculator", line: "Cost, rent and payback for a rental block." },
+    { href: "/contractor-checklist/", name: "Contractor checklist", line: "One page to check before you sign." },
+    { href: "/insights/", name: "Knowledge Hub", line: "Plain-English building guides." },
+  ],
+};
 const links = [
-  { href: "/about/", label: "About" },
-  { href: "/services/", label: "Services" },
   { href: "/projects/", label: "Projects" },
-  { href: "/developers/", label: "Developers" },
-  { href: "/shop/", label: "Shop" },
   { href: "/designs/", label: "Designs" },
-  { href: "/insights/", label: "Knowledge Hub" },
-  { href: "/contact/", label: "Contact" },
+  { href: "/shop/", label: "Shop" },
+  { href: "/about/", label: "About" },
 ];
 
 export function Nav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dropOpen, setDropOpen] = useState(false);
-  const dropRef = useRef<HTMLDivElement>(null);
+  const [dropOpen, setDropOpen] = useState<string | null>(null);
 
   // Close menus when the page changes
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setMenuOpen(false);
-    setDropOpen(false);
+    setDropOpen(null);
   }
 
-  // Close the dropdown on outside click or Escape
+  // Close menus on Escape
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (dropRef.current && !dropRef.current.contains(e.target as Node)) setDropOpen(false);
-    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (dropRef.current?.contains(document.activeElement)) {
-          dropRef.current.querySelector("button")?.focus();
-        }
-        setDropOpen(false);
+        setDropOpen(null);
         setMenuOpen(false);
       }
     };
-    document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("click", onClick);
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
   const isActive = (href: string) => pathname === href || pathname === href.replace(/\/$/, "") || pathname.startsWith(href);
+  const inGroup = (g: Group) => g.match.some((m) => pathname.includes(m));
   const linkCls = (href: string) =>
     `hover:text-charcoal-deep ${isActive(href) ? "text-charcoal-deep font-medium" : ""}`;
 
@@ -85,54 +104,15 @@ export function Nav() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-[15px] text-slate lg:flex" aria-label="Main">
-          <Link className={linkCls("/about/")} href="/about/">About</Link>
-          <div
-            className="relative"
-            ref={dropRef}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropOpen(false);
-            }}
-          >
-            <button
-              type="button"
-              className={`flex items-center gap-1 hover:text-charcoal-deep ${pathname.startsWith("/companies") || pathname.startsWith("/developers") ? "font-medium text-charcoal-deep" : ""}`}
-              aria-expanded={dropOpen}
-              aria-controls="companies-menu"
-              onClick={() => setDropOpen((v) => !v)}
-            >
-              Our divisions
-              <ChevronDown className={`h-4 w-4 transition-transform ${dropOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-            <AnimatePresence>
-              {dropOpen && (
-                <motion.div
-                  id="companies-menu"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18 }}
-                  className="absolute left-1/2 top-9 w-[340px] -translate-x-1/2 rounded-2xl border border-line bg-white p-2 shadow-[0_12px_40px_rgba(28,29,31,0.12)]"
-                >
-                  {companies.map((c) => (
-                    <Link
-                      key={c.slug}
-                      href={`/companies/${c.slug}/`}
-                      className="block rounded-xl px-4 py-3 hover:bg-mist"
-                    >
-                      <span className="block font-medium text-charcoal-deep">{c.name}</span>
-                      <span className="block text-sm text-slate">{c.line}</span>
-                    </Link>
-                  ))}
-                  <Link href="/developers/" className="mt-1 block rounded-xl border-t border-line px-4 py-3 hover:bg-mist">
-                    <span className="block font-medium text-charcoal-deep">For developers</span>
-                    <span className="block text-sm text-slate">Rental blocks, hostels and gated plots</span>
-                  </Link>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-          {links.slice(1).filter((l) => l.href !== "/developers/").map((l) => (
+        <nav className="hidden items-center gap-7 text-[15px] text-slate lg:flex" aria-label="Main">
+          <Dropdown group={build} open={dropOpen === build.id} setOpen={(v) => setDropOpen(v ? build.id : null)} active={inGroup(build)} />
+          {links.slice(0, 2).map((l) => (
+            <Link key={l.href} className={linkCls(l.href)} href={l.href}>
+              {l.label}
+            </Link>
+          ))}
+          <Dropdown group={tools} open={dropOpen === tools.id} setOpen={(v) => setDropOpen(v ? tools.id : null)} active={inGroup(tools)} wide />
+          {links.slice(2).map((l) => (
             <Link key={l.href} className={linkCls(l.href)} href={l.href}>
               {l.label}
             </Link>
@@ -148,7 +128,7 @@ export function Nav() {
             <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
           </a>
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/get-a-quote/">Get a quote</Link>
+            <Link href="/contact/">Get a quote</Link>
           </Button>
           <button
             type="button"
@@ -175,17 +155,7 @@ export function Nav() {
             className="overflow-hidden border-t border-line bg-white lg:hidden"
           >
             <div className={`${wrap} max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain py-3 pb-24`}>
-              <p className="px-1 pb-2 pt-1 text-sm text-slate">Our divisions</p>
-              <ul className="grid grid-cols-2 gap-2">
-                {companies.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/companies/${c.slug}/`} onClick={() => setMenuOpen(false)} className="block rounded-xl bg-mist px-4 py-3 font-medium">
-                      {c.name.replace("Redbay ", "")}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <ul className="mt-3 divide-y divide-line">
+              <ul className="divide-y divide-line pb-2">
                 {links.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} onClick={() => setMenuOpen(false)} className="block px-1 py-3 text-lg font-medium">
@@ -194,13 +164,87 @@ export function Nav() {
                   </li>
                 ))}
               </ul>
+              {[build, tools].map((g) => (
+                <div key={g.id} className="pb-3">
+                  <p className="px-1 pb-2 pt-2 text-sm text-slate">{g.label}</p>
+                  <ul className="grid grid-cols-2 gap-2">
+                    {g.items.map((it) => (
+                      <li key={it.href + it.name}>
+                        <Link href={it.href} onClick={() => setMenuOpen(false)} className="flex h-full items-center rounded-xl bg-mist px-4 py-3 font-medium leading-snug">
+                          {it.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
               <Button asChild className="mt-3 w-full">
-                <Link href="/get-a-quote/" onClick={() => setMenuOpen(false)}>Get a quote</Link>
+                <Link href="/contact/" onClick={() => setMenuOpen(false)}>Get a quote</Link>
               </Button>
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+// A menu heading that goes to its overview page, with a button beside it that opens the list.
+// The list also opens on hover with a mouse.
+function Dropdown({ group, open, setOpen, active, wide = false }: { group: Group; open: boolean; setOpen: (v: boolean) => void; active: boolean; wide?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [open, setOpen]);
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <span className={`flex items-center gap-0.5 ${active ? "font-medium text-charcoal-deep" : ""}`}>
+        <Link href={group.href} className="py-2 hover:text-charcoal-deep">{group.label}</Link>
+        <button
+          type="button"
+          className="flex h-8 w-6 items-center justify-center hover:text-charcoal-deep"
+          aria-expanded={open}
+          aria-controls={group.id}
+          aria-label={`${open ? "Close" : "Open"} the ${group.label} menu`}
+          onClick={() => setOpen(!open)}
+        >
+          <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+      </span>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id={group.id}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18 }}
+            className={`absolute left-1/2 top-full -translate-x-1/2 pt-2 ${wide ? "w-[620px]" : "w-[340px]"}`}
+          >
+            <div className={`rounded-2xl border border-line bg-white p-2 shadow-[0_12px_40px_rgba(28,29,31,0.12)] ${wide ? "grid grid-cols-2 gap-x-1" : ""}`}>
+              {group.items.map((it) => (
+                <Link key={it.href + it.name} href={it.href} className="block rounded-xl px-4 py-3 hover:bg-mist">
+                  <span className="block font-medium text-charcoal-deep">{it.name}</span>
+                  <span className="block text-sm text-slate">{it.line}</span>
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

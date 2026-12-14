@@ -132,7 +132,6 @@ const footerCompany = [
   ["/building-with-a-construction-loan/", "Building with a loan"],
   ["/bill-of-quantities-service/", "BoQ service"],
   ["/book-a-site-visit/", "Book a site visit"],
-  ["/get-a-quote/", "Get a quote"],
   ["/contact/", "Contact"],
 ] as const;
 const footerTools = [

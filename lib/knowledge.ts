@@ -177,7 +177,7 @@ export const topics: Topic[] = [
     help: [
       { label: "Redbay Interiors", text: "Ceilings, floors, kitchens and fit-outs for homes and offices.", href: "/companies/interiors/" },
       { label: "Projects we have built", text: "See finished interiors.", href: "/projects/" },
-      { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/get-a-quote/" },
+      { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/contact/" },
     ],
     message: "Hello Redbay Group, I read your finishing and interiors guides and would like a quote for my project.",
   },
@@ -230,7 +230,7 @@ export const topics: Topic[] = [
       { label: "Solar calculator", text: "The system size for your Kenya Power bill or appliances: 1, 3 or 5 kW.", href: "/solar-calculator/" },
       { label: "Does wind make sense at your site?", text: "A five-question check, then a site assessment by Redbay Energy.", href: "/hybrid-solar-wind-systems/" },
       { label: "Redbay Energy", text: "Solar and wind systems for homes and schools.", href: "/companies/energy/" },
-      { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/get-a-quote/" },
+      { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/contact/" },
     ],
     message: "Hello Redbay Group, I read your solar and energy guides and would like advice for my property.",
   },
@@ -239,7 +239,7 @@ export const topics: Topic[] = [
 type Help = Topic["help"][number];
 
 const boq: Help = { label: "Bill of quantities service", text: "An itemised BoQ from your drawings, with labour and materials listed separately. KSh 150 per m² of floor area.", href: "/bill-of-quantities-service/" };
-const quote: Help = { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/get-a-quote/" };
+const quote: Help = { label: "Get a quote", text: "A short form that opens WhatsApp with your project details.", href: "/contact/" };
 const siteSetup: Help = { label: "Site setup", text: "Site house, toilet, CCTV and a barricade or perimeter wall, so the plot is secure before building starts.", href: "/services/site-setup/" };
 const wallCalc: Help = { label: "Perimeter wall calculator", text: "An instant estimate from your boundary length.", href: "/perimeter-wall-calculator/" };
 const pm: Help = { label: "Project management", text: "Redbay runs the site, the schedule and the payments stage by stage.", href: "/services/project-management/" };

@@ -293,7 +293,7 @@ describe("own-visits switch", () => {
 
 describe("enquiry form", () => {
   const enquire = (extra: Record<string, string> = {}) =>
-    fetch(`${url}/inquiry.php`, { method: "POST", body: new URLSearchParams({ type: "New home", location: "Kitengela", phone: "0712 345 678", page: "/get-a-quote/", ...extra }) });
+    fetch(`${url}/inquiry.php`, { method: "POST", body: new URLSearchParams({ type: "New home", location: "Kitengela", phone: "0712 345 678", page: "/contact/", ...extra }) });
 
   it("saves an enquiry without the IP address", async () => {
     const res = await enquire({ name: "Test" });
