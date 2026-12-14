@@ -128,13 +128,14 @@ export const houseInsights: Insight[] = [
       "The finish: tiles, windows, doors and the kitchen move the price more than the structure",
     ],
     design: {
-      name: "Three-Bedroom Flat-Roof Bungalow",
-      href: "/designs/three-bedroom-flat-roof-bungalow/",
-      area: 110,
-      note: "It has three bedrooms off a central hallway under one roof, plus a terrace that is not counted in that area.",
+      name: "Three-Bedroom Hipped-Roof Bungalow",
+      href: "/designs/three-bedroom-hipped-roof-bungalow/",
+      area: 116,
+      note: "It has a master en-suite, two more bedrooms sharing a bathroom, and a sitting room open to the dining area and kitchen. Its front and back porches are not counted in that area.",
     },
     related: [
       { label: "House cost calculator", href: "/house-cost-calculator/?area=120" },
+      { label: "Three-Bedroom Hipped-Roof Bungalow design", href: "/designs/three-bedroom-hipped-roof-bungalow/" },
       { label: "Three-Bedroom Flat-Roof Bungalow design", href: "/designs/three-bedroom-flat-roof-bungalow/" },
       { label: "Sloping-Roof Three-Bedroom Maisonette design", href: "/designs/sloping-roof-three-bedroom-maisonette/" },
       { label: "Maisonette or bungalow?", href: "/insights/maisonette-or-bungalow/" },

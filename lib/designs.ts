@@ -41,6 +41,52 @@ const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
 
 export const designs: Design[] = [
   {
+    slug: "three-bedroom-hipped-roof-bungalow",
+    bedrooms: 3, storeys: 1, area: 116,
+    name: "Three-Bedroom Hipped-Roof Bungalow",
+    style: "Single-storey family home with an arched front porch",
+    summary:
+      "A 116 m² three-bedroom bungalow with a master en-suite, a sitting room open to the dining area and kitchen, and front and back porches. Footprint 12.5 by 9.8 m.",
+    source: "redbay",
+    size: "About 115.5 m² of rooms on one floor on a 12.5 m by 9.8 m footprint, plus a 9.5 m² front porch and a 7 m² back porch: 132 m² under the roof.",
+    features: [
+      "Dark grey hipped roof with a 600 mm overhang and a timber-clad gable over the entrance",
+      "Arched front porch on sandstone-clad columns, with steps up to a timber front door and a glass sidelight",
+      "Cream walls on a grey stone plinth, white-framed windows and wall lights",
+      "Master bedroom with a built-in wardrobe and its own en-suite",
+      "Bedrooms 2 and 3 with built-in wardrobes, sharing a bathroom off the lobby",
+      "Sitting room open to the dining area, with a large front window",
+      "Open kitchen with a breakfast counter and a back door to a covered back porch",
+      "A lobby with a door keeps the bedroom wing private from the living area",
+    ],
+    floors: [
+      {
+        heading: "Ground floor",
+        rooms: [
+          "Front porch, about 5.4 m by 1.75 m, with steps up",
+          "Sitting room, about 3.4 m by 4.0 m (13.4 m²)",
+          "Dining area, about 4.5 m by 4.0 m (17.8 m²), open to the sitting room",
+          "Open kitchen with a breakfast counter for three",
+          "Back porch, about 3.2 m by 2.2 m, off the kitchen",
+          "Lobby, closed off from the living area by a door",
+          "Master bedroom, about 4.2 m by 3.9 m (16.4 m²), with a built-in wardrobe",
+          "Master en-suite, about 2.4 m by 1.6 m",
+          "Bedroom 2, about 3.8 m by 3.6 m (13.3 m²), with a built-in wardrobe",
+          "Bedroom 3, about 3.6 m by 3.6 m (12.6 m²), with a built-in wardrobe",
+          "Shared bathroom, about 1.4 m by 3.6 m",
+        ],
+      },
+    ],
+    photos: shots([
+      "Front of a cream three-bedroom bungalow with a dark grey hipped roof, a timber-clad gable over an arched front porch on sandstone-clad columns, a timber front door with a glass sidelight and white-framed windows",
+      "Side of the bungalow with two large white-framed windows, the porch corner and steps, a grey stone plinth and flower beds",
+      "The other side of the bungalow, with two large windows and a small bathroom window under the hipped roof",
+      "Back of the bungalow with the back porch and kitchen door, two bedroom windows and a small bathroom window",
+      "3D floor plan: master bedroom with en-suite at the front left, sitting room open to the dining area and kitchen, bedrooms 2 and 3 with a shared bathroom at the back",
+      "Measured ground floor plan, 12.5 m by 9.8 m, with room sizes and the window and door schedules",
+    ]),
+  },
+  {
     slug: "two-bedroom-pitched-roof-bungalow",
     bedrooms: 2, storeys: 1, area: 85,
     name: "Two-Bedroom Pitched-Roof Bungalow",
