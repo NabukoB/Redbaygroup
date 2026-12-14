@@ -1,6 +1,7 @@
-import { Mail, MapPin, MessageCircle, Phone, ThumbsUp } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, ThumbsUp } from "lucide-react";
 import { Footer, Nav, PageHero, SectionHead, whatsappLink, wrap } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
+import { QuoteForm } from "@/components/quote-form";
 import { Reveal } from "@/components/reveal";
 import { pageMeta } from "@/lib/seo";
 import { faqs, openingHours, site } from "@/lib/site";
@@ -18,9 +19,8 @@ const faqLd = {
 };
 
 export default function ContactPage() {
+  const tel = `tel:${site.phone.replace(/\s/g, "")}`;
   const channels = [
-    { icon: MessageCircle, label: "WhatsApp", value: "Send plans and photos", href: whatsappLink(), primary: true },
-    { icon: Phone, label: "Call us", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     {
       icon: Mail,
       label: "Email",
@@ -45,22 +45,47 @@ export default function ContactPage() {
           crumbs={[{ name: "Contact", path: "/contact/" }]}
           label="Start a project"
           title="Get a Building Quote in Kenya"
-          sub="Let’s build something that matters."
-          intro="Planning a home? Developing a school? Transforming a space? Tell us about it and we will come back with clear next steps."
-        />
+          intro="WhatsApp or call us, or leave a message below. Send your drawings, the site location and a few photos, and we come back with an itemised quote."
+        >
+          <div className="grid gap-3 sm:grid-cols-2 lg:mt-14">
+            <a
+              href={whatsappLink("Hello Redbay Group, I would like a quote. My project is: ")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 text-lg font-semibold text-white transition-colors hover:bg-[#1ebe5b]"
+            >
+              <MessageCircle className="h-6 w-6" aria-hidden="true" />
+              WhatsApp us
+            </a>
+            <a
+              href={tel}
+              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-charcoal-deep px-6 text-lg font-semibold text-white transition-colors hover:bg-red"
+            >
+              <Phone className="h-6 w-6" aria-hidden="true" />
+              Call {site.phone}
+            </a>
+            <a href="#message" className="flex h-14 items-center justify-center gap-2 rounded-2xl border border-line px-6 font-semibold text-charcoal-deep transition-colors hover:bg-mist sm:col-span-2">
+              <Mail className="h-5 w-5" aria-hidden="true" />
+              Leave a message instead
+            </a>
+          </div>
+        </PageHero>
 
         <section className="pb-24">
           <div className={wrap}>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <ul className="grid gap-3 sm:grid-cols-3">
               {channels.map((c, i) => {
                 const inner = (
-                  <>
-                    <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${c.primary ? "bg-red" : "bg-charcoal-deep"}`}>
+                  <span className="flex items-center gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-charcoal-deep">
                       <c.icon className="h-5 w-5 text-white" strokeWidth={1.8} aria-hidden="true" />
                     </span>
-                    <span className="mt-8 block text-sm text-slate">{c.label}</span>
-                    <span className="mt-1 block text-lg font-semibold tracking-tight">{c.value}</span>
-                  </>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm text-slate">{c.label}</span>
+                      <span className="block font-semibold tracking-tight">{c.value}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-slate" aria-hidden="true" />
+                  </span>
                 );
                 return (
                   <Reveal as="li" key={c.label} delay={i * 0.05} className="h-full">
@@ -68,7 +93,7 @@ export default function ContactPage() {
                         <a
                           href={c.href}
                           {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="block h-full rounded-3xl bg-mist p-6 transition-colors hover:bg-[#ebebe9]"
+                          className="block h-full rounded-2xl bg-mist px-5 py-4 transition-colors hover:bg-[#ebebe9]"
                         >
                           {inner}
                         </a>
@@ -89,6 +114,22 @@ export default function ContactPage() {
                   </div>
                 ))}
               </dl>
+            </div>
+          </div>
+        </section>
+
+        <section id="message" className="scroll-mt-24 bg-mist py-24 md:py-28">
+          <div className={`${wrap} grid gap-12 lg:grid-cols-12`}>
+            <div className="lg:col-span-5">
+              <SectionHead
+                label="Leave a message"
+                title="Tell us about your project."
+                text="Fill this in and send it to us on WhatsApp, or as a message if you prefer. We reply during working hours."
+                center={false}
+              />
+            </div>
+            <div className="lg:col-span-7">
+              <QuoteForm />
             </div>
           </div>
         </section>
