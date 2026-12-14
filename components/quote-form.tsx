@@ -48,7 +48,9 @@ const field =
 const label = "block text-sm font-medium text-charcoal-deep";
 
 // `simple` is the short version for the contact page: name, phone, project, site and a message.
-export function QuoteForm({ simple = false }: { simple?: boolean }) {
+// `fromCalculator` adds the figures a calculator on the same page shows (its [data-calc-summary] text)
+// to the message, so the visitor does not have to type them again.
+export function QuoteForm({ simple = false, defaultType = "", fromCalculator = "" }: { simple?: boolean; defaultType?: string; fromCalculator?: string }) {
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -84,6 +86,8 @@ export function QuoteForm({ simple = false }: { simple?: boolean }) {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    const calc = fromCalculator ? document.querySelector("[data-calc-summary]")?.textContent?.trim() : "";
+    if (calc) f.set("details", [`${fromCalculator}: ${calc}`, String(f.get("details") ?? "").trim()].filter(Boolean).join("\n"));
     const get = (k: string) => String(f.get(k) ?? "");
     const result = buildQuote({
       type: get("type"),
@@ -141,7 +145,7 @@ export function QuoteForm({ simple = false }: { simple?: boolean }) {
             id="q-type"
             name="type"
             required
-            defaultValue=""
+            defaultValue={defaultType}
             className={field}
           >
             <option value="" disabled>
@@ -276,6 +280,9 @@ export function QuoteForm({ simple = false }: { simple?: boolean }) {
           />
         </div>
       </div>
+      {fromCalculator && (
+        <p className="mt-5 text-sm text-slate">The figures from the calculator above are added to your message.</p>
+      )}
       {error && (
         <p role="alert" className="mt-5 text-[15px] font-medium text-red">
           {error}
@@ -295,7 +302,7 @@ export function QuoteForm({ simple = false }: { simple?: boolean }) {
             <button
               type="submit"
               onClick={() => (mode.current = "whatsapp")}
-              className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 text-base font-semibold text-white transition-colors hover:bg-[#1ebe5b]"
+              className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-wa px-8 text-base font-semibold text-white transition-colors hover:bg-[#166534]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Send on WhatsApp
@@ -325,7 +332,7 @@ export function QuoteForm({ simple = false }: { simple?: boolean }) {
             <button
               type="submit"
               onClick={() => (mode.current = "whatsapp")}
-              className="inline-flex h-14 w-full items-center justify-center rounded-full bg-red px-8 text-base font-semibold text-white transition-colors hover:bg-red/90 sm:w-auto"
+              className="inline-flex h-14 w-full items-center justify-center rounded-full bg-wa px-8 text-base font-semibold text-white transition-colors hover:bg-[#166534] sm:w-auto"
             >
               Send on WhatsApp
             </button>

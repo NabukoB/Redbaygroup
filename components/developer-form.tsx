@@ -193,7 +193,7 @@ export function DeveloperForm({ defaultType = "", source = "Developers page", va
       </div>
       {error && <p role="alert" className="mt-5 text-[15px] font-medium text-red">{error}</p>}
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <button type="submit" onClick={() => (mode.current = "whatsapp")} className="inline-flex h-14 w-full items-center justify-center rounded-full bg-red px-8 text-base font-semibold text-white transition-colors hover:bg-red/90 sm:w-auto">Send on WhatsApp</button>
+        <button type="submit" onClick={() => (mode.current = "whatsapp")} className="inline-flex h-14 w-full items-center justify-center rounded-full bg-wa px-8 text-base font-semibold text-white transition-colors hover:bg-[#166534] sm:w-auto">Send on WhatsApp</button>
         <button type="submit" disabled={busy} onClick={() => (mode.current = "enquiry")} className="inline-flex h-14 w-full items-center justify-center rounded-full border border-charcoal-deep px-8 text-base font-semibold text-charcoal-deep transition-colors hover:bg-white disabled:opacity-60 sm:w-auto">{busy ? "Sending…" : "Send as an enquiry"}</button>
       </div>
       <p className="mt-4 text-sm leading-relaxed text-slate">WhatsApp opens with your answers filled in, so you can {variant === "roof" ? "send the roof plan or photos" : "add drawings"}. Or send an enquiry here and we reply by phone or email. Enquiries are saved only so we can reply, and never sold.</p>

@@ -143,7 +143,7 @@ function InteriorArt() {
   );
 }
 
-function TankArt() {
+function TankArt({ litres }: { litres?: number } = {}) {
   return (
     <>
       <Ground />
@@ -156,6 +156,11 @@ function TankArt() {
         <rect x="64" y="52" width="102" height="82" rx="14" fill={C.wall} stroke={C.ink} strokeWidth="3" />
         <rect x="64" y="86" width="102" height="48" rx="14" fill={C.glass} />
         <rect x="96" y="38" width="38" height="16" rx="5" fill={C.red} />
+        {litres ? (
+          <text x="115" y="76" textAnchor="middle" fontSize="17" fontWeight="700" fill={C.ink} fontFamily="inherit">
+            {litres.toLocaleString("en-KE")} L
+          </text>
+        ) : null}
       </motion.g>
       <motion.g {...pop(1.1)}>
         <path d="M160 100 H238 V240" fill="none" stroke={C.red} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
@@ -238,10 +243,10 @@ const labels: Record<Division, string> = {
   Essentials: "Illustration of a water storage tank on a stand beside a house",
 };
 
-export function TankPicture({ label }: { label: string }) {
+export function TankPicture({ label, litres }: { label: string; litres?: number }) {
   return (
     <svg viewBox="40 30 340 255" className="h-auto w-full" role="img" aria-label={label}>
-      <TankArt />
+      <TankArt litres={litres} />
     </svg>
   );
 }

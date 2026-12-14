@@ -16,6 +16,11 @@ export const metadata = pageMeta({
   image: "hub",
 });
 
+// The guides most people arrive on from Google, offered first
+const startHere = ["cost-of-building-a-3-bedroom-bungalow-kenya", "perimeter-wall-cost-kenya", "septic-tank-or-biodigester", "net-metering-kenya"]
+  .map((s) => insights.find((i) => i.slug === s))
+  .filter((i): i is (typeof insights)[number] => Boolean(i));
+
 export default function InsightsPage() {
   return (
     <>
@@ -26,7 +31,22 @@ export default function InsightsPage() {
           label="Knowledge Hub"
           title="Build with your eyes open."
           intro="The Redbay Construction Knowledge Hub: plain-English guides on costs, roofing, foundations, materials, designs and finishes, so you can make better building decisions."
-        />
+          asideDesktop
+        >
+          <div className="rounded-[28px] bg-charcoal-deep p-7 text-white">
+            <p className="text-sm font-medium text-white/60">Start here: the most-read guides</p>
+            <ul className="mt-3 divide-y divide-white/10">
+              {startHere.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/insights/${g.slug}/`} className="group flex items-center justify-between gap-4 py-3.5 text-[17px] font-medium leading-snug">
+                    {g.title}
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-white/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </PageHero>
         <section className="pb-16">
           <div className={wrap}>
             <h2 className="heading text-[28px] md:text-[32px]">Browse by topic</h2>

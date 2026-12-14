@@ -52,7 +52,7 @@ export default function ContactPage() {
               href={whatsappLink("Hello Redbay Group, I would like a quote. My project is: ")}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 text-lg font-semibold text-white transition-colors hover:bg-[#1ebe5b]"
+              className="flex h-16 items-center justify-center gap-3 rounded-2xl bg-wa px-6 text-lg font-semibold text-white transition-colors hover:bg-[#166534]"
             >
               <MessageCircle className="h-6 w-6" aria-hidden="true" />
               WhatsApp us

@@ -33,6 +33,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
   // The next four guides after this one, wrapping round, so every guide gets linked
   const others = neighbours(insights, insights.indexOf(p), 4);
   const topic = topicOf(p.slug);
+  const anchor = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -53,13 +54,16 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
       <Nav />
       <main id="main">
         <JsonLd data={articleLd} />
-        <article className="pb-20 pt-10 md:pt-14">
+        <article className="pb-20 pt-10 md:pt-14 short:pt-6">
           <div className={wrap}>
             <Breadcrumbs items={[{ name: "Knowledge Hub", path: "/insights/" }, ...(topic ? [{ name: topic.name, path: `/insights/topics/${topic.slug}/` }] : []), { name: p.title, path: `/insights/${p.slug}/` }]} />
-            <Reveal className="mx-auto mt-12 max-w-3xl">
+            {/* Wide screens get a side column: the WhatsApp box and the list of sections stay in view */}
+            <div className={`mt-12 short:mt-6 min-[1180px]:grid min-[1180px]:grid-cols-[minmax(0,48rem)_16rem] min-[1180px]:justify-between min-[1180px]:gap-10`}>
+            <div>
+            <Reveal className="mx-auto max-w-3xl">
               <Badge>Guide</Badge>
-              <h1 className="heading mt-5 text-[clamp(2.3rem,5vw,3.8rem)]">{p.title}</h1>
-              <p className="mt-6 text-xl leading-relaxed text-slate">{p.description}</p>
+              <h1 className="heading mt-5 text-[clamp(2.3rem,5vw,3.8rem)] short:mt-4 short:text-[2.6rem]">{p.title}</h1>
+              <p className="mt-6 text-xl leading-relaxed text-slate short:mt-4 short:text-lg">{p.description}</p>
               {p.quick && (
                 <p className="mt-6 rounded-2xl border border-line bg-mist p-5 text-[17px] leading-relaxed text-charcoal">
                   <strong className="font-semibold text-charcoal-deep">In short: </strong>
@@ -91,7 +95,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
               {p.sections.map((s, i) => (
                 <Fragment key={s.heading}>
                 {i === 2 && (
-                  <aside className="rounded-3xl bg-mist p-7 md:p-8">
+                  <aside className={`rounded-3xl bg-mist p-7 md:p-8 min-[1180px]:hidden`}>
                     <p className="text-lg font-semibold tracking-tight text-charcoal-deep">Planning a project like this?</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-slate">
                       Send us your drawings or a few photos of the site on WhatsApp. We reply with an itemised bill of quantities and one fixed price.
@@ -107,7 +111,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                   </aside>
                 )}
                 <Reveal>
-                  <section>
+                  <section id={anchor(s.heading)} className="scroll-mt-24">
                     <h2 className="heading text-[28px] md:text-[32px]">{s.heading}</h2>
                     {s.body.map((para) => (
                       <p key={para.slice(0, 24)} className="mt-4 text-lg leading-[1.75] text-slate">{para}</p>
@@ -172,6 +176,34 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                 ))}
               </ul>
             </aside>
+            </div>
+            <aside className={`hidden min-[1180px]:block`} aria-label="On this page">
+              <div className="sticky top-24 flex max-h-[calc(100vh-12rem)] flex-col gap-4">
+                <div className="rounded-3xl bg-charcoal-deep p-5 text-white">
+                  <p className="text-lg font-semibold leading-snug tracking-tight">Planning a project like this?</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">Send your drawings or a few site photos. We reply with an itemised quote and one fixed price.</p>
+                  <a
+                    href={whatsappLink(`Hello Redbay Group, I read your guide "${p.title}" and would like advice on my project.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-red px-5 text-[15px] font-semibold text-white transition-colors hover:bg-red/90"
+                  >
+                    Quote on WhatsApp
+                  </a>
+                </div>
+                <nav className="min-h-0 overflow-y-auto rounded-3xl border border-line p-5">
+                  <p className="text-sm font-semibold text-charcoal-deep">On this page</p>
+                  <ol className="mt-3 space-y-2.5 text-[15px] leading-snug text-slate">
+                    {p.sections.map((s) => (
+                      <li key={s.heading}>
+                        <a className="hover:text-charcoal-deep" href={`#${anchor(s.heading)}`}>{s.heading}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </div>
+            </aside>
+            </div>
           </div>
         </article>
         <CtaPanel

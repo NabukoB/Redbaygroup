@@ -30,7 +30,7 @@ const heroWhatsApp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("
 
 function Hero() {
   return (
-    <section id="top" className="pt-10 md:pt-16">
+    <section id="top" className="pt-10 md:pt-16 short:pt-6">
       <div className={`${wrap} text-center`}>
         <Reveal>
           <Badge>
@@ -39,17 +39,17 @@ function Hero() {
           </Badge>
         </Reveal>
         <Reveal delay={0.05}>
-          <h1 className="heading mx-auto mt-6 max-w-4xl text-[clamp(2.3rem,6vw,4.6rem)]">
+          <h1 className="heading mx-auto mt-6 max-w-4xl text-[clamp(2.3rem,6vw,4.6rem)] short:mt-4 short:text-[3.1rem]">
             We build homes and schools across Kenya.
           </h1>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate md:text-xl">
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate md:text-xl short:mt-3 short:text-lg">
             Get a price in minutes with our free calculators, or send us your plan on WhatsApp.
           </p>
         </Reveal>
         <Reveal delay={0.2}>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row short:mt-5">
             <Button asChild>
               <a href={heroWhatsApp} target="_blank" rel="noopener noreferrer">Get a price on WhatsApp</a>
             </Button>
@@ -57,10 +57,23 @@ function Hero() {
               <Link href="/house-cost-calculator/">Try the house cost calculator</Link>
             </Button>
           </div>
-          <p className="mt-5 text-sm text-slate">Building places. Shaping futures.</p>
+        </Reveal>
+        <Reveal delay={0.25}>
+          <dl className="mx-auto mt-8 grid max-w-3xl grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white py-4 shadow-sm md:py-5 short:mt-5 short:py-3">
+            {[
+              [`Since ${site.founded}`, "Building in Kenya"],
+              [site.nca.replace("Category ", ""), "Licensed contractor"],
+              ["Insured", "All Risk cover"],
+            ].map(([a, b]) => (
+              <div key={a} className="px-1 min-[400px]:px-2 md:px-4">
+                <dt className="heading whitespace-nowrap text-[15px] leading-tight min-[400px]:text-lg md:text-2xl">{a}</dt>
+                <dd className="mt-1 text-xs leading-snug text-slate min-[400px]:text-[13px] md:text-sm">{b}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
-      <div className="mx-auto mt-8 w-full max-w-[1400px] px-3 md:mt-12 md:px-6">
+      <div className="mx-auto mt-8 w-full max-w-[1400px] px-3 md:mt-10 md:px-6 short:mt-6">
         <div className="overflow-hidden rounded-[28px] bg-mist">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export: images are pre-sized WebP */}
           <img
@@ -75,18 +88,6 @@ function Hero() {
             className="aspect-[4/3] w-full object-cover md:aspect-[1600/720]"
           />
         </div>
-        <dl className="mt-4 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white py-4 text-center shadow-sm md:mt-6 md:py-6">
-          {[
-            [`Since ${site.founded}`, "Building in Kenya"],
-            [site.nca.replace("Category ", ""), "Licensed contractor"],
-            ["Insured", "All Risk cover"],
-          ].map(([a, b]) => (
-            <div key={a} className="px-1 min-[400px]:px-2 md:px-4">
-              <dt className="heading whitespace-nowrap text-[15px] leading-tight min-[400px]:text-lg md:text-2xl">{a}</dt>
-              <dd className="mt-1 text-xs leading-snug text-slate min-[400px]:text-[13px] md:text-sm">{b}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
@@ -94,9 +95,9 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="scroll-mt-16 py-14 md:py-32">
-      <div className={wrap}>
-        <div className="max-w-2xl">
+    <section id="about" className="scroll-mt-16 border-t border-line py-14 md:py-24">
+      <div className={`${wrap} grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16`}>
+        <div>
           <SectionHead label="About us" title="Better places to live, learn and thrive." center={false} />
           <Reveal delay={0.1} className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-slate">
             <p>
@@ -110,6 +111,23 @@ function About() {
             </p>
           </Reveal>
         </div>
+        <Reveal delay={0.1} className="hidden lg:block">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export: images are pre-sized WebP */}
+            <img
+              src={photoSrc("merishaw-school", "courtyard-finished", 800)}
+              srcSet={`${photoSrc("merishaw-school", "courtyard-finished", 800)} 800w, ${photoSrc("merishaw-school", "courtyard-finished", 1600)} 1600w`}
+              sizes="(min-width: 1240px) 580px, 50vw"
+              alt="Finished courtyard at Merishaw School, Isinya, built by Redbay"
+              width={1600}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-[28px] bg-mist object-cover"
+            />
+            <figcaption className="mt-3 text-sm text-slate">Redbay project: Merishaw School, Isinya, Kajiado</figcaption>
+          </figure>
+        </Reveal>
       </div>
     </section>
   );
@@ -117,7 +135,7 @@ function About() {
 
 function Companies() {
   return (
-    <section id="companies" className="scroll-mt-16 border-t border-line py-14 md:py-32">
+    <section id="companies" className="scroll-mt-16 border-t border-line py-14 md:py-24">
       <div className={wrap}>
         <SectionHead label="Our divisions" title="Specialised expertise. One group." />
         <ul className="mt-10 grid md:mt-14 grid gap-4 md:grid-cols-2">

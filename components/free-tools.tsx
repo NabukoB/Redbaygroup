@@ -21,7 +21,7 @@ export function FreeTools({ heading = "Free tools to plan your project" }: { hea
     <section id="tools" className="scroll-mt-16 border-t border-line py-14 md:py-24">
       <div className={wrap}>
         <SectionHead label="Free tools" title={heading} text="Quick answers before you speak to anyone. Each one ends with an easy way to ask us for the real figures." />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 md:mt-12 md:gap-4 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 md:mt-12 md:gap-4 lg:grid-cols-4">
           {tools.map((t) => (
             <li key={t.href} className="h-full">
               <Link href={t.href} className="group flex h-full flex-row items-center justify-between gap-4 rounded-2xl bg-mist p-4 transition-colors hover:bg-[#ebebe9] md:flex-col md:items-stretch md:rounded-3xl md:p-7">

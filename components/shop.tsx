@@ -103,7 +103,7 @@ export function Shop() {
                 <img src={p.image} alt={`${productTitle(p)}, ${p.detail ?? ""}`} loading="lazy" className="aspect-square w-full bg-mist object-cover" />
               ) : (
                 <div className="bg-mist p-3 md:p-5">
-                  <TankPicture label={`${p.brand} ${p.litres.toLocaleString("en-KE")} litre water tank`} />
+                  <TankPicture label={`${p.brand} ${p.litres.toLocaleString("en-KE")} litre water tank`} litres={p.litres} />
                 </div>
               )}
               <div className="flex flex-1 flex-col p-4 md:p-6">

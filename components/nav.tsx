@@ -96,7 +96,7 @@ export function Nav() {
           >
             <button
               type="button"
-              className={`flex items-center gap-1 hover:text-charcoal-deep ${pathname.startsWith("/companies") ? "font-medium text-charcoal-deep" : ""}`}
+              className={`flex items-center gap-1 hover:text-charcoal-deep ${pathname.startsWith("/companies") || pathname.startsWith("/developers") ? "font-medium text-charcoal-deep" : ""}`}
               aria-expanded={dropOpen}
               aria-controls="companies-menu"
               onClick={() => setDropOpen((v) => !v)}
@@ -124,11 +124,15 @@ export function Nav() {
                       <span className="block text-sm text-slate">{c.line}</span>
                     </Link>
                   ))}
+                  <Link href="/developers/" className="mt-1 block rounded-xl border-t border-line px-4 py-3 hover:bg-mist">
+                    <span className="block font-medium text-charcoal-deep">For developers</span>
+                    <span className="block text-sm text-slate">Rental blocks, hostels and gated plots</span>
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
-          {links.slice(1).map((l) => (
+          {links.slice(1).filter((l) => l.href !== "/developers/").map((l) => (
             <Link key={l.href} className={linkCls(l.href)} href={l.href}>
               {l.label}
             </Link>

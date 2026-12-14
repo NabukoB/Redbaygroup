@@ -61,6 +61,7 @@ export function HouseCalculator() {
       <a href="#project" className="mt-3 inline-flex h-14 w-full items-center justify-center rounded-full bg-white/10 px-8 text-base font-semibold text-white transition-colors hover:bg-white/20 sm:ml-3 sm:mt-8 sm:w-auto">
         Or send your details
       </a>
+      <span hidden data-calc-summary>{`about ${e.area} m², ${name}, guide ${range(e.totalLow, e.totalHigh)}`}</span>
       <p className="mt-4 text-sm leading-relaxed text-white/50">
         Your real cost depends on your drawings, finishes, soil, site access and the year. A bill of quantities from your drawings gives the firm figure.
       </p>

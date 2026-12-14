@@ -74,20 +74,21 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
   );
 }
 
-// Top of every inner page: breadcrumb, label, the page's one h1, and intro
-export function PageHero({ crumbs, label, title, sub, intro, children }: { crumbs: { name: string; path: string }[]; label: string; title: string; sub?: string; intro: string; children?: ReactNode }) {
+// Top of every inner page: breadcrumb, label, the page's one h1, and intro.
+// `asideDesktop` hides the right-hand panel on phones, where it would only push the page down.
+export function PageHero({ crumbs, label, title, sub, intro, children, asideDesktop = false }: { crumbs: { name: string; path: string }[]; label: string; title: string; sub?: string; intro: string; children?: ReactNode; asideDesktop?: boolean }) {
   return (
-    <section className="pb-16 pt-10 md:pb-20 md:pt-14">
+    <section className="pb-16 pt-10 md:pb-20 md:pt-14 short:pb-12 short:pt-6">
       <div className={wrap}>
         <Breadcrumbs items={crumbs} />
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center short:mt-4">
           <Reveal className={children ? "lg:col-span-6" : "lg:col-span-8"}>
             <Badge>{label}</Badge>
-            <h1 className="heading mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)]">{title}</h1>
-            {sub && <p className="mt-4 text-xl font-semibold tracking-tight text-charcoal-deep md:text-2xl">{sub}</p>}
-            <p className={`${sub ? "mt-4" : "mt-6"} max-w-xl text-lg leading-relaxed text-slate md:text-xl`}>{intro}</p>
+            <h1 className="heading mt-5 text-[clamp(2.5rem,5.4vw,4.4rem)] short:mt-4 short:text-[2.9rem]">{title}</h1>
+            {sub && <p className="mt-4 text-xl font-semibold tracking-tight text-charcoal-deep md:text-2xl short:mt-3 short:text-xl">{sub}</p>}
+            <p className={`${sub ? "mt-4" : "mt-6"} max-w-xl text-lg leading-relaxed text-slate md:text-xl short:mt-3 short:text-lg`}>{intro}</p>
           </Reveal>
-          {children && <Reveal delay={0.1} className="lg:col-span-6">{children}</Reveal>}
+          {children && <Reveal delay={0.1} className={`lg:col-span-6 ${asideDesktop ? "hidden lg:block" : ""}`}>{children}</Reveal>}
         </div>
       </div>
     </section>
@@ -95,7 +96,7 @@ export function PageHero({ crumbs, label, title, sub, intro, children }: { crumb
 }
 
 // The black "start a project" panel used at the end of pages
-export function CtaPanel({ title = "Let’s build something that matters.", text = "Planning a home? Developing a school? Transforming a space? Let’s bring your vision to life.", message, button = "Start a project on WhatsApp" }: { title?: string; text?: string; message?: string; button?: string }) {
+export function CtaPanel({ title = "Send your plan. Get a fixed price.", text = "WhatsApp us your drawings or a few photos of the site. We reply with an itemised quote, line by line, and one fixed price.", message, button = "Start a project on WhatsApp" }: { title?: string; text?: string; message?: string; button?: string }) {
   return (
     <section className="pb-24 md:pb-32">
       <div className={wrap}>
@@ -118,11 +119,39 @@ export function CtaPanel({ title = "Let’s build something that matters.", text
   );
 }
 
+const fl = "inline-block py-2.5 hover:text-charcoal-deep md:py-0";
+const footerCompany = [
+  ["/about/", "About"],
+  ["/projects/", "Projects"],
+  ["/designs/", "Home designs"],
+  ["/services/", "Specialised services"],
+  ["/insights/", "Knowledge Hub"],
+  ["/developers/", "For developers"],
+  ["/capability-statement/", "For institutions"],
+  ["/build-in-kenya-from-abroad/", "Build from abroad"],
+  ["/building-with-a-construction-loan/", "Building with a loan"],
+  ["/bill-of-quantities-service/", "BoQ service"],
+  ["/book-a-site-visit/", "Book a site visit"],
+  ["/get-a-quote/", "Get a quote"],
+  ["/contact/", "Contact"],
+] as const;
+const footerTools = [
+  ["/house-cost-calculator/", "House cost"],
+  ["/perimeter-wall-calculator/", "Perimeter wall"],
+  ["/roofing-sheets-calculator/", "Roofing sheets"],
+  ["/waterproofing-calculator/", "Waterproofing"],
+  ["/solar-calculator/", "Solar size"],
+  ["/building-materials-calculator/", "Building materials"],
+  ["/rental-block-calculator/", "Rental block returns"],
+  ["/hybrid-solar-wind-systems/", "Solar and wind check"],
+  ["/contractor-checklist/", "Contractor checklist"],
+] as const;
+
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className={`${wrap} grid gap-10 py-14 md:grid-cols-12`}>
-        <div className="md:col-span-4">
+      <div className={`${wrap} grid gap-10 py-14 lg:grid-cols-12`}>
+        <div className="lg:col-span-3">
           <Logo />
           <p className="mt-3 max-w-xs text-[15px] leading-relaxed text-slate">
             {site.tagline} Homes, schools, interiors and energy across Kenya.
@@ -135,42 +164,31 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <nav className="grid grid-cols-2 gap-8 text-[15px] sm:grid-cols-3 md:col-span-5" aria-label="Footer">
+        <nav className="grid grid-cols-2 gap-x-6 gap-y-10 text-[15px] sm:grid-cols-3 lg:col-span-9 lg:grid-cols-[1fr_1.1fr_1fr_1fr_1.45fr]" aria-label="Footer">
           <div>
             <p className="font-semibold text-charcoal-deep">Divisions</p>
             <ul className="mt-3 text-slate md:space-y-2">
               {companies.map((c) => (
                 <li key={c.slug}>
-                  <Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`/companies/${c.slug}/`}>{c.name.replace("Redbay ", "")}</Link>
+                  <Link className={fl} href={`/companies/${c.slug}/`}>{c.name.replace("Redbay ", "")}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="font-semibold text-charcoal-deep">Group</p>
+            <p className="font-semibold text-charcoal-deep">Company</p>
             <ul className="mt-3 text-slate md:space-y-2">
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/about/">About</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/projects/">Projects</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/designs/">Home designs</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/insights/">Knowledge Hub</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/perimeter-wall-calculator/">Perimeter wall calculator</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/hybrid-solar-wind-systems/">Solar and wind hybrids</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/build-in-kenya-from-abroad/">Build from abroad</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/contractor-checklist/">Contractor checklist</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/roofing-sheets-calculator/">Roofing sheets calculator</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/waterproofing-calculator/">Waterproofing calculator</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/solar-calculator/">Solar calculator</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/developers/">For developers</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/rental-block-calculator/">Rental block calculator</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/building-with-a-construction-loan/">Building with a loan or mortgage</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/capability-statement/">For institutions</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/building-materials-calculator/">Building materials calculator</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/house-cost-calculator/">House cost calculator</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/services/">Specialised services</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/bill-of-quantities-service/">BoQ service</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/get-a-quote/">Get a quote</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/book-a-site-visit/">Book a site visit</Link></li>
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/contact/">Contact</Link></li>
+              {footerCompany.map(([href, label]) => (
+                <li key={href}><Link className={fl} href={href}>{label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-semibold text-charcoal-deep">Free calculators</p>
+            <ul className="mt-3 text-slate md:space-y-2">
+              {footerTools.map(([href, label]) => (
+                <li key={href}><Link className={fl} href={href}>{label}</Link></li>
+              ))}
             </ul>
           </div>
           <div>
@@ -178,37 +196,25 @@ export function Footer() {
             <ul className="mt-3 text-slate md:space-y-2">
               {locations.map((l) => (
                 <li key={l.slug}>
-                  <Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`/locations/${l.slug}/`}>{l.name}</Link>
+                  <Link className={fl} href={`/locations/${l.slug}/`}>{l.name}</Link>
                 </li>
               ))}
-              <li><Link className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href="/locations/">All areas</Link></li>
+              <li><Link className={fl} href="/locations/">All areas</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-semibold text-charcoal-deep">Talk to us</p>
+            <ul className="mt-3 text-slate md:space-y-2">
+              <li><a className={fl} href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
+              <li><a className={fl} href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a className={`${fl} break-all`} href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li>{site.address}</li>
+              <li><a className={fl} href={site.googleProfile} target="_blank" rel="noopener noreferrer">Find us on Google</a></li>
+              <li><a className={fl} href={site.googleProfile} target="_blank" rel="noopener noreferrer">Review us on Google</a></li>
+              <li><a className={fl} href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
             </ul>
           </div>
         </nav>
-        <div className="text-[15px] md:col-span-3">
-          <p className="font-semibold text-charcoal-deep">Talk to us</p>
-          <ul className="mt-3 text-slate md:space-y-2">
-            <li><a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
-            <li><a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li><a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li>{site.address}</li>
-            <li>
-              <a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={site.googleProfile} target="_blank" rel="noopener noreferrer">
-                Find us on Google
-              </a>
-            </li>
-            <li>
-              <a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={site.googleProfile} target="_blank" rel="noopener noreferrer">
-                Review us on Google
-              </a>
-            </li>
-            <li>
-              <a className="inline-block py-2.5 hover:text-charcoal-deep md:py-0" href={site.facebook} target="_blank" rel="noopener noreferrer">
-                Facebook
-              </a>
-            </li>
-          </ul>
-        </div>
       </div>
       <div className="border-t border-line">
         <p className={`${wrap} pb-24 pt-6 text-sm text-slate md:pb-6`}>
