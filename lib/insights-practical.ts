@@ -554,9 +554,11 @@ export const practicalInsights: Insight[] = [
   },
   {
     slug: "septic-tank-cost-kenya",
-    title: "Septic tank and biodigester cost in Kenya",
+    title: "Biodigester & Septic Tank Price Kenya: From KSh 80,000",
     description:
-      "Typical costs in Kenya for a concrete septic tank, a plastic tank and a biodigester, what each includes, and what pushes the price up.",
+      "A biodigester for a family home costs about KSh 80,000 to 95,000 installed. Concrete septic tanks from KSh 80,000, plastic tanks from KSh 50,000 plus digging.",
+    quick:
+      "A biodigester for a 2 to 3 bedroom home costs about KSh 80,000 to 95,000 installed. A built concrete septic tank with a soak pit is about KSh 80,000 to 200,000, and a 2,000-litre plastic tank is about KSh 50,000 before the digging and the soak pit.",
     date: "2026-11-25",
     sections: [
       {
