@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/0bx6jbv190r7z.css","style"]
+:HL["/_next/static/chunks/2n9__q_0l48vt.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"type","t":"d","k":"gated-plots-and-site-works","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"developers","h":131136,"c":"$Q2"}]]
-0:{"b":"m0Nxxr5k0xyngVr8L2c_O","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"nQrKVgF3DeyPrIHTCKPLB","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

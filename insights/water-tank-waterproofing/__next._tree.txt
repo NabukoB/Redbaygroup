@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/0bx6jbv190r7z.css","style"]
+:HL["/_next/static/chunks/2n9__q_0l48vt.css","style"]
 :HC["/",""]
 :HL["/projects/kikuyu-house/stair-tower-800.webp","image",{"imageSrcSet":"/projects/kikuyu-house/stair-tower-800.webp 800w, /projects/kikuyu-house/stair-tower-1600.webp 1600w","imageSizes":"(min-width: 768px) 768px, 100vw"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"water-tank-waterproofing","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"m0Nxxr5k0xyngVr8L2c_O","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"nQrKVgF3DeyPrIHTCKPLB","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
