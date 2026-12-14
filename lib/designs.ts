@@ -83,7 +83,6 @@ export const designs: Design[] = [
       "The other side of the bungalow, with two large windows and a small bathroom window under the hipped roof",
       "Back of the bungalow with the back porch and kitchen door, two bedroom windows and a small bathroom window",
       "3D floor plan: master bedroom with en-suite at the front left, sitting room open to the dining area and kitchen, bedrooms 2 and 3 with a shared bathroom at the back",
-      "Measured ground floor plan, 12.5 m by 9.8 m, with room sizes and the window and door schedules",
     ]),
   },
   {
