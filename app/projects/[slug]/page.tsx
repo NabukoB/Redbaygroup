@@ -10,7 +10,7 @@ import { Reveal } from "@/components/reveal";
 import { insights } from "@/lib/insights";
 import { locationFor } from "@/lib/locations";
 import { pageMeta } from "@/lib/seo";
-import { companies, hasPage, photoSrc, projects, site, type ProjectWithPage } from "@/lib/site";
+import { companies, companyHref, hasPage, photoSrc, projects, site, type ProjectWithPage } from "@/lib/site";
 import { neighbours } from "@/lib/utils";
 
 const withPages = projects.filter(hasPage);
@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/companies/${company.slug}/`} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white underline-offset-4 hover:underline">
+                  <Link href={companyHref(company)} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white underline-offset-4 hover:underline">
                     Delivered by {company.name} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   {area && (

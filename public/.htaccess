@@ -12,6 +12,8 @@ Options -Indexes
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
   # The quote form now lives on the contact page
   RewriteRule ^get-a-quote/?$ /contact/ [R=301,L]
+  # Essentials sells building materials: its old page is now the shop
+  RewriteRule ^companies/essentials/?$ /shop/ [R=301,L]
   RewriteCond %{HTTP_HOST} ^www\.(.+?)(:\d+)?$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 </IfModule>

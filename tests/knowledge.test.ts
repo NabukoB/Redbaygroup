@@ -5,13 +5,13 @@ import { describe, expect, it } from "vitest";
 import { insights } from "@/lib/insights";
 import { guideHelp, topics } from "@/lib/knowledge";
 import { services } from "@/lib/services";
-import { companies } from "@/lib/site";
+import { companies, companyHref } from "@/lib/site";
 
 const known = new Set([
   "/", "/projects/", "/designs/", "/services/", "/contact/", "/bill-of-quantities-service/", "/site-supervision/", "/building-inspection/", "/book-a-site-visit/",
   "/house-cost-calculator/", "/developers/", "/rental-block-calculator/", "/building-with-a-construction-loan/", "/developers/rental-blocks/", "/developers/hostels-and-student-housing/", "/developers/schools-and-institutions/", "/developers/gated-plots-and-site-works/", "/build-in-kenya-from-abroad/", "/hybrid-solar-wind-systems/", "/building-materials-calculator/", "/capability-statement/", "/privacy/", "/contractor-checklist/", "/perimeter-wall-calculator/", "/roofing-sheets-calculator/", "/waterproofing-calculator/", "/solar-calculator/", "/shop/",
   ...services.map((s) => `/services/${s.slug}/`),
-  ...companies.map((c) => `/companies/${c.slug}/`),
+  ...companies.map(companyHref),
 ]);
 
 describe("knowledge hub", () => {

@@ -11,7 +11,7 @@ import { ksh } from "@/lib/wall";
 // Roofing sheet prices, from the product list so they never drift
 const fencePrices = products.filter((p) => p.unit === "roll").map((p) => `${p.name}: ${ksh(p.price)}`).join("; ");
 const sheetPrices = products.filter((p) => p.unit === "metre").map((p) => `${p.name}: ${ksh(p.price)} a metre`).join("; ");
-import { companies, faqs, hasPage, projects, site } from "@/lib/site";
+import { companies, companyHref, faqs, hasPage, projects, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -64,7 +64,7 @@ export function GET() {
     "",
     "## Companies",
     "",
-    ...companies.map((c) => `- [${c.name}](${u(`/companies/${c.slug}/`)}): ${c.text}`),
+    ...companies.map((c) => `- [${c.name}](${u(companyHref(c))}): ${c.text}`),
     "",
     "## Areas served",
     "",

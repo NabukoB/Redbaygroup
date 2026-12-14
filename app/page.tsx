@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { designs } from "@/lib/designs";
 import { insights } from "@/lib/insights";
 import { pageMeta } from "@/lib/seo";
-import { approach, companies, photoSrc, projects, site, type Division } from "@/lib/site";
+import { approach, companies, companyHref, photoSrc, projects, site, type Division } from "@/lib/site";
 
 const featuredProjects = ["karen-perimeter-wall", "nanyuki-perimeter-wall", "kericho-roofing", "kamulu-roofing-shell", "kikuyu-house", "diani-maisonette", "lukenya-four-bedroom", "nakuru-interiors"];
 const featuredDesigns = ["colour-block-bungalow", "round-house", "stone-solar-cottage"];
@@ -144,7 +144,7 @@ function Companies() {
             return (
               <Reveal as="li" key={c.name} delay={(i % 2) * 0.08} className={`h-full ${i === companies.length - 1 && companies.length % 2 === 1 ? "md:col-span-2" : ""}`}>
                   <Link
-                    href={`/companies/${c.slug}/`}
+                    href={companyHref(c)}
                     className="group flex h-full flex-col rounded-3xl bg-mist p-8 transition-colors hover:bg-[#ebebe9] md:p-10"
                   >
                   <div className="flex items-center justify-between">

@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { breadcrumbLd } from "@/lib/seo";
-import { companies, site } from "@/lib/site";
+import { companies, companyHref, site } from "@/lib/site";
 import { locations } from "@/lib/locations";
 
 export { Nav } from "@/components/nav";
@@ -169,7 +169,7 @@ export function Footer() {
             <ul className="mt-3 text-slate md:space-y-2">
               {companies.map((c) => (
                 <li key={c.slug}>
-                  <Link className={fl} href={`/companies/${c.slug}/`}>{c.name.replace("Redbay ", "")}</Link>
+                  <Link className={fl} href={companyHref(c)}>{c.name.replace("Redbay ", "")}</Link>
                 </li>
               ))}
             </ul>

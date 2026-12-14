@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { locations } from "@/lib/locations";
-import { companies, openingHours, site } from "@/lib/site";
+import { companies, companyHref, openingHours, site } from "@/lib/site";
 
 // Builds the title, description, canonical address and share-card data for one page.
 export function pageMeta({
@@ -77,7 +77,7 @@ export function organizationLd() {
     department: companies.map((c) => ({
       "@type": "Organization",
       name: c.name,
-      url: `${site.url}/companies/${c.slug}/`,
+      url: `${site.url}${companyHref(c)}`,
       description: c.text,
     })),
     openingHoursSpecification: openingHours

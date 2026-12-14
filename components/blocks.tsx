@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Badge, SectionHead, wrap, cardItem, cardRow } from "@/components/chrome";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
-import { companies, projects, site, steps, type Division } from "@/lib/site";
+import { companies, companyHref, projects, site, steps, type Division } from "@/lib/site";
 
 // The five real steps of a job, numbered because they are a sequence
 export function StepsSection({ title = "How a project runs", text, items = steps }: { title?: string; text?: string; items?: readonly { name: string; text: string }[] }) {
@@ -68,7 +68,7 @@ export function OtherCompanies({ current }: { current?: string }) {
           {list.map((c, i) => (
             <Reveal as="li" key={c.slug} delay={i * 0.05} className="h-full">
                 <Link
-                  href={`/companies/${c.slug}/`}
+                  href={companyHref(c)}
                   className="group flex h-full flex-col rounded-3xl bg-mist p-8 transition-colors hover:bg-[#ebebe9]"
                 >
                   <div className="flex items-center justify-between">

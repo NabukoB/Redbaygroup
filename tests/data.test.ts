@@ -8,7 +8,7 @@ import { designs } from "@/lib/designs";
 import { insights } from "@/lib/insights";
 import { locations } from "@/lib/locations";
 import { services } from "@/lib/services";
-import { companies, faqs, hasPage, imgSrc, photoSrc, projects, site } from "@/lib/site";
+import { companies, companyHref, faqs, hasPage, imgSrc, photoSrc, projects, site } from "@/lib/site";
 
 const pub = join(process.cwd(), "public");
 const exists = (url: string) => existsSync(join(pub, url));
@@ -31,7 +31,7 @@ const pages = new Set([
   ...locations.map((l) => `/locations/${l.slug}/`),
   ...services.map((s) => `/services/${s.slug}/`),
   ...developerTypes.map((d) => `/developers/${d.slug}/`),
-  ...companies.map((c) => `/companies/${c.slug}/`),
+  ...companies.map(companyHref),
 ]);
 
 describe("slugs are unique", () => {

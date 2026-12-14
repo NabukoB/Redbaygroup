@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1, home),
     page("/about/", 0.8, changed("app/about/page.tsx", "lib/site.ts")),
-    ...companies.map((c) => page(`/companies/${c.slug}/`, 0.9, divisions)),
+    ...companies.filter((c) => c.slug !== "essentials").map((c) => page(`/companies/${c.slug}/`, 0.9, divisions)),
     page("/projects/", 0.8, changed("app/projects/page.tsx", "lib/site.ts")),
     ...projects.filter((p) => p.slug).map((p) => page(`/projects/${p.slug}/`, 0.7, projectData)),
     page("/designs/", 0.8, changed("app/designs/page.tsx", "lib/designs.ts")),

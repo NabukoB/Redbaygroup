@@ -20,7 +20,8 @@ import { ksh } from "@/lib/wall";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return companies.map((c) => ({ slug: c.slug }));
+  // Essentials has no page of its own: its address goes to the shop
+  return companies.filter((c) => c.slug !== "essentials").map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/companies/[slug]">): Promise<Metadata> {
@@ -64,18 +65,6 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
           <DivisionArt division={c.division} />
         </PageHero>
 
-        {c.division === "Essentials" && (
-          <div className={`${wrap} -mt-6 mb-16`}>
-            <div className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-charcoal-deep p-6 text-white sm:flex-row sm:items-center md:p-8">
-              <p className="text-lg font-semibold tracking-tight">
-                Ready to order? <span className="font-normal text-white/70">All products, prices and free delivery are in the shop.</span>
-              </p>
-              <Button asChild>
-                <Link href="/shop/">Open the shop</Link>
-              </Button>
-            </div>
-          </div>
-        )}
 
         <section className="border-t border-line py-24 md:py-28">
           <div className={wrap}>

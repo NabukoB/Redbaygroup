@@ -47,6 +47,9 @@ export type Company = {
   services: { name: string; text: string }[];
 };
 
+// Essentials sells building materials, so its address is the shop
+export const companyHref = (c: { slug: string }) => (c.slug === "essentials" ? "/shop/" : `/companies/${c.slug}/`);
+
 export const companies: Company[] = [
   {
     slug: "construction",
