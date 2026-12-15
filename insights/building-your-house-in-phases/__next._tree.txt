@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/2k3_t401wgda8.css","style"]
+:HL["/_next/static/chunks/21-shu-kr-n3x.css","style"]
 :HC["/",""]
 :HL["/projects/kikuyu-house/front-800.webp","image",{"imageSrcSet":"/projects/kikuyu-house/front-800.webp 800w, /projects/kikuyu-house/front-1600.webp 1600w","imageSizes":"(min-width: 768px) 768px, 100vw"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"building-your-house-in-phases","s":["topics"]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"insights","h":131136,"c":"$Q2"}]]
-0:{"b":"GM7gDUKduN5gNcqLXIYFj","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"kv0A_lW6BArN_RtuO2aq3","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
