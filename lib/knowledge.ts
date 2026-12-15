@@ -309,3 +309,26 @@ export const guideHelp: Record<string, Help[]> = {
 export const helpFor = (guideSlug: string): Help[] => guideHelp[guideSlug] ?? topicOf(guideSlug)?.help ?? [];
 
 export const topicOf = (guideSlug: string) => topics.find((t) => t.guides.includes(guideSlug));
+
+// The calculator a guide's reader should try next, shown right under the answer at the top of the guide.
+// Google readers mostly read one page and leave; a calculator is the step that turns them into enquiries.
+export type GuideCalc = { href: string; title: string; text: string; button: string };
+const wallTry: GuideCalc = { href: "/perimeter-wall-calculator/", title: "Work out your own wall in 30 seconds", text: "Enter your boundary length and wall type for a price per metre and a total.", button: "Open the wall calculator" };
+const houseTry: GuideCalc = { href: "/house-cost-calculator/", title: "Price your own house in 30 seconds", text: "Enter your floor area and finish for a guide price, then send it to us for a firm one.", button: "Open the house calculator" };
+const roofTry: GuideCalc = { href: "/roofing-sheets-calculator/", title: "How many sheets does your roof need?", text: "Enter your roof width and length for the number of iron sheets and the metres to order.", button: "Open the iron sheets calculator" };
+const materialsTry: GuideCalc = { href: "/building-materials-calculator/", title: "Work out your own blocks and cement", text: "Enter your wall length and height for blocks, cement, sand and ballast.", button: "Open the materials calculator" };
+export const guideCalc: Record<string, GuideCalc> = {
+  "perimeter-wall-cost-kenya": wallTry,
+  "perimeter-walls-what-to-know": wallTry,
+  "blocks-for-perimeter-wall-50-by-100-plot": wallTry,
+  "perimeter-wall-mistakes-kenya": wallTry,
+  "types-of-iron-sheets-kenya": roofTry,
+  "roofing-cost-per-square-metre-kenya": roofTry,
+  "how-many-blocks-and-bags-of-cement-for-a-house": materialsTry,
+  "cost-of-building-a-house-per-square-metre-kenya": houseTry,
+  "cost-of-building-a-2-bedroom-house-kenya": houseTry,
+  "cost-of-building-a-3-bedroom-bungalow-kenya": houseTry,
+  "cost-of-building-a-4-bedroom-maisonette-kenya": houseTry,
+  "cost-of-building-a-5-bedroom-house-kenya": houseTry,
+  "cost-of-building-a-6-bedroom-house-kenya": houseTry,
+};

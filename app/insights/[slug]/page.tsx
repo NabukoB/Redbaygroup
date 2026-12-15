@@ -8,7 +8,8 @@ import { JsonLd } from "@/components/json-ld";
 import { ShareButtons } from "@/components/share-buttons";
 import { Reveal } from "@/components/reveal";
 import { insights } from "@/lib/insights";
-import { helpFor, topicOf } from "@/lib/knowledge";
+import { guideCalc, helpFor, topicOf } from "@/lib/knowledge";
+import { ArrowUpRight, Calculator } from "lucide-react";
 import { neighbours } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 import { photoSrc, site } from "@/lib/site";
@@ -33,6 +34,7 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
   // The next four guides after this one, wrapping round, so every guide gets linked
   const others = neighbours(insights, insights.indexOf(p), 4);
   const topic = topicOf(p.slug);
+  const calc = guideCalc[p.slug];
   const anchor = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const articleLd = {
@@ -83,6 +85,20 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                   </a>
                   .
                 </p>
+              )}
+              {calc && (
+                <Link href={calc.href} className="group mt-6 flex flex-col gap-4 rounded-2xl bg-charcoal-deep p-5 text-white transition-colors hover:bg-charcoal sm:flex-row sm:items-center sm:justify-between md:p-6">
+                  <span>
+                    <span className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+                      <Calculator className="h-5 w-5 shrink-0 text-white/80" aria-hidden="true" />
+                      {calc.title}
+                    </span>
+                    <span className="mt-1 block text-[15px] leading-relaxed text-white/70">{calc.text}</span>
+                  </span>
+                  <span className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-red px-5 text-[15px] font-semibold text-white transition-colors group-hover:bg-red/90">
+                    {calc.button} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
               )}
               <p className="mt-6 text-sm text-slate">
                 By {site.name} · <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-KE", { day: "numeric", month: "long", year: "numeric" })}</time>

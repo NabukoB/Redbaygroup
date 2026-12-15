@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { insights } from "@/lib/insights";
-import { guideHelp, topics } from "@/lib/knowledge";
+import { guideCalc, guideHelp, topics } from "@/lib/knowledge";
 import { services } from "@/lib/services";
 import { companies, companyHref } from "@/lib/site";
 
@@ -50,5 +50,15 @@ describe("knowledge hub", () => {
       ...insights.map((i) => `g-${i.slug}`),
     ];
     for (const n of names) expect(existsSync(join(process.cwd(), "public", "share", `${n}.png`)), `run scripts/make-share-cards.sh: missing ${n}`).toBe(true);
+  });
+});
+
+describe("guide calculator links", () => {
+  it("point from real guides to real calculator pages", () => {
+    const slugs = insights.map((i) => i.slug);
+    for (const [slug, c] of Object.entries(guideCalc)) {
+      expect(slugs).toContain(slug);
+      expect(existsSync(join(process.cwd(), "app", c.href.replace(/^\/|\/$/g, ""), "page.tsx"))).toBe(true);
+    }
   });
 });
