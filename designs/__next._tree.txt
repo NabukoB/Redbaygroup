@@ -3,4 +3,4 @@
 :HL["/designs/three-bedroom-hipped-roof-bungalow/1-800.webp","image",{"imageSrcSet":"/designs/three-bedroom-hipped-roof-bungalow/1-800.webp 800w, /designs/three-bedroom-hipped-roof-bungalow/1-1600.webp 1600w","imageSizes":"(min-width: 1240px) 580px, 50vw","fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"designs","h":64,"c":"$Q2"}]]
-0:{"b":"o7W4GA2u0G9ANq8rhakQy","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"y7nmX7FSvyQB8oHdJDVGx","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
