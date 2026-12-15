@@ -17,7 +17,7 @@ function sampleQuote(area: number) {
     ["Foundation, walls and roof", phases.structure],
     ["Floor slab and the pipes under it", phases.slab],
     ["External doors and windows", phases.doorsWindows],
-    ["Internal finishes: plaster, ceilings, tiles, paint and internal doors", phases.finishes],
+    ["Inside the house: ceilings, plaster, wiring and plumbing, tiles, paint, doors, bathroom fittings, kitchen and wardrobes", phases.finishes],
   ] as const;
   const base = stages.reduce((a, [, l]) => a + l[0], 0);
   return {

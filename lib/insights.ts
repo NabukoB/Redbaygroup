@@ -456,7 +456,7 @@ const baseInsights: Insight[] = [
       {
         heading: "Perimeter wall designs we have built",
         body: [
-          "Three finishes cover most homes in Kenya. These are real walls we built, so you can see how each one looks when it is done. Tap a photo to see the full project.",
+          "These are real walls we built: plastered and painted, natural machine-cut stone, and block panels between concrete columns. Tap a photo to see the full project.",
         ],
         photos: [
           { project: "nanyuki-perimeter-wall", file: "finished-gate", caption: "Plastered and painted, with a steel gate and coping (Nanyuki)", alt: "Plastered and painted grey perimeter wall in Nanyuki with a dark green steel gate and coping on top" },

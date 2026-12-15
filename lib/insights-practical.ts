@@ -419,7 +419,7 @@ export const practicalInsights: Insight[] = [
     slug: "cost-of-building-a-house-per-square-metre-kenya",
     title: "Building Cost per m² in Kenya 2026: From KSh 42,000",
     description:
-      "Published building costs per square metre in Kenya for bungalows and maisonettes, what they include, and why your own figure will differ.",
+      "Building cost per m² in Kenya: Redbay rates from KSh 42,000 (basic) and KSh 45,000 to 50,000 (standard), the IQSK figures by region, and what they include.",
     date: "2026-11-25",
     sections: [
       {
