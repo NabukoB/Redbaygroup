@@ -159,6 +159,8 @@ export type Project = {
   summary?: string;
   scope?: string[];
   photos?: ProjectPhoto[];
+  // Short silent clips in /public/projects/<slug>/video/<file>.mp4, with a <file>.jpg poster
+  videos?: { file: string; title: string; portrait?: boolean }[];
   // Closing call to action on the project page
   cta?: { title: string; text: string };
 };
@@ -642,11 +644,18 @@ export const projects: Project[] = [
     photos: [
       { file: "finished-gate", alt: "Finished grey perimeter wall in Nanyuki with a dark green steel gate and coping on top" },
       { file: "finished-wall", alt: "Plastered and painted perimeter wall in Nanyuki running either side of the steel gate" },
+      { file: "finished-run", alt: "Long run of the finished Nanyuki perimeter wall, plastered and painted grey with coping on top" },
+      { file: "finished-corner", alt: "Corner of the finished Nanyuki perimeter wall with coping and weep holes along the base" },
       { file: "column-gap", alt: "Stone wall panels either side of a reinforced column ready to be cast" },
       { file: "walling-panels", alt: "Machine-cut stone wall panels going up between the column positions" },
       { file: "walling-team", alt: "Masons laying stone courses along the Nanyuki boundary with column steel standing up" },
       { file: "stone-delivery", alt: "Worker wheeling machine-cut stone to the masons building the wall" },
       { file: "trench", alt: "Foundation trench dug along the boundary line beside the old fence and gate" },
+    ],
+    videos: [
+      { file: "walling", title: "Stone panels going up between the column steel", portrait: true },
+      { file: "finished-corner", title: "The finished wall: plaster, paint, coping and weep holes", portrait: true },
+      { file: "finished-run", title: "A long run of the finished wall" },
     ],
   },
   {

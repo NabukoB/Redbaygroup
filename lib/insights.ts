@@ -456,13 +456,13 @@ const baseInsights: Insight[] = [
       {
         heading: "Perimeter wall designs we have built",
         body: [
-          "These are real walls we built: plastered and painted, natural machine-cut stone, and block panels between concrete columns. Tap a photo to see the full project.",
+          "These are real walls we built: plastered and painted, block panels between concrete columns, and natural machine-cut stone. Tap a photo to see the full project, including video of the Nanyuki wall.",
         ],
         photos: [
           { project: "nanyuki-perimeter-wall", file: "finished-gate", caption: "Plastered and painted, with a steel gate and coping (Nanyuki)", alt: "Plastered and painted grey perimeter wall in Nanyuki with a dark green steel gate and coping on top" },
-          { project: "kikuyu-perimeter-wall", file: "wall-length", caption: "Machine-cut stone left natural, with concrete columns (Kikuyu)", alt: "Machine-cut stone perimeter wall beside a house in Kikuyu" },
+          { project: "nanyuki-perimeter-wall", file: "finished-run", caption: "A long run of the same wall, plastered and painted (Nanyuki)", alt: "Long run of the finished Nanyuki perimeter wall, plastered and painted grey with coping on top" },
           { project: "karen-perimeter-wall", file: "finished-panels", caption: "Block panels between reinforced concrete columns (Karen)", alt: "Block perimeter wall in Karen with reinforced concrete columns between the panels" },
-          { project: "kikuyu-perimeter-wall", file: "wall-corner", caption: "A long stone run with columns at regular spacing (Kikuyu)", alt: "Long run of stone perimeter wall with concrete columns in Kikuyu" },
+          { project: "kikuyu-perimeter-wall", file: "wall-corner", caption: "Machine-cut stone left natural, with concrete columns (Kikuyu)", alt: "Long run of machine-cut stone perimeter wall with concrete columns in Kikuyu" },
         ],
       },
       {

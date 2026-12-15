@@ -108,6 +108,29 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <div className={wrap}>
             <h2 className="sr-only">Photos</h2>
             <Gallery base={`/projects/${p.slug}`} photos={p.photos} />
+            {p.videos && (
+              <div className="mt-12">
+                <h2 className="heading text-[28px] md:text-[32px]">On video</h2>
+                <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {p.videos.map((v) => (
+                    <li key={v.file}>
+                      <video
+                        src={`/projects/${p.slug}/video/${v.file}.mp4`}
+                        poster={`/projects/${p.slug}/video/${v.file}.jpg`}
+                        controls
+                        muted
+                        playsInline
+                        preload="none"
+                        className={`w-full rounded-2xl bg-mist object-cover ${v.portrait ? "aspect-[9/16]" : "aspect-video"}`}
+                      >
+                        <track kind="captions" />
+                      </video>
+                      <p className="mt-2 text-[15px] text-slate">{v.title}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {guides.length > 0 && (
               <div className="mt-12 rounded-3xl border border-line p-8">
                 <h2 className="text-lg font-semibold">Guides for this kind of build</h2>
