@@ -4,6 +4,34 @@
 import type { Insight } from "./insights";
 import { tiers } from "./house-cost";
 import { ksh } from "./wall";
+import { phases } from "./insights-rates";
+
+// A sample quotation: the house's guide price split by stage, using the stage shares and the labour split
+// of a real Redbay bill of quantities (lib/insights-rates.ts). External works are left out, as in the guide price.
+const r10k = (n: number) => Math.round(n / 10_000) * 10_000;
+const k = (n: number) => ksh(r10k(n));
+function sampleQuote(area: number) {
+  const rate = (std.low + std.high) / 2;
+  const total = area * rate;
+  const stages = [
+    ["Foundation, walls and roof", phases.structure],
+    ["Floor slab and the pipes under it", phases.slab],
+    ["External doors and windows", phases.doorsWindows],
+    ["Internal finishes: plaster, ceilings, tiles, paint and internal doors", phases.finishes],
+  ] as const;
+  const base = stages.reduce((a, [, l]) => a + l[0], 0);
+  return {
+    rate,
+    total,
+    lines: stages.map(([name, l]) => {
+      const amount = (total * l[0]) / base;
+      const lab = amount * (l[1] / l[0]);
+      // Materials are the rounded amount less the rounded labour, so each line adds up exactly
+      return `${name}: ${k(amount)} (labour ${k(lab)}, materials ${ksh(r10k(amount) - r10k(lab))})`;
+    }),
+    labour: stages.reduce((a, [, l]) => a + (total * l[1]) / base, 0),
+  };
+}
 
 const [basic, std, lux] = tiers;
 const m = (n: number) => (Math.round(n / 10_000) / 100).toLocaleString("en-KE", { maximumFractionDigits: 2 });
@@ -23,6 +51,7 @@ type Spec = {
   typeBody: string[];
   typeList?: string[];
   design?: { name: string; href: string; area: number; note: string };
+  sample?: boolean; // add a sample quotation split by stage, labour and materials
   related: { label: string; href: string }[];
 };
 
@@ -42,6 +71,23 @@ const make = (s: Spec): Insight => ({
         `Luxury, high-end finish at ${ksh(lux.low)} to ${ksh(lux.high)} per m²: ${span(s.area, lux)}`,
       ],
     },
+    ...(s.sample
+      ? (() => {
+          const q = sampleQuote(s.area);
+          return [
+            {
+              heading: `Sample quotation for ${s.what}`,
+              body: [
+                `This is how a quotation for ${s.what} of ${s.area} m² at a standard finish (${ksh(q.rate)} per m²) breaks down by stage, with labour and materials listed separately. The split follows a recent Redbay bill of quantities. It is a guide: your drawings and site decide the real figures.`,
+              ],
+              list: [
+                ...q.lines,
+                `Total for the building: ${k(q.total)} (labour ${k(q.labour)}, materials ${ksh(r10k(q.total) - r10k(q.labour))})`,
+              ],
+            },
+          ];
+        })()
+      : []),
     {
       heading: "The floor area decides most of the cost",
       body: [
@@ -85,9 +131,10 @@ const make = (s: Spec): Insight => ({
 export const houseInsights: Insight[] = [
   make({
     slug: "cost-of-building-a-2-bedroom-house-kenya",
-    title: "Cost of building a 2 bedroom house in Kenya",
+    title: "2 Bedroom House Cost in Kenya 2026: Sample Quotation",
     description:
-      "What a 2 bedroom house costs to build in Kenya at Redbay's guide rates, for basic, standard and luxury finishes, and what the price leaves out.",
+      "What a 2 bedroom house costs to build in Kenya, with a sample quotation by stage, labour and materials listed separately, and what the price leaves out.",
+    sample: true,
     what: "a 2 bedroom house",
     area: 80,
     sizeNote:

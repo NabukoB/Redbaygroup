@@ -15,9 +15,9 @@ const bungalows = houseSizes.filter((h) => h.beds <= 4).map((h) => ({ ...h, ...r
 const path = "/roofing-sheets-calculator/";
 
 export const metadata = pageMeta({
-  title: "Free Roofing Sheets Calculator: How Many Iron Sheets?",
+  title: "Iron Sheets Calculator: How Many Mabati for Your Roof",
   description:
-    "Enter your roof width and length, pick corrugated or box profile, and get the number of sheets and total metres in seconds. Sheets delivered free.",
+    "How many iron sheets (mabati) for your roof? Enter the width and length, pick corrugated or box profile, and get the number of sheets in seconds.",
   path,
   image: "roofing-sheets-calculator",
 });

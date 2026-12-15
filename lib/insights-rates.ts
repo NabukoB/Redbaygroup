@@ -16,7 +16,7 @@ const m = (n: number) => (Math.round(n / 100_000) / 10).toLocaleString("en-KE");
 const floor = 274; // m², ground floor slab
 const roofArea = 366.1; // m², roof sheets
 const wallRun = 198; // m, walls on the foundation (DPC length)
-const phases = {
+export const phases = {
   structure: [5_406_231, 1_914_359],
   doorsWindows: [1_016_780, 240_347],
   slab: [1_443_996, 502_645],

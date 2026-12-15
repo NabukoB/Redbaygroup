@@ -11,7 +11,7 @@ import { insights } from "@/lib/insights";
 import { helpFor, topicOf } from "@/lib/knowledge";
 import { neighbours } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { photoSrc, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -122,6 +122,29 @@ export default async function InsightPage({ params }: PageProps<"/insights/[slug
                           <li key={li} className="flex gap-3 text-lg leading-relaxed text-charcoal">
                             <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-red" aria-hidden="true" />
                             {li}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {s.photos && (
+                      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                        {s.photos.map((ph) => (
+                          <li key={ph.project + ph.file}>
+                            <Link href={`/projects/${ph.project}/`} className="group block">
+                              <span className="block overflow-hidden rounded-2xl bg-mist">
+                                {/* eslint-disable-next-line @next/next/no-img-element -- static export: images are pre-sized WebP */}
+                                <img
+                                  src={photoSrc(ph.project, ph.file, 800)}
+                                  alt={ph.alt}
+                                  width={800}
+                                  height={600}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                />
+                              </span>
+                              <span className="mt-2 block text-[15px] leading-snug text-slate group-hover:text-charcoal-deep">{ph.caption}</span>
+                            </Link>
                           </li>
                         ))}
                       </ul>

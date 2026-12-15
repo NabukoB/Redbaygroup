@@ -1,6 +1,9 @@
 // Homeowner guides. General advice only: no local statistics without a source.
 import { WALL_RATE_RANGE } from "./wall";
 
+// A photo from one of our project pages, shown inside a guide with a link back to the project
+export type GuidePhoto = { project: string; file: string; caption: string; alt: string };
+
 export type Insight = {
   slug: string;
   title: string;
@@ -8,7 +11,7 @@ export type Insight = {
   date: string;
   // One or two plain sentences that answer the search question straight away
   quick?: string;
-  sections: { heading: string; body: string[]; list?: string[] }[];
+  sections: { heading: string; body: string[]; list?: string[]; photos?: GuidePhoto[] }[];
   // Our own work or guides that show this in practice; project pages link back
   related?: { label: string; href: string }[];
 };
@@ -438,8 +441,8 @@ const baseInsights: Insight[] = [
   },
   {
     slug: "perimeter-walls-what-to-know",
-    title: "Perimeter Wall: Meaning, Height and Cost in Kenya",
-    description: `A perimeter wall is the wall around your plot. The usual height is 2.4 m and it costs ${WALL_RATE_RANGE} a metre in Kenya. What makes one last.`,
+    title: "Perimeter Wall in Kenya: Meaning, Designs and Cost",
+    description: `A perimeter wall is the wall around your plot. See stone and block designs we built, the usual 2.4 m height and the cost of ${WALL_RATE_RANGE} a metre.`,
     date: "2026-11-02",
     quick: `A perimeter wall (also called a boundary wall, compound wall or perimeter fence wall) is the wall around the edge of a plot. It marks your boundary, adds security and privacy, and is usually built before the house. At Redbay it costs ${WALL_RATE_RANGE} per running metre, depending on the specification.`,
     sections: [
@@ -448,6 +451,18 @@ const baseInsights: Insight[] = [
         body: [
           "A perimeter wall, also called a boundary wall or compound wall, is the wall built around the edge of a plot. It marks where your land ends, keeps out people and animals, and gives the home privacy and security.",
           "It is often the first thing built on a plot, before the house, because it protects the site and the materials on it. The rest of this guide covers what makes one last.",
+        ],
+      },
+      {
+        heading: "Perimeter wall designs we have built",
+        body: [
+          "Three finishes cover most homes in Kenya. These are real walls we built, so you can see how each one looks when it is done. Tap a photo to see the full project.",
+        ],
+        photos: [
+          { project: "nanyuki-perimeter-wall", file: "finished-gate", caption: "Plastered and painted, with a steel gate and coping (Nanyuki)", alt: "Plastered and painted grey perimeter wall in Nanyuki with a dark green steel gate and coping on top" },
+          { project: "kikuyu-perimeter-wall", file: "wall-length", caption: "Machine-cut stone left natural, with concrete columns (Kikuyu)", alt: "Machine-cut stone perimeter wall beside a house in Kikuyu" },
+          { project: "karen-perimeter-wall", file: "finished-panels", caption: "Block panels between reinforced concrete columns (Karen)", alt: "Block perimeter wall in Karen with reinforced concrete columns between the panels" },
+          { project: "kikuyu-perimeter-wall", file: "wall-corner", caption: "A long stone run with columns at regular spacing (Kikuyu)", alt: "Long run of stone perimeter wall with concrete columns in Kikuyu" },
         ],
       },
       {

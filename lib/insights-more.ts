@@ -474,7 +474,7 @@ export const moreInsights: Insight[] = [
   },
   {
     slug: "types-of-iron-sheets-kenya",
-    title: `Iron Sheet Types and Prices Kenya 2026: From ${ksh(SHEET_FROM)}`,
+    title: `Types of Iron Sheets in Kenya: Prices from ${ksh(SHEET_FROM)}`,
     description:
       `Gauge 30 sheets from ${ksh(SHEET_FROM)} a metre, tile profiles in gauge 28 about ${ksh(sheetPrice("europe-tile-g28"))}. Corrugated, box or tile-look, what gauge means and how to spot thin sheets.`,
     date: "2026-11-25",
