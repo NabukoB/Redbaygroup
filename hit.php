@@ -6,7 +6,7 @@ function client_addr() {
   $last = end($xff);
   return filter_var($last, FILTER_VALIDATE_IP) ? $last : (string)($_SERVER['REMOTE_ADDR'] ?? '');
 }
-// Records one event (view, whatsapp, call) for one page, per day, and where the visit came from.
+// Records one event (view, whatsapp, call, calc = used a calculator, form = sent the enquiry form) for one page, per day, and where the visit came from.
 // No cookies, no IP addresses.
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -15,7 +15,7 @@ $e = $_POST['e'] ?? '';
 $p = $_POST['p'] ?? '';
 $s = $_POST['s'] ?? '';
 $landing = ($_POST['l'] ?? '') === '1';
-if (!in_array($e, ['view', 'whatsapp', 'call'], true)) { http_response_code(400); exit; }
+if (!in_array($e, ['view', 'whatsapp', 'call', 'calc', 'form'], true)) { http_response_code(400); exit; }
 if (!preg_match('#^/[a-z0-9/_-]{0,120}$#', $p)) { http_response_code(400); exit; }
 $sources = ['facebook', 'instagram', 'google', 'other-search', 'whatsapp', 'tiktok', 'x', 'linkedin', 'other-site', 'direct'];
 if (!in_array($s, $sources, true)) { $s = ''; }
@@ -63,8 +63,11 @@ if ($lh) {
     $allowed = $me[0] < 100;
     $me[0]++; $me[2] = $now;
   } else {
-    $allowed = $me[1] < 2 && $me[2] > 0 && $now - $me[2] >= 2 && $now - $me[2] <= 3600;
-    if ($allowed) { $me[1]++; }
+    // WhatsApp and call taps share one budget; calculator use and form sends have their own
+    $slot = in_array($e, ['whatsapp', 'call'], true) ? 1 : 3;
+    $me[3] = $me[3] ?? 0;
+    $allowed = $me[$slot] < ($slot === 1 ? 2 : 5) && $me[2] > 0 && $now - $me[2] >= 2 && $now - $me[2] <= 3600;
+    if ($allowed) { $me[$slot]++; }
   }
   $lim['n'] = ($lim['n'] ?? 0) + 1; // requests today, and how many came through the CDN with the visitor's address
   if (isset($_SERVER['HTTP_X_FORWARDED_FOR'])) { $lim['xff'] = ($lim['xff'] ?? 0) + 1; }
