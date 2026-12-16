@@ -84,7 +84,7 @@ export default function ContactPage() {
               <img src="/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Redbay Group" width={96} height={96} className="h-24 w-24 shrink-0" />
               <p className="text-[15px] leading-relaxed text-slate">
                 <span className="block font-semibold text-charcoal-deep">On a computer?</span>
-                Scan this with your phone camera to chat on WhatsApp, or use the green button to open WhatsApp Web.
+                Scan this with your phone camera to chat on WhatsApp, or use the green button.
               </p>
             </div>
           </div>

@@ -21,3 +21,28 @@ export const whatsappFor = (href: string): string => {
     return href;
   }
 };
+
+// On a computer, WhatsApp Web asks visitors who are not signed in to scan a code first, and many give up there.
+// So computers get a small box instead (components/whatsapp-box.tsx): a QR code for their phone, the number,
+// WhatsApp Web for those already signed in, and the form. Phones open WhatsApp straight away.
+export const WA_BOX_EVENT = "rb:whatsapp";
+
+export const onComputer = (): boolean => {
+  try {
+    return isComputer(navigator.userAgent, matchMedia("(pointer: coarse)").matches);
+  } catch {
+    return false;
+  }
+};
+
+// Used by the forms' WhatsApp buttons, which open WhatsApp from code rather than a link
+export function openWhatsApp(href: string): void {
+  if (onComputer()) window.dispatchEvent(new CustomEvent(WA_BOX_EVENT, { detail: href }));
+  else window.open(href, "_blank", "noopener");
+}
+
+// The message inside a wa.me link, for showing in the box
+export const messageOf = (href: string): string => {
+  const m = /^https:\/\/wa\.me\/\d+(?:\?(.*))?$/.exec(href);
+  return m ? (new URLSearchParams(m[1] ?? "").get("text") ?? "") : "";
+};

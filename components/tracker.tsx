@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { NOTRACK_KEY, ownVisitsIgnored } from "@/lib/own-visits";
-import { whatsappFor } from "@/lib/whatsapp-web";
 import { detectSource, isSource, type Source } from "@/lib/visit-source";
 
 // Counts page views and WhatsApp/phone taps on our own server (hit.php).
@@ -87,7 +86,6 @@ export function Tracker() {
         if (wa) send("whatsapp", location.pathname);
         else if (a.href.startsWith("tel:")) send("call", location.pathname);
       }
-      if (wa) a.href = whatsappFor(a.href); // computers go straight to WhatsApp Web
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

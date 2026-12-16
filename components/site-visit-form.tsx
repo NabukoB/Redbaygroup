@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { send } from "@/components/tracker";
 import { buildVisit } from "@/lib/site-visit";
 import { site } from "@/lib/site";
+import { openWhatsApp } from "@/lib/whatsapp-web";
 
 // Two ways to send: open WhatsApp with the answers written out, or post them to inquiry.php,
 // which emails the office and keeps a private copy.
@@ -69,7 +70,7 @@ export function SiteVisitForm() {
       return;
     }
     if (location.hostname === "redbaygroup.co.ke") send("whatsapp", location.pathname);
-    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(result.message)}`, "_blank", "noopener");
+    openWhatsApp(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(result.message)}`);
   };
 
   if (sent) {

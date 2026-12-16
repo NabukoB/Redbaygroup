@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { MotionProvider } from "@/components/motion-provider";
 import { Tracker } from "@/components/tracker";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { WhatsAppBox } from "@/components/whatsapp-box";
 import { organizationLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <NavProgress />
         <MotionProvider>{children}</MotionProvider>
         <WhatsAppFloat />
+        <WhatsAppBox />
         <Tracker />
       </body>
     </html>
