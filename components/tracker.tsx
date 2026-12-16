@@ -51,7 +51,7 @@ const ignored = (): boolean => {
   return off;
 };
 
-export const send = (event: "view" | "whatsapp" | "call", path: string) => {
+export const send = (event: "view" | "whatsapp" | "call" | "calc" | "form", path: string) => {
   try {
     if (ignored()) return;
     const { src, landing } = source();
@@ -87,8 +87,20 @@ export function Tracker() {
         else if (a.href.startsWith("tel:")) send("call", location.pathname);
       }
     };
+    // A calculator counts as used the first time someone changes one of its boxes, once per page visit
+    let used = "";
+    const onInput = () => {
+      const p = location.pathname;
+      if (location.hostname !== "redbaygroup.co.ke" || !p.endsWith("-calculator/") || used === p) return;
+      used = p;
+      send("calc", p);
+    };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("input", onInput, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("input", onInput, true);
+    };
   }, []);
 
   return null;

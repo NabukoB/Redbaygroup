@@ -62,7 +62,7 @@ export default function CapabilityPage() {
         <section className="bg-mist py-24 md:py-28">
           <div className={`${wrap} grid gap-12 lg:grid-cols-2`}>
             <div>
-              <SectionHead label="What we deliver" title="Four divisions" center={false} />
+              <SectionHead label="What we deliver" title="Our divisions" center={false} />
               <ul className="mt-10 space-y-5">
                 {divisions.map((d) => (
                   <li key={d.name}>

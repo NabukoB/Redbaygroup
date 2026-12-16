@@ -237,8 +237,15 @@ export const houseInsights: Insight[] = [
       "Staff quarters or a separate guest wing, which are often priced as a second building",
       "Solar, water storage and backup power for a larger household",
     ],
+    design: {
+      name: "Hillside Villa",
+      href: "/designs/hillside-villa/",
+      area: 350,
+      note: "It has five bedrooms over three floors on a sloping plot, with a garage built into the slope and balconies on every floor.",
+    },
     related: [
       { label: "House cost calculator", href: "/house-cost-calculator/?area=250" },
+      { label: "Hillside Villa design (5 bedrooms)", href: "/designs/hillside-villa/" },
       { label: "Home designs", href: "/designs/" },
       { label: "Ensuite Maisonette with Roof Terrace design", href: "/designs/ensuite-maisonette-roof-terrace/" },
       { label: "Cost of building per square metre", href: "/insights/cost-of-building-a-house-per-square-metre-kenya/" },

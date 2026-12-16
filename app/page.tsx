@@ -105,8 +105,8 @@ function About() {
               building since {site.founded}.
             </p>
             <p>
-              Through our four divisions, we deliver residential construction, school infrastructure, interior
-              solutions and renewable energy systems. We combine practical expertise, thoughtful design and quality
+              Through four divisions, we deliver residential construction, school infrastructure, interior
+              solutions and renewable energy systems, and Redbay Essentials supplies building materials. We combine practical expertise, thoughtful design and quality
               execution to create lasting value.
             </p>
           </Reveal>

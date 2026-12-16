@@ -50,7 +50,7 @@ if (!$ok) {
 $days = max(1, min(365, (int)($_GET['days'] ?? 30)));
 $data = json_decode(@file_get_contents(__DIR__ . '/_stats/counts.json') ?: '[]', true) ?: [];
 $from = gmdate('Y-m-d', time() + 3 * 3600 - ($days - 1) * 86400);
-$pages = []; $byDay = []; $tot = ['view' => 0, 'whatsapp' => 0, 'call' => 0];
+$pages = []; $byDay = []; $tot = ['view' => 0, 'whatsapp' => 0, 'call' => 0, 'calc' => 0, 'form' => 0];
 foreach ($data as $day => $paths) {
   if ($day < $from) continue;
   foreach ($paths as $p => $c) {
@@ -96,7 +96,7 @@ $h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES);
 <h1>Website counts, last <?= $days ?> days</h1>
 <p style="color:#6b6e72;font-size:14px">Don't want your own visits counted? Open any page of the site once on each of your devices with <b>?notrack=1</b> on the end (for example redbaygroup.co.ke/?notrack=1). That browser stops counting. Use <b>?notrack=0</b> to switch it back on. Past visits stay in the totals.</p>
 <p><a href="?days=7">7 days</a> · <a href="?days=30">30 days</a> · <a href="?days=90">90 days</a> · <a href="?days=365">1 year</a></p>
-<div class="k"><div><b><?= $tot['view'] ?></b>Page views</div><div><b><?= $tot['whatsapp'] ?></b>WhatsApp taps</div><div><b><?= $tot['call'] ?></b>Call taps</div></div>
+<div class="k"><div><b><?= $tot['view'] ?></b>Page views</div><div><b><?= $tot['whatsapp'] ?></b>WhatsApp taps</div><div><b><?= $tot['call'] ?></b>Call taps</div><div><b><?= $tot['calc'] ?></b>Calculator uses</div><div><b><?= $tot['form'] ?></b>Forms sent</div></div>
 <h2>Where visitors came from</h2>
 <?php if (!$src): ?><p>No source data yet. Recording started on 23 Nov 2026.</p><?php else: ?>
 <table><tr><th>Source</th><th class="n">Visits</th><th class="n">WhatsApp</th><th class="n">Calls</th></tr>

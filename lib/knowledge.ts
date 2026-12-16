@@ -317,7 +317,11 @@ const wallTry: GuideCalc = { href: "/perimeter-wall-calculator/", title: "Work o
 const houseTry: GuideCalc = { href: "/house-cost-calculator/", title: "Price your own house in 30 seconds", text: "Enter your floor area and finish for a guide price, then send it to us for a firm one.", button: "Open the house calculator" };
 const roofTry: GuideCalc = { href: "/roofing-sheets-calculator/", title: "How many sheets does your roof need?", text: "Enter your roof width and length for the number of iron sheets and the metres to order.", button: "Open the iron sheets calculator" };
 const materialsTry: GuideCalc = { href: "/building-materials-calculator/", title: "Work out your own blocks and cement", text: "Enter your wall length and height for blocks, cement, sand and ballast.", button: "Open the materials calculator" };
+const rentalTry: GuideCalc = { href: "/rental-block-calculator/", title: "Plan your own rental block in 30 seconds", text: "Enter the number of units, their size and the rent you expect for a build cost and how fast the rent pays it back.", button: "Open the rental block calculator" };
 export const guideCalc: Record<string, GuideCalc> = {
+  "rental-block-cost-and-payback-kenya": rentalTry,
+  "planning-a-rental-block-units-and-services-kenya": rentalTry,
+  "hostel-construction-cost-and-planning-kenya": rentalTry,
   "perimeter-wall-cost-kenya": wallTry,
   "perimeter-walls-what-to-know": wallTry,
   "blocks-for-perimeter-wall-50-by-100-plot": wallTry,

@@ -104,9 +104,8 @@ export const designs: Design[] = [
     name: "Three-Bedroom Hipped-Roof Bungalow",
     style: "Single-storey family home with an arched front porch",
     summary:
-      "A 116 m² three-bedroom bungalow with a master en-suite, a sitting room open to the dining area and kitchen, and front and back porches. Footprint 12.5 by 9.8 m.",
+      "A 116 m² three-bedroom bungalow with a master en-suite, a sitting room open to the dining area and kitchen, and front and back porches.",
     source: "redbay",
-    size: "About 115.5 m² of rooms on one floor on a 12.5 m by 9.8 m footprint, plus a 9.5 m² front porch and a 7 m² back porch: 132 m² under the roof.",
     features: [
       "Dark grey hipped roof with a 600 mm overhang and a timber-clad gable over the entrance",
       "Arched front porch on sandstone-clad columns, with steps up to a timber front door and a glass sidelight",
@@ -121,17 +120,17 @@ export const designs: Design[] = [
       {
         heading: "Ground floor",
         rooms: [
-          "Front porch, about 5.4 m by 1.75 m, with steps up",
-          "Sitting room, about 3.4 m by 4.0 m (13.4 m²)",
-          "Dining area, about 4.5 m by 4.0 m (17.8 m²), open to the sitting room",
+          "Front porch, with steps up",
+          "Sitting room",
+          "Dining area, open to the sitting room",
           "Open kitchen with a breakfast counter for three",
-          "Back porch, about 3.2 m by 2.2 m, off the kitchen",
+          "Back porch, off the kitchen",
           "Lobby, closed off from the living area by a door",
-          "Master bedroom, about 4.2 m by 3.9 m (16.4 m²), with a built-in wardrobe",
-          "Master en-suite, about 2.4 m by 1.6 m",
-          "Bedroom 2, about 3.8 m by 3.6 m (13.3 m²), with a built-in wardrobe",
-          "Bedroom 3, about 3.6 m by 3.6 m (12.6 m²), with a built-in wardrobe",
-          "Shared bathroom, about 1.4 m by 3.6 m",
+          "Master bedroom, with a built-in wardrobe",
+          "Master en-suite",
+          "Bedroom 2, with a built-in wardrobe",
+          "Bedroom 3, with a built-in wardrobe",
+          "Shared bathroom",
         ],
       },
     ],
@@ -151,7 +150,6 @@ export const designs: Design[] = [
     summary:
       "A compact two-bedroom bungalow under a red hipped roof, with a master en-suite, open living and dining, and a covered front veranda. Fits a 50 × 100 plot.",
     source: "redbay",
-    size: "About 85 m² under the roof on one floor, plus a covered front veranda of about 24 m².",
     features: [
       "Hipped roof in red tile-profile iron sheets, with black gutters and downpipes",
       "Cream walls on a grey plinth, sandstone cladding on the veranda columns and a feature panel by the master bedroom",
@@ -193,7 +191,6 @@ export const designs: Design[] = [
     summary:
       "A modern 187 m² family home with an open-plan ground floor, a master suite with its own study and lounge upstairs, and a roof terrace under a pergola.",
     source: "inspiration",
-    size: "About 187 m² built over two floors, with ceilings of around 3.15 m (3.3 m floor to floor), plus a 16 m² covered porch and a 26 m² roof terrace",
     features: [
       "Clean white walls, grey split-stone accents and a striking sloping roof mixed with flat roofs",
       "Bright open-plan living, dining and kitchen with tall windows and a stone TV wall",
@@ -208,14 +205,14 @@ export const designs: Design[] = [
       {
         heading: "Ground floor",
         rooms: [
-          "Covered porch, about 16 m², with steps up to the entrance",
+          "Covered porch, with steps up to the entrance",
           "Foyer with a visitors' WC",
-          "Living room, about 26 m², with a stone TV wall",
+          "Living room, with a stone TV wall",
           "Dining area open to the kitchen",
           "Open kitchen with an island",
           "Back kitchen with a pantry and its own yard door",
           "Laundry with a yard door",
-          "Bedrooms 2 and 3, about 16.8 m² each, with built-in wardrobes",
+          "Bedrooms 2 and 3, with built-in wardrobes",
           "Shared bathroom",
           "Hall with the stairs; a door closes off the bedroom wing",
         ],
@@ -228,7 +225,7 @@ export const designs: Design[] = [
           "Walk-in closet",
           "En-suite bathroom",
           "Landing opening onto the roof terrace",
-          "Roof terrace, about 26 m², under a timber pergola",
+          "Roof terrace, under a timber pergola",
         ],
       },
     ],
@@ -309,10 +306,9 @@ export const designs: Design[] = [
     name: "Three-Bedroom Flat-Roof Bungalow",
     style: "Single-storey family home",
     summary:
-      "A compact three-bedroom bungalow with a flat roof in bold blue and white, two bathrooms and a 45 m² terrace for outdoor living.",
+      "A compact three-bedroom bungalow with a flat roof in bold blue and white, two bathrooms and a large terrace for outdoor living.",
     source: "inspiration",
     interiorsFrom: 4,
-    size: "Roughly 10.4 × 10.5 m outside, about 110 m² under one roof, plus a 45 m² terrace",
     features: [
       "Flat roof with slim dark edge and hidden gutters",
       "Two-tone blue and white render on a dark plinth",
@@ -325,11 +321,11 @@ export const designs: Design[] = [
       {
         heading: "Living spaces",
         rooms: [
-          "Front porch, about 3.9 m², under a flat canopy",
+          "Front porch, under a flat canopy",
           "Entrance hall leading to a central hallway",
           "Living room with sliding doors to the terrace",
           "Kitchen",
-          "Large terrace, about 45 m², along the side of the house",
+          "Large terrace, along the side of the house",
         ],
       },
       {
@@ -362,7 +358,6 @@ export const designs: Design[] = [
     summary:
       "A modern flat-roof maisonette with four bedrooms upstairs, a guest room and double garage below, and a timber pergola terrace for outdoor living.",
     source: "inspiration",
-    size: "About 210 m² of rooms over two floors, including the double garage, on a footprint of roughly 17 × 10 m",
     features: [
       "Flat roof with white render, stone cladding and timber panels",
       "Master suite with walk-in wardrobe and private balcony",
@@ -374,25 +369,25 @@ export const designs: Design[] = [
       {
         heading: "Ground floor",
         rooms: [
-          "Open living room with the staircase, about 28 m², opening onto the covered terrace",
-          "Kitchen and dining area, about 16 m²",
-          "Pantry or store, about 6 m²",
-          "Entrance hall with built-in wardrobe, about 9.5 m²",
-          "Guest bedroom or study, about 12.6 m²",
-          "Shower room with toilet, about 4.5 m²",
-          "Double garage, about 31 m², with a door into the house",
-          "Covered terrace under the pergola, about 25 m²",
+          "Open living room with the staircase, opening onto the covered terrace",
+          "Kitchen and dining area",
+          "Pantry or store",
+          "Entrance hall with built-in wardrobe",
+          "Guest bedroom or study",
+          "Shower room with toilet",
+          "Double garage, with a door into the house",
+          "Covered terrace under the pergola",
         ],
       },
       {
         heading: "First floor",
         rooms: [
-          "Master bedroom, about 21.6 m², with a walk-in wardrobe (7 m²) and its own balcony",
-          "Three more bedrooms of about 13, 15 and 15.6 m², each with built-in wardrobes",
-          "Family bathroom with bath, about 6.4 m²",
-          "Second bathroom with corner bath, about 6.2 m²",
-          "Laundry or linen room, about 4.8 m²",
-          "Landing linking all rooms, about 8.9 m²",
+          "Master bedroom, with a walk-in wardrobe and its own balcony",
+          "Three more bedrooms, each with built-in wardrobes",
+          "Family bathroom with bath",
+          "Second bathroom with corner bath",
+          "Laundry or linen room",
+          "Landing linking all rooms",
         ],
       },
     ],

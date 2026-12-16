@@ -74,6 +74,7 @@ export function QuoteForm({ simple = false, defaultType = "", fromCalculator = "
       const j = (await r.json()) as { ok?: boolean };
       if (!j.ok) throw new Error("failed");
       setSent(true);
+      if (location.hostname === "redbaygroup.co.ke") send("form", location.pathname);
     } catch {
       setError(
         "We could not send that. Please use the WhatsApp button, or call us.",
