@@ -41,6 +41,64 @@ const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
 
 export const designs: Design[] = [
   {
+    slug: "courtyard-atrium-maisonette",
+    bedrooms: 3, storeys: 2, area: 227,
+    name: "Courtyard Atrium Maisonette",
+    style: "Two-storey family home built around an open courtyard",
+    summary:
+      "A three-bedroom maisonette built around an open-air courtyard, every bedroom en-suite, with a family TV room and study upstairs and a master balcony.",
+    source: "redbay",
+    features: [
+      "Open-air courtyard at the heart of the house, with a water feature and sliding glass doors onto it",
+      "Three bedrooms, all en-suite, including a ground-floor guest bedroom for visiting parents",
+      "Master suite upstairs with a walk-in wardrobe, en-suite and a balcony over the back garden",
+      "Kitchen open to the dining area over a counter table, plus a closed back kitchen and store for heavy cooking",
+      "Family TV room and a study upstairs, off a gallery that looks down into the courtyard",
+      "Solid outer walls with the big glass facing the courtyard and back garden, for security and privacy",
+      "Louvred roof vent over the stairs lets hot air out, so the house stays cooler",
+      "White and soft-blue plaster, black-framed windows, a timber front door in a recessed porch and a dark stone plinth",
+    ],
+    floors: [
+      {
+        heading: "Ground floor",
+        rooms: [
+          "Recessed entrance porch with a timber front door",
+          "Entrance lobby",
+          "Visitors' toilet",
+          "Sitting room",
+          "Dining area, with sliding doors to the back verandah",
+          "Kitchen, open to the dining area over a counter table",
+          "Back kitchen and store, with a service door to the drying yard",
+          "Guest bedroom, en-suite",
+          "Open-air courtyard with a water feature",
+          "Covered back verandah on three columns",
+        ],
+      },
+      {
+        heading: "First floor",
+        rooms: [
+          "Gallery around the courtyard",
+          "Master bedroom with a walk-in wardrobe",
+          "Master en-suite",
+          "Master balcony over the verandah",
+          "Bedroom 2, en-suite",
+          "Family TV room",
+          "Study",
+        ],
+      },
+      {
+        heading: "Roof",
+        rooms: ["Flat roof behind a parapet, with room for solar panels", "Louvred vent over the stairs", "Water tanks kept off the roof, screened in the back garden"],
+      },
+    ],
+    photos: shots([
+      "Front of a white and soft-blue two-storey maisonette with a recessed porch, timber front door, black-framed windows and dark stone steps",
+      "Back of the maisonette with a covered verandah on white columns, sliding glass doors and a first-floor balcony with a black steel railing",
+      "Side of the maisonette with black-framed windows on both floors, a white band between the floors and the verandah and balcony at the corner",
+      "Other side of the maisonette with large and small black-framed windows, a stone plinth and the verandah columns at the back",
+    ]),
+  },
+  {
     slug: "three-bedroom-hipped-roof-bungalow",
     bedrooms: 3, storeys: 1, area: 116,
     name: "Three-Bedroom Hipped-Roof Bungalow",
