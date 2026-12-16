@@ -247,7 +247,7 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
           <StepsSection />
         )}
         <OtherCompanies current={c.slug} />
-        <CtaPanel message={`Hello Redbay Group, I would like to talk about a ${c.division.toLowerCase()} project.`} />
+        <CtaPanel message={`Hello Redbay Group, I would like to talk about ${/^[aeiou]/i.test(c.division) ? "an" : "a"} ${c.division.toLowerCase()} project.`} />
       </main>
       <Footer />
     </>
