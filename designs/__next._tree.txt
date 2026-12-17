@@ -1,6 +1,6 @@
 :HL["/_next/static/chunks/136qv2brpcsk3.css","style"]
 :HC["/",""]
-:HL["/designs/courtyard-atrium-maisonette/1-800.webp","image",{"imageSrcSet":"/designs/courtyard-atrium-maisonette/1-800.webp 800w, /designs/courtyard-atrium-maisonette/1-1600.webp 1600w","imageSizes":"(min-width: 1240px) 580px, 50vw","fetchPriority":"high"}]
+:HL["/designs/butterfly-roof-bungalow/1-800.webp","image",{"imageSrcSet":"/designs/butterfly-roof-bungalow/1-800.webp 800w, /designs/butterfly-roof-bungalow/1-1600.webp 1600w","imageSizes":"(min-width: 1240px) 580px, 50vw","fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"designs","h":64,"c":"$Q2"}]]
-0:{"b":"jaw39wdfS_Ajgw03M6dIP","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"s3WpbF-4w-GaAk0KeI60M","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
