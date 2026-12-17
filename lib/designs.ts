@@ -41,6 +41,58 @@ const shots = ([first, ...rest]: NonEmpty<string>): NonEmpty<ProjectPhoto> => [
 
 export const designs: Design[] = [
   {
+    slug: "butterfly-roof-bungalow",
+    bedrooms: 3, storeys: 1, area: 165,
+    name: "Butterfly-Roof Bungalow",
+    style: "Single-storey modern home under a V-shaped butterfly roof",
+    summary:
+      "A three-bedroom modern bungalow under a V-shaped butterfly roof, with high windows for light, a stone entrance porch and a master suite at the back.",
+    source: "redbay",
+    features: [
+      "Butterfly roof: two wings slope down to one central gutter, so the house looks low and wide from the street",
+      "High windows under the roof on every side bring in daylight and let hot air out, so rooms stay bright and cool",
+      "Rainwater runs from the central gutter down one enclosed pipe into a tank at the back, with no gutters hanging over the windows",
+      "Stone entrance porch with a timber front door, glass side panels, downlights and wide stone steps",
+      "One straight bedroom corridor off the entrance hall, so bedrooms stay quiet and away from visitors",
+      "Master suite at the back, through a walk-through wardrobe to its own en-suite",
+      "Visitors' toilet just inside the front door, so guests never pass the bedrooms",
+      "Kitchen open to the dining area over a counter, plus a back kitchen and store with its own side door",
+      "White render with natural stone panels, charcoal windows and a timber-lined roof edge with downlights",
+    ],
+    floors: [
+      {
+        heading: "Ground floor",
+        rooms: [
+          "Stone entrance porch and steps",
+          "Entrance hall",
+          "Visitors' toilet",
+          "Living room",
+          "Dining area",
+          "Kitchen, open to the dining area over a counter",
+          "Back kitchen and store, with a side door",
+          "Study / TV room, with sliding doors to the back verandah",
+          "Bedroom corridor",
+          "Master bedroom with a walk-through wardrobe",
+          "Master en-suite",
+          "Bedroom 2",
+          "Bedroom 3",
+          "Shared bathroom",
+          "Covered back verandah",
+        ],
+      },
+      {
+        heading: "Roof and water",
+        rooms: ["V-shaped butterfly roof with one central gutter", "Enclosed downpipes front and back", "Rainwater tank at the back on a stone base"],
+      },
+    ],
+    photos: shots([
+      "Front of a white single-storey bungalow with a V-shaped butterfly roof, high windows under the roof, natural stone panels and a timber front door in a recessed stone porch",
+      "Back of the butterfly-roof bungalow with a covered verandah, sliding glass doors, stone panels and a green rainwater tank fed from the central gutter",
+      "Kitchen and living side of the bungalow with high strip windows, a large sliding window, a kitchen window and a side door to the back kitchen",
+      "Bedroom side of the bungalow with high strip windows, two bedroom windows, a narrow corridor window and a dark stone plinth",
+    ]),
+  },
+  {
     slug: "courtyard-atrium-maisonette",
     bedrooms: 3, storeys: 2, area: 227,
     name: "Courtyard Atrium Maisonette",
